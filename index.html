@@ -5588,17 +5588,28 @@
         const job = { controller, bubble: document.getElementById("chatMessages").lastElementChild };
         geminiJob = job;
         setGeminiStatus("waiting");
-        const timer = setTimeout(function () { controller.abort(); }, 25000);
+        const timer = setTimeout(function () { controller.abort(); }, 45000);
         const turn = { role: "user", text };
         let status = "active";
         let reply = "";
         let modelSOS = false;
         try {
-          const response = await fetch(CHAT_API_URL, {
-            method: "POST", signal: controller.signal, cache: "no-store",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message: text, history: geminiHistory })
-          });
+          let response = null;
+          for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+              response = await fetch(CHAT_API_URL, {
+                method: "POST", signal: controller.signal, cache: "no-store",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: text, history: geminiHistory })
+              });
+              if (response.ok || response.status === 413 || response.status === 400 || response.status === 429) break;
+            } catch (netErr) {
+              if (controller.signal.aborted) throw netErr;
+              response = null;
+            }
+            await new Promise(function (r) { setTimeout(r, 700 * (attempt + 1)); });
+          }
+          if (!response) throw new Error("network");
           if (!response.ok) {
             status = response.status === 429 ? "limit" : (response.status === 413 ? "long" : "error");
           } else {
