@@ -1,8 +1,13 @@
 // Vercel serverless function: POST /api/chat
 // Request:  { message: string, history: [{ role: "user" | "model", text: string }] }
 // Response: { reply: string, sos: boolean }
+//
+// Required env var (Vercel → Settings → Environment Variables):
+//   GEMINI_API_KEY   your Gemini key (never put it in index.html)
+// Optional:
+//   GEMINI_MODEL     default: gemini-flash-latest
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
 const MAX_CHARS = 4000;
 const MAX_HISTORY = 8;
 
@@ -37,13 +42,9 @@ function rateLimited(ip) {
   return list.length > limit;
 }
 
-function buildUrl(key) {
-  // Keys starting with "AQ." are Vertex AI express-mode keys;
-  // keys starting with "AIza" are Google AI Studio keys.
-  if (key.startsWith("AQ.")) {
-    return `https://aiplatform.googleapis.com/v1/publishers/google/models/${MODEL}:generateContent?key=${encodeURIComponent(key)}`;
-  }
-  return `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+function buildUrl() {
+  // Gemini Developer API (Google AI Studio keys, both AIza... and AQ... formats)
+  return `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 }
 
 module.exports = async function handler(req, res) {
@@ -86,10 +87,10 @@ module.exports = async function handler(req, res) {
   const timer = setTimeout(() => controller.abort(), 20000);
 
   try {
-    const r = await fetch(buildUrl(key), {
+    const r = await fetch(buildUrl(), {
       method: "POST",
       signal: controller.signal,
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents,
