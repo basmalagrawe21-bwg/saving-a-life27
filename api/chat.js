@@ -5,9 +5,9 @@
 // Required env var (Vercel → Settings → Environment Variables):
 //   GEMINI_API_KEY   your Gemini key (never put it in index.html)
 // Optional:
-//   GEMINI_MODEL     default: gemini-flash-latest
+//   GEMINI_MODEL     default: gemini-2.5-flash
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
+const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const MAX_CHARS = 4000;
 const MAX_HISTORY = 8;
 
@@ -33,7 +33,7 @@ const SYSTEM_PROMPT = `أنتَ "رفيق" داخل موقع «إنقاذ حيا
 const hits = new Map();
 function rateLimited(ip) {
   const now = Date.now();
-  const windowMs = 60000;
+  const windowMs = 60_000;
   const limit = 20;
   const list = (hits.get(ip) || []).filter((t) => now - t < windowMs);
   list.push(now);
@@ -42,12 +42,16 @@ function rateLimited(ip) {
   return list.length > limit;
 }
 
-function buildUrl() {
-  // Gemini Developer API (Google AI Studio keys, both AIza... and AQ... formats)
-  return `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+function buildUrl(key) {
+  // Keys starting with "AQ." are Vertex AI express-mode keys;
+  // keys starting with "AIza" are Google AI Studio keys.
+  if (key.startsWith("AQ.")) {
+    return `https://aiplatform.googleapis.com/v1/publishers/google/models/${MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+  }
+  return `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(key)}`;
 }
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
   if (req.method !== "POST") {
@@ -84,13 +88,13 @@ module.exports = async function handler(req, res) {
   contents.push({ role: "user", parts: [{ text: message }] });
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  const timer = setTimeout(() => controller.abort(), 20_000);
 
   try {
-    const r = await fetch(buildUrl(), {
+    const r = await fetch(buildUrl(key), {
       method: "POST",
       signal: controller.signal,
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents,
@@ -140,4 +144,4 @@ module.exports = async function handler(req, res) {
   } finally {
     clearTimeout(timer);
   }
-};
+}
