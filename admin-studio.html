@@ -20,7 +20,9 @@ input,button{font:inherit}
 #shh{display:flex;align-items:center;gap:6px}#sht{flex:1;font-size:.85rem;color:#5eead4}
 #shb{display:flex;flex-wrap:wrap;gap:6px;overflow:auto;max-height:30vh}#shb input,#shb select{padding:8px 10px;border-radius:10px;border:1px solid #334155;background:#0b1120;color:#fff;flex:1 1 140px;min-width:0}#shb .e{font-size:1.4rem;padding:4px 8px;background:#1e293b;border:0;border-radius:10px;cursor:pointer;color:#fff}#shb .on{background:#2dd4bf;color:#042f2e}
 #air{display:flex;gap:6px}#aii{flex:1;padding:9px 11px;border-radius:12px;border:1px solid #334155;background:#0b1120;color:#fff}
-</style></head>
+</style>
+<link rel="stylesheet" href="breathing-companion-fix.css">
+</head>
 <body>
 <div id="login"><form id="lf"><h3>🔐 Admin Studio</h3><input id="u" placeholder="Username" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password"><div id="err"></div><button class="b" type="submit">Login</button></form></div>
 <div id="app"><div id="bar"><span id="st"></span><button class="b" id="un">↩️ Undo</button><button class="b" id="rs">♻️ Reset</button><button class="b" id="sv">💾 Save</button><button class="b" id="lo">🚪</button></div>
@@ -149,4 +151,6 @@ W.addEventListener("keydown",function(e){if(e.key==="Escape")close()},true);
 }
 })();
 </script>
-</body></html>
+<script src="breathing-companion-fix.js"></script>
+</body>
+</html>
