@@ -20,9 +20,7 @@ input,button{font:inherit}
 #shh{display:flex;align-items:center;gap:6px}#sht{flex:1;font-size:.85rem;color:#5eead4}
 #shb{display:flex;flex-wrap:wrap;gap:6px;overflow:auto;max-height:30vh}#shb input,#shb select{padding:8px 10px;border-radius:10px;border:1px solid #334155;background:#0b1120;color:#fff;flex:1 1 140px;min-width:0}#shb .e{font-size:1.4rem;padding:4px 8px;background:#1e293b;border:0;border-radius:10px;cursor:pointer;color:#fff}#shb .on{background:#2dd4bf;color:#042f2e}
 #air{display:flex;gap:6px}#aii{flex:1;padding:9px 11px;border-radius:12px;border:1px solid #334155;background:#0b1120;color:#fff}
-</style>
-<link rel="stylesheet" href="breathing-companion-fix.css">
-</head>
+</style></head>
 <body>
 <div id="login"><form id="lf"><h3>🔐 Admin Studio</h3><input id="u" placeholder="Username" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password"><div id="err"></div><button class="b" type="submit">Login</button></form></div>
 <div id="app"><div id="bar"><span id="st"></span><button class="b" id="un">↩️ Undo</button><button class="b" id="rs">♻️ Reset</button><button class="b" id="sv">💾 Save</button><button class="b" id="lo">🚪</button></div>
@@ -45,7 +43,7 @@ function push(){hist.push(JSON.stringify(W.__cms.data));if(hist.length>15)hist.s
 function reload(){F.contentWindow.location.reload()}
 $("lf").onsubmit=function(e){e.preventDefault();var u=$("u").value.trim(),p=$("p").value,er=$("err");if(!u||!p){er.textContent="Enter username and password";return}if(!sb){er.textContent="Cannot reach the server to verify the login";return}er.textContent="Checking…";
 sb.from("site_content").select("data").eq("id","main").maybeSingle().then(function(r){if(r.error){er.textContent="Cannot reach the server";return}var cur=r.data&&r.data.data?r.data.data:{};
-return sb.rpc("save_content",{p_user:u,p_pass:p,p_data:cur}).then(function(x){if(x.error){er.textContent="Wrong username or password";return}U=u;P=p;er.textContent="";$("login").style.display="none";$("app").style.display="flex";F.src="index.html"})},function(){er.textContent="Network error"})};
+return sb.rpc("save_content",{p_user:u,p_pass:p,p_data:cur}).then(function(x){if(x.error){er.textContent="Wrong username or password";return}U=u;P=p;er.textContent="";$("login").style.display="none";$("app").style.display="flex";F.src="/index.html?v="+Date.now()})},function(){er.textContent="Network error"})};
 $("lo").onclick=function(){location.reload()};
 $("sv").onclick=function(){clearTimeout(svt);flush()};
 $("un").onclick=function(){if(!W)return;close();var s=hist.pop();if(!s)return;W.__cms.set(JSON.parse(s));flush()};
@@ -151,6 +149,5 @@ W.addEventListener("keydown",function(e){if(e.key==="Escape")close()},true);
 }
 })();
 </script>
-<script src="breathing-companion-fix.js"></script>
-</body>
-</html>
+</body></html>
+
