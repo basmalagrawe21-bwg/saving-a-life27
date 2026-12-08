@@ -151,7 +151,7 @@ goto:function(o){var b=D.querySelector('[data-action="jumpSection"][data-tab="'+
 ops.slice(0,60).forEach(function(o){if(!o||typeof o.op!=="string"||!OPS[o.op])return;var e=o.id||o.after||o.into?q(o.id||o.after||o.into):null,ok=0;try{ok=OPS[o.op](o,e)}catch(x){}if(ok)n[o.op]=(n[o.op]||0)+1});
 c.apply();return n}
 function aiSend(){var p=AIN.value.trim();if(!p||aBusy)return;if(!sb)return aMsg("a","❌ Supabase غير متصل");AIN.value="";aMsg("u",p);aUndo();aBusy=1;var w=aMsg("a","⏳ …");
-sb.functions.invoke("ai-chat",{body:{user:U,pass:P,prompt:p,ctx:ctx(),history:chat.slice(-6)}}).then(function(r){aBusy=0;w.remove();
+sb.functions.invoke("dynamic-service",{body:{user:U,pass:P,prompt:p,ctx:ctx(),history:chat.slice(-6)}}).then(function(r){aBusy=0;w.remove();
 if(r.error||!r.data||r.data.error)return ferr(r,function(m){aMsg("a","❌ تعذّر الاتصال بالمساعد"+(m?" — "+m:""))});
 var dt=r.data;chat.push({role:"user",text:p},{role:"model",text:dt.reply||""});if(chat.length>12)chat=chat.slice(-12);
 var ops=(dt.ops||[]).filter(function(o){return o&&typeof o==="object"});
