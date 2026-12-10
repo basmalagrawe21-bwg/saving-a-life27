@@ -357,6 +357,28 @@
       padding: 8px 16px;
       box-shadow: 0 0 18px rgba(225, 29, 72, 0.5);
     }
+    .header-sos{flex-shrink:0;white-space:nowrap;margin-inline-start:8px}
+    .top-header .brand-box{width:auto;flex:1 1 auto;min-width:0}
+    .top-header{justify-content:space-between}
+    .top-header{gap:10px}
+    @media (max-width:430px){.top-header{gap:8px;padding:10px 12px}.header-sos{padding:8px 10px;font-size:.76rem;margin-inline-start:0}.top-header .brand-logo{width:40px;height:40px}.side-menu-btn{width:40px;height:40px}.top-header .brand-box{gap:8px}.top-header .brand-title{font-size:1.02rem}}
+    /* header without a bar: corner buttons fixed, brand centered */
+    .top-header-wrap{position:static}
+    .top-header{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:2px 104px 0;min-height:58px;justify-content:center}
+    .top-header .brand-box{justify-content:center;width:auto;flex:0 1 auto}
+    .side-menu-btn{position:fixed;top:12px;inset-inline-start:12px;z-index:60;width:44px;height:44px;background:rgba(15,23,42,.94)}
+    .header-sos{position:fixed;top:12px;inset-inline-end:12px;z-index:60;margin:0}
+    @media (max-width:430px){.top-header{padding:2px 100px 0}.side-menu-btn{width:42px;height:42px}}
+    /* one row: menu | logo + name (centered) | SOS, all vertically centered on the same line */
+    .top-header{box-sizing:border-box;height:56px;min-height:0;margin-top:-12px;padding:12px 104px 0;align-items:center}
+    .top-header .brand-box{align-items:center}
+    .top-header .brand-title{line-height:1.15;font-size:1.05rem}
+    .top-header .brand-sub{line-height:1.15;font-size:.72rem}
+    .side-menu-btn,.header-sos{top:12px;height:44px;box-sizing:border-box}
+    .header-sos{display:flex;align-items:center;justify-content:center;gap:4px}
+    @media (max-width:430px){.top-header{padding:12px 100px 0}.side-menu-btn{width:42px;height:44px}.top-header .brand-logo{width:40px;height:40px}.top-header .brand-title{font-size:.92rem;white-space:nowrap}.top-header .brand-sub{font-size:.66rem}.header-sos{padding:0 10px;font-size:.74rem}}
+    .side-menu-btn{flex-shrink:0;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+    .side-menu-btn span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
     .btn-burger {
       background: rgba(45, 212, 191, 0.16);
       border-color: rgba(45, 212, 191, 0.45);
@@ -1333,6 +1355,10 @@
     .breath-orb.shrink {
       transform: scale(0.8);
     }
+    .breath-meta { min-height: 1.4em; margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: #99f6e4; text-align: center; }
+    .breath-safe { margin: 12px 0 0; padding: 10px 14px; border: 1px solid var(--border-soft); border-radius: 14px; background: rgba(15, 23, 42, 0.45); }
+    .breath-safe summary { cursor: pointer; font-weight: 800; font-size: 0.9rem; color: #fde68a; }
+    .breath-safe ul { margin: 8px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; font-size: 0.82rem; line-height: 1.7; color: #e2e8f0; }
     .nature-viewport {
       position: relative;
       width: 100%;
@@ -2087,6 +2113,7 @@
     .grat-form { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .grat-input { width: 100%; }
     .grat-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .grat-sub{margin-top:26px;padding-top:20px;border-top:1px dashed rgba(45,212,191,.4)}
     .grat-saved { font-size: 0.8rem; color: #34d399; opacity: 0; transition: opacity .4s; }
     .grat-list-title { margin: 16px 0 8px; font-size: 0.9rem; color: #fde047; }
     .grat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
@@ -2172,6 +2199,9 @@
     <!-- 2-TIER HEADER: 100% WIDTH BRAND TITLE BAR + SECONDARY CONTROLS SUB-BAR -->
     <div class="top-header-wrap">
       <header class="top-header">
+        <button type="button" class="btn-pill btn-burger side-menu-btn" data-action="openDrawer" aria-label="القائمة والإعدادات">
+          <span>☰</span><span id="uiBtnMenu">القائمة</span>
+    </button>
         <div class="brand-box" data-action="goHome" role="button" tabindex="0">
           <div class="brand-logo" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
@@ -2190,6 +2220,9 @@
             <div class="brand-sub" id="uiBrandSub">مساحة أمان وهدوء</div>
           </div>
         </div>
+        <button type="button" class="btn-pill btn-sos header-sos" data-action="openModal" data-modal="sosModal">
+          <span>🆘</span><span id="uiSosBtnLabel">طوارئ</span>
+        </button>
       </header>
       <div class="header-sub-bar header-lang-row">
         <div class="gender-switch" role="group" aria-label="Language">
@@ -2202,20 +2235,6 @@
           <button type="button" class="gender-opt" id="btnGenderM" data-action="setGender" data-gender="m">👨 ذكر</button>
         </div>
       </div>
-      <nav class="header-sub-bar" aria-label="أدوات التنقل السريع والطوارئ">
-        <button type="button" class="btn-pill btn-burger" data-action="openDrawer" aria-label="القائمة والإعدادات">
-          <span>☰</span><span id="uiBtnMenu">القائمة</span>
-        </button>
-        <div class="header-sub-right">
-          <button type="button" class="btn-pill mode-on" id="headerVoiceBtn" data-action="toggleReadingMode" title="تشغيل أو إيقاف القراءة بصوت">
-            <span id="headerVoiceIcon">🔊</span>
-          </button>
-          <button type="button" class="btn-pill" style="border-color:rgba(251,113,133,0.6);color:#fda4af;" data-action="stopAllAudio"><span id="uiNavStopAll">🔇 إيقاف كل الأصوات</span></button>
-          <button type="button" class="btn-pill btn-sos" data-action="openModal" data-modal="sosModal">
-            <span>🆘</span><span id="uiSosBtnLabel">طوارئ</span>
-          </button>
-        </div>
-      </nav>
     </div>
     <!-- HOME VIEW: COMPANION SELECTION + AI CHAT -->
     <main id="tabCompanion" class="tab-panel active">
@@ -2325,31 +2344,6 @@
         </div>
         <div id="micStatusHint" style="font-size:0.78rem; color:#2dd4bf; margin-top:6px; min-height:18px;"></div>
       </section>
-      <section class="card" id="gratitudeSection" aria-labelledby="gratitudeTitle">
-        <div class="section-title"><span aria-hidden="true">🌻</span><span id="gratitudeTitle" data-t="gratTitle">دفتر الامتنان</span></div>
-        <p class="section-desc" data-t="gratDesc">كل يوم، اكتبي ثلاثة أشياء جميلة حدثت لكِ، مهما كانت صغيرة. الامتنان يذكّر القلب بنعم الله.</p>
-        <p class="section-desc" style="font-size:0.78rem; margin-top:4px;" data-t="gratPrivacy">🔒 ما تكتبينه يُحفظ على جهازكِ فقط، ولا يُرسل لأي مكان.</p>
-        <div class="grat-form">
-          <label class="sr-only" for="gratInput1" data-t="gratLabel1">الشيء الأول</label>
-          <input type="text" id="gratInput1" class="text-input grat-input" maxlength="200" data-t-ph="gratPh1" placeholder="١. شيء جميل حدث اليوم..." />
-          <label class="sr-only" for="gratInput2" data-t="gratLabel2">الشيء الثاني</label>
-          <input type="text" id="gratInput2" class="text-input grat-input" maxlength="200" data-t-ph="gratPh2" placeholder="٢. شخص أنا ممتنة لوجوده..." />
-          <label class="sr-only" for="gratInput3" data-t="gratLabel3">الشيء الثالث</label>
-          <input type="text" id="gratInput3" class="text-input grat-input" maxlength="200" data-t-ph="gratPh3" placeholder="٣. نعمة صغيرة لاحظتها..." />
-          <div class="grat-actions">
-            <button type="button" class="primary-btn" data-action="saveGratitude" data-t="gratSave">حفظ في الدفتر</button>
-            <span id="gratSavedMsg" role="status" class="grat-saved"></span>
-          </div>
-        </div>
-        <h4 class="grat-list-title" data-t="gratListTitle">صفحات دفتري</h4>
-        <div class="chip-row" id="gratExportBar" style="margin-bottom:8px;">
-          <select id="gratScope" class="select-pill"><option value="all" data-t="gratScopeAll">كل الصفحات</option><option value="sel" data-t="gratScopeSel">الصفحات المحددة</option></select>
-          <button type="button" class="secondary-btn" data-action="exportGrat" data-fmt="txt" data-t="gratExportTxt">⬇ ملف نصي</button>
-          <button type="button" class="secondary-btn" data-action="exportGrat" data-fmt="pdf" data-t="gratExportPdf">⬇ مستند للطباعة</button>
-          <button type="button" class="secondary-btn" data-action="exportGrat" data-fmt="print" data-t="gratPrint">🖨 طباعة</button>
-        </div>
-        <ul class="grat-list" id="gratList"></ul>
-      </section>
     </main>
     <!-- SECTION 2: NATURE SOUNDS -->
     <section id="tabNature" class="tab-panel card">
@@ -2434,11 +2428,22 @@
       <div class="breath-circle-wrap">
         <div id="breathOrb" class="breath-orb">جاهزة</div>
         <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; justify-content:center;">
-          <button type="button" class="primary-btn" data-action="startBreathing" data-pattern="446" id="uiBtnBreathCalm">تنفس التهدئة (4-4-6)</button>
+          <button type="button" class="primary-btn" data-action="startBreathing" data-pattern="46" id="uiBtnBreathCalm">تنفس التهدئة (4-6)</button>
           <button type="button" class="secondary-btn" data-action="startBreathing" data-pattern="box" id="uiBtnBreathBox">تنفس المربع (4-4-4-4)</button>
           <button type="button" class="secondary-btn" data-action="stopBreathing">⏹️</button>
         </div>
+        <div id="breathMeta" class="breath-meta" aria-live="polite"></div>
       </div>
+      <details class="breath-safe">
+        <summary data-t="breathSafeTitle">🩺 إرشادات التنفس الآمن والفعّال</summary>
+        <ul>
+          <li data-t="breathSafe1">يُفضَّل الجلوس أو الاستلقاء بوضع مريح ووضع يد على البطن؛ ليرتفع البطن أكثر من الصدر (التنفس الحجابي).</li>
+          <li data-t="breathSafe2">الشهيق هادئ من الأنف، والزفير بطيء وأطول من الشهيق، دون إجبار النفس ودون مبالغة في العمق لتجنّب فرط التهوية.</li>
+          <li data-t="breathSafe3">عند الشعور بدوخة أو تنميل أو خفقان أو ضيق في الصدر: يُوقَف التمرين ويُترك التنفس طبيعياً.</li>
+          <li data-t="breathSafe4">تمارين حبس النفس (المربع و٤-٧-٨) اختيارية ولا تُستخدم أثناء نوبة الهلع؛ ويُستشار الطبيب قبلها عند الربو أو أمراض الرئة أو القلب أو ضغط الدم أو الحمل.</li>
+          <li data-t="breathSafe5">الجلسة المقترحة نحو ٥ دقائق يومياً (٦ أنفاس في الدقيقة تقريباً). التمارين مكمِّلة وليست بديلاً عن العلاج، وعند ألم صدر مستمر أو صعوبة تنفس شديدة يُطلب الإسعاف فوراً.</li>
+        </ul>
+      </details>
       <hr style="border:none; border-top:1px solid var(--border-soft); margin:16px 0;" />
       <div class="section-title" style="font-size:1rem;"><span>🏞️</span><span id="uiGuidedSceneTitle">فيديوهات الطبيعة الحية + خيار التعليق الصوتي</span></div>
       <div class="narration-toggle-bar">
@@ -2654,7 +2659,7 @@
       <div class="skill-grid">
         <div class="skill-box">
           <h4>💤 <span data-t="sl478">تنفس النوم 4-7-8</span></h4>
-          <p data-t="sl478Desc">شهيق هادئ 4 ثوانٍ، حبس لطيف 7 ثوانٍ، زفير طويل 8 ثوانٍ لإبطاء الإيقاع الحيوي.</p>
+          <p data-t="sl478Desc">شهيق هادئ 4 ثوانٍ، حبس لطيف 7 ثوانٍ، زفير طويل 8 ثوانٍ. تكفي ٤ دورات في البداية، ويُوقَف التمرين عند أي دوخة.</p>
           <button type="button" class="primary-btn" data-action="startSleepBreath">▶️ <span data-t="btnStart">ابدأ الآن</span></button>
         </div>
         <div class="skill-box">
@@ -2678,8 +2683,8 @@
       <p class="section-desc" data-t="panicToolkitDesc">تمارين تفاعلية قصيرة يمكن اللجوء إليها فوراً عند الشعور بالتوتر أو بداية الهلع.</p>
       <div class="skill-grid">
         <div class="skill-box">
-          <h4>🌬️ <span data-t="panicBreathTitle">تنفّس الطوارئ (٤-٧-٨)</span></h4>
-          <p data-t="panicBreathDesc">اضغطي ابدئي وتابعي الكرة: شهيق ٤ ثوانٍ، حبس ٧ ثوانٍ، زفير بطيء ٨ ثوانٍ.</p>
+          <h4>🌬️ <span data-t="panicBreathTitle">تنفّس الطوارئ (٤-٦)</span></h4>
+          <p data-t="panicBreathDesc">اضغطي ابدئي وتابعي الكرة: شهيق ٤ ثوانٍ من الأنف إلى البطن، ثم زفير بطيء ٦ ثوانٍ بلا حبس للنفس.</p>
           <div class="breath-circle-wrap" style="padding:8px 0;">
             <div id="panicBreathOrb" class="breath-orb" style="width:110px; height:110px; font-size:0.82rem;" data-t="panicBreathReady">جاهزة</div>
             <div style="display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; justify-content:center;">
@@ -2838,6 +2843,31 @@
         <button type="button" class="primary-btn" data-action="wtPrintOpen" data-wt="print"></button>
       </div>
       <ul class="grat-list" id="wtList"></ul>
+      <div class="grat-sub" id="gratitudeSection" role="region" aria-labelledby="gratitudeTitle">
+        <div class="section-title"><span aria-hidden="true">🌻</span><span id="gratitudeTitle" data-t="gratTitle">دفتر الامتنان</span></div>
+        <p class="section-desc" data-t="gratDesc">كل يوم، اكتبي ثلاثة أشياء جميلة حدثت لكِ، مهما كانت صغيرة. الامتنان يذكّر القلب بنعم الله.</p>
+        <p class="section-desc" style="font-size:0.78rem; margin-top:4px;" data-t="gratPrivacy">🔒 ما تكتبينه يُحفظ على جهازكِ فقط، ولا يُرسل لأي مكان.</p>
+        <div class="grat-form">
+          <label class="sr-only" for="gratInput1" data-t="gratLabel1">الشيء الأول</label>
+          <input type="text" id="gratInput1" class="text-input grat-input" maxlength="200" data-t-ph="gratPh1" placeholder="١. شيء جميل حدث اليوم..." />
+          <label class="sr-only" for="gratInput2" data-t="gratLabel2">الشيء الثاني</label>
+          <input type="text" id="gratInput2" class="text-input grat-input" maxlength="200" data-t-ph="gratPh2" placeholder="٢. شخص أنا ممتنة لوجوده..." />
+          <label class="sr-only" for="gratInput3" data-t="gratLabel3">الشيء الثالث</label>
+          <input type="text" id="gratInput3" class="text-input grat-input" maxlength="200" data-t-ph="gratPh3" placeholder="٣. نعمة صغيرة لاحظتها..." />
+          <div class="grat-actions">
+            <button type="button" class="primary-btn" data-action="saveGratitude" data-t="gratSave">حفظ في الدفتر</button>
+            <span id="gratSavedMsg" role="status" class="grat-saved"></span>
+          </div>
+        </div>
+        <h4 class="grat-list-title" data-t="gratListTitle">صفحات دفتري</h4>
+        <div class="chip-row" id="gratExportBar" style="margin-bottom:8px;">
+          <select id="gratScope" class="select-pill"><option value="all" data-t="gratScopeAll">كل الصفحات</option><option value="sel" data-t="gratScopeSel">الصفحات المحددة</option></select>
+          <button type="button" class="secondary-btn" data-action="exportGrat" data-fmt="txt" data-t="gratExportTxt">⬇ ملف نصي</button>
+          <button type="button" class="secondary-btn" data-action="exportGrat" data-fmt="pdf" data-t="gratExportPdf">⬇ مستند للطباعة</button>
+          <button type="button" class="secondary-btn" data-action="exportGrat" data-fmt="print" data-t="gratPrint">🖨 طباعة</button>
+        </div>
+        <ul class="grat-list" id="gratList"></ul>
+      </div>
     </section>
     <!-- FOOTER COPYRIGHT -->
     <footer class="app-footer">
@@ -3083,7 +3113,7 @@
           termsHtmlF: "<h4 style=\"color: #c4b5fd;\">شروط الاستخدام وإخلاء المسؤولية</h4>\n          <ul>\n            <li><strong>الغرض من المنصة:</strong> «إنقاذ حياة» مساحة رقمية داعمة للاسترخاء والتنفس وتنظيم المشاعر، ولا تُعد بديلاً عن التشخيص أو العلاج الطبي والنفسي المتخصص.</li>\n            <li><strong>حالات الطوارئ:</strong> عند التعرض لأزمة نفسية حادة أو خطر فوري، يُرجى استخدام زر <strong>الطوارئ</strong> والاتصال بخدمات الطوارئ والدعم المعتمدة في بلدكِ فوراً.</li>\n            <li><strong>الملكية الفكرية:</strong> التصميم والفكرة والكود البرمجي ملكية فكرية محفوظة لـ <strong>Basmala Garawy</strong>؛ يُسمح بالاستخدام الشخصي غير التجاري ويُمنع النسخ أو إعادة النشر التجاري دون إذن مسبق.</li>\n          </ul>",
           termsHtmlM: "<h4 style=\"color: #c4b5fd;\">شروط الاستخدام وإخلاء المسؤولية</h4>\n          <ul>\n            <li><strong>الغرض من المنصة:</strong> «إنقاذ حياة» مساحة رقمية داعمة للاسترخاء والتنفس وتنظيم المشاعر، ولا تُعد بديلاً عن التشخيص أو العلاج الطبي والنفسي المتخصص.</li>\n            <li><strong>حالات الطوارئ:</strong> عند التعرض لأزمة نفسية حادة أو خطر فوري، يُرجى استخدام زر <strong>الطوارئ</strong> والاتصال بخدمات الطوارئ والدعم المعتمدة في بلدكَ فوراً.</li>\n            <li><strong>الملكية الفكرية:</strong> التصميم والفكرة والكود البرمجي ملكية فكرية محفوظة لـ <strong>Basmala Garawy</strong>؛ يُسمح بالاستخدام الشخصي غير التجاري ويُمنع النسخ أو إعادة النشر التجاري دون إذن مسبق.</li>\n          </ul>",
           dir: "rtl", speech: "ar-SA",
-          mo: {"b4dtChecklistDesc": "نفّذ الخطوات التالية بالترتيب أثناء التمرين لكسر دائرة الخوف:", "gratDesc": "كل يوم، اكتب ثلاثة أشياء جميلة حدثت لك، مهما كانت صغيرة. الامتنان يذكّر القلب بنعم الله.", "gratPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "gratPh2": "٢. شخص أنا ممتن لوجوده...", "gratEmpty": "دفترك فارغ الآن. ابدأ بأول صفحة اليوم.", "gratNeedOne": "اكتب شيئًا واحدًا على الأقل.", "gratDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "artDesc": "اختر أشكال تلوين متعددة ولون أو مشهد خلفية للرسمة، ثم حوّل الرسمة كلها فوراً لصورة ثلاثية الأبعاد حية قابلة للطباعة والنشر.", "colorMoodBadge": "✨ ألوان متناغمة لمزاجك", "lotusStage2": "تتفتح البتلات الوسطى بنعومة.. تنفسك يمنحها الحياة", "moodCalm": "هادئ", "panicBreathDesc": "اضغط ابدأ وتابع الكرة: شهيق ٤ ثوانٍ، حبس ٧ ثوانٍ، زفير بطيء ٨ ثوانٍ.", "btnPanicBreathStart": "ابدأ التنفّس", "panicBreathReady": "جاهز", "panicGroundIntro": "اضغط لبدء رحلة حسّية قصيرة تعيدك للحظة الحالية خطوة بخطوة.", "btnPanicGroundReset": "ابدأ من جديد", "panicGroundDone": "أَحْسَنْتَ! أَعَدْتَ رَبْطَ نَفْسِكَ بِالْحَاضِرِ خُطْوَةً بِخُطْوَةٍ. 🌿", "panicMuscleReady": "اضغط لتبدأ", "btnPanicMuscleStart": "ابدأ ٣ جولات", "panicMuscleTense": "⚡ اِقْبِضْ قَبْضَتَيْكَ بِقُوَّةٍ...", "panicMuscleRelease": "🌊 أَرْخِ يَدَيْكَ تَمَامًا وَاشْعُرْ بِالْفَرْقِ...", "panicMuscleDoneMsg": "رَائِعٌ، انْتَهَتِ الْجَوْلَاتُ الثَّلَاثُ. لَاحِظِ الْفَرْقَ فِي جِسْمِكَ الْآنَ.", "panicJournalPlaceholder": "دوّن هنا ما الذي أتجنّبه، وما الذي أخشى حدوثه...", "breathDesc": "تنفّس مع الإيقاع الهادئ أو شاهد مشهداً طبيعياً حياً مع إمكانية تفعيل أو إلغاء التعليق الصوتي.", "gratNoSel": "حدد صفحة واحدة على الأقل أولاً.", "wtDesc": "اكتب ما في قلبك بحرية، فالكتابة تفرّغ الأفكار وتمنحك وضوحاً وهدوءاً. اختر سؤالاً يساعدك على البدء أو اكتب ما تشاء.", "wtPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "wtPromptLabel": "اختر سؤالاً للبدء (اختياري):", "wtPh": "اكتب هنا بحرية، لا أحد يقرأ سواك...", "wtEmpty": "لا توجد صفحات بعد. ابدأ بأول صفحة.", "wtNeedText": "اكتب شيئاً أولاً.", "wtDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "wtPrompts": ["ما الذي يثقل قلبك الآن؟ اكتبه كما هو دون ترتيب.", "اكتب رسالة لنفسك قبل عام تطمئنه فيها.", "ما الذي تحتاجه اليوم، وما أصغر خطوة تقدر عليها؟", "صف شعورك كأنه طقس: غائم، ممطر، مشمس؟ ولماذا؟", "اكتب عن شيء تغلبتَ عليه سابقاً وما الذي ساعدك."], "guideHtml": "<p>مرحباً بك في «إنقاذ حياة». دليل سريع لكل الأدوات:</p><ul>\n<li><strong>الشريط العلوي:</strong> بدّل اللغة (العربية، English، Français) والجنس لتتغير كل النصوص تلقائياً، واضغط على اسم الموقع للعودة إلى الرئيسية، وزر 🔇 يوقف كل الأصوات فوراً، وزر الطوارئ للمساعدة العاجلة.</li>\n<li><strong>الرفيق الذكي:</strong> اكتب أو تحدّث بالميكروفون، واختر الرفيق وأخبره باسمك ومزاجك. اضغط عليه للطبطبة. وضع «التحدث أثناء التنقل» يُبقي الحوار مستمراً.</li>\n<li><strong>دفتر الامتنان:</strong> اكتب ثلاثة أشياء جميلة يومياً، ثم صدّر صفحاتك بصيغة ملف نصي أو مستند للطباعة أو اطبعها (الكل أو المحدد). كل شيء يُحفظ على جهازك فقط.</li>\n<li><strong>العلاج بالكتابة:</strong> اختر سؤالاً أو اكتب بحرية ثم احفظ الصفحة؛ تبقى على جهازك فقط.</li>\n<li><strong>أصوات الطبيعة:</strong> أصوات بلا موسيقى مع التحكم بالمستوى وملف صوتي خاص؛ لكل صوت زر ⏹ لإيقافه.</li>\n<li><strong>حقيبة الأمان:</strong> عدّاد اللحظة، تهدئة صامتة وسط الناس، رسالة لنفسك، وإفراغ الأفكار المتلاشي.</li>\n<li><strong>التنفس والطبيعة:</strong> تنفس التهدئة والمربع مع عدّ صوتي بالثواني، ومشاهد طبيعة حية مع تعليق صوتي اختياري وتكبير 🔍+ وتصغير 🔍-.</li>\n<li><strong>العلاج بالفن:</strong> ارسم بالفرشاة أو الظلال أو الممحاة، واختر القوالب والخلفيات وألوان المزاج، وحوّل الرسمة إلى مجسّم ثلاثي الأبعاد حي، ثم احفظها أو شاركها أو اطبعها، مع تكبير وتصغير 🔍.</li>\n<li><strong>مهارات التوازن:</strong> التوقّف وتهدئة الجسد والوعي والاحتضان والتأريض بالحواس وإعادة صياغة الأفكار مع توجيه صوتي.</li>\n<li><strong>نوبات الهلع:</strong> أدوات فورية وبرنامج بيرغن للتعرّض مع مؤقت وقائمة خطوات ومتابعة الوقاية اليومية. تمارين التعرّض الجسدي بإشراف مختص.</li>\n<li><strong>النوم والأرق:</strong> تنفس 4-7-8 ومسح الجسد ومطر ليلي مع توجيه صوتي.</li>\n<li><strong>تنبيه:</strong> الموقع داعم وليس بديلاً عن العلاج المتخصص. في الخطر الفوري اضغط زر الطوارئ أو اتصل بالطوارئ 112.</li></ul>"},
+          mo: {"b4dtChecklistDesc": "نفّذ الخطوات التالية بالترتيب أثناء التمرين لكسر دائرة الخوف:", "gratDesc": "كل يوم، اكتب ثلاثة أشياء جميلة حدثت لك، مهما كانت صغيرة. الامتنان يذكّر القلب بنعم الله.", "gratPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "gratPh2": "٢. شخص أنا ممتن لوجوده...", "gratEmpty": "دفترك فارغ الآن. ابدأ بأول صفحة اليوم.", "gratNeedOne": "اكتب شيئًا واحدًا على الأقل.", "gratDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "artDesc": "اختر أشكال تلوين متعددة ولون أو مشهد خلفية للرسمة، ثم حوّل الرسمة كلها فوراً لصورة ثلاثية الأبعاد حية قابلة للطباعة والنشر.", "colorMoodBadge": "✨ ألوان متناغمة لمزاجك", "lotusStage2": "تتفتح البتلات الوسطى بنعومة.. تنفسك يمنحها الحياة", "moodCalm": "هادئ", "panicBreathDesc": "اضغط ابدأ وتابع الكرة: شهيق ٤ ثوانٍ من الأنف إلى البطن، ثم زفير بطيء ٦ ثوانٍ بلا حبس للنفس.", "btnPanicBreathStart": "ابدأ التنفّس", "panicBreathReady": "جاهز", "panicGroundIntro": "اضغط لبدء رحلة حسّية قصيرة تعيدك للحظة الحالية خطوة بخطوة.", "btnPanicGroundReset": "ابدأ من جديد", "panicGroundDone": "أَحْسَنْتَ! أَعَدْتَ رَبْطَ نَفْسِكَ بِالْحَاضِرِ خُطْوَةً بِخُطْوَةٍ. 🌿", "panicMuscleReady": "اضغط لتبدأ", "btnPanicMuscleStart": "ابدأ ٣ جولات", "panicMuscleTense": "⚡ اِقْبِضْ قَبْضَتَيْكَ بِقُوَّةٍ...", "panicMuscleRelease": "🌊 أَرْخِ يَدَيْكَ تَمَامًا وَاشْعُرْ بِالْفَرْقِ...", "panicMuscleDoneMsg": "رَائِعٌ، انْتَهَتِ الْجَوْلَاتُ الثَّلَاثُ. لَاحِظِ الْفَرْقَ فِي جِسْمِكَ الْآنَ.", "panicJournalPlaceholder": "دوّن هنا ما الذي أتجنّبه، وما الذي أخشى حدوثه...", "breathDesc": "تنفّس مع الإيقاع الهادئ أو شاهد مشهداً طبيعياً حياً مع إمكانية تفعيل أو إلغاء التعليق الصوتي.", "gratNoSel": "حدد صفحة واحدة على الأقل أولاً.", "wtDesc": "اكتب ما في قلبك بحرية، فالكتابة تفرّغ الأفكار وتمنحك وضوحاً وهدوءاً. اختر سؤالاً يساعدك على البدء أو اكتب ما تشاء.", "wtPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "wtPromptLabel": "اختر سؤالاً للبدء (اختياري):", "wtPh": "اكتب هنا بحرية، لا أحد يقرأ سواك...", "wtEmpty": "لا توجد صفحات بعد. ابدأ بأول صفحة.", "wtNeedText": "اكتب شيئاً أولاً.", "wtDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "wtPrompts": ["ما الذي يثقل قلبك الآن؟ اكتبه كما هو دون ترتيب.", "اكتب رسالة لنفسك قبل عام تطمئنه فيها.", "ما الذي تحتاجه اليوم، وما أصغر خطوة تقدر عليها؟", "صف شعورك كأنه طقس: غائم، ممطر، مشمس؟ ولماذا؟", "اكتب عن شيء تغلبتَ عليه سابقاً وما الذي ساعدك."], "guideHtml": "<p>مرحباً بك في «إنقاذ حياة». دليل سريع لكل الأدوات:</p><ul>\n<li><strong>الشريط العلوي:</strong> بدّل اللغة (العربية، English، Français) والجنس لتتغير كل النصوص تلقائياً، واضغط على اسم الموقع للعودة إلى الرئيسية، وزر 🔇 يوقف كل الأصوات فوراً، وزر الطوارئ للمساعدة العاجلة.</li>\n<li><strong>الرفيق الذكي:</strong> اكتب أو تحدّث بالميكروفون، واختر الرفيق وأخبره باسمك ومزاجك. اضغط عليه للطبطبة. وضع «التحدث أثناء التنقل» يُبقي الحوار مستمراً.</li>\n<li><strong>دفتر الامتنان:</strong> اكتب ثلاثة أشياء جميلة يومياً، ثم صدّر صفحاتك بصيغة ملف نصي أو مستند للطباعة أو اطبعها (الكل أو المحدد). كل شيء يُحفظ على جهازك فقط.</li>\n<li><strong>العلاج بالكتابة:</strong> اختر سؤالاً أو اكتب بحرية ثم احفظ الصفحة؛ تبقى على جهازك فقط.</li>\n<li><strong>أصوات الطبيعة:</strong> أصوات بلا موسيقى مع التحكم بالمستوى وملف صوتي خاص؛ لكل صوت زر ⏹ لإيقافه.</li>\n<li><strong>حقيبة الأمان:</strong> عدّاد اللحظة، تهدئة صامتة وسط الناس، رسالة لنفسك، وإفراغ الأفكار المتلاشي.</li>\n<li><strong>التنفس والطبيعة:</strong> تنفس التهدئة والمربع مع عدّ صوتي بالثواني، ومشاهد طبيعة حية مع تعليق صوتي اختياري وتكبير 🔍+ وتصغير 🔍-.</li>\n<li><strong>العلاج بالفن:</strong> ارسم بالفرشاة أو الظلال أو الممحاة، واختر القوالب والخلفيات وألوان المزاج، وحوّل الرسمة إلى مجسّم ثلاثي الأبعاد حي، ثم احفظها أو شاركها أو اطبعها، مع تكبير وتصغير 🔍.</li>\n<li><strong>مهارات التوازن:</strong> التوقّف وتهدئة الجسد والوعي والاحتضان والتأريض بالحواس وإعادة صياغة الأفكار مع توجيه صوتي.</li>\n<li><strong>نوبات الهلع:</strong> أدوات فورية وبرنامج بيرغن للتعرّض مع مؤقت وقائمة خطوات ومتابعة الوقاية اليومية. تمارين التعرّض الجسدي بإشراف مختص.</li>\n<li><strong>النوم والأرق:</strong> تنفس 4-7-8 ومسح الجسد ومطر ليلي مع توجيه صوتي.</li>\n<li><strong>تنبيه:</strong> الموقع داعم وليس بديلاً عن العلاج المتخصص. في الخطر الفوري اضغط زر الطوارئ أو اتصل بالطوارئ 112.</li></ul>"},
           navStopAll: "🔇 إيقاف كل الأصوات",
           gratScopeAll: "كل الصفحات",
           gratScopeSel: "الصفحات المحددة",
@@ -3182,7 +3212,7 @@
           panicSource: "المصدر: دراسة بيرغن، الصفحتان ٣–٤",
           panicToolkitLabel: "🧰 أدوات اللحظة الفورية", panicToolkitDesc: "تمارين تفاعلية قصيرة يمكن اللجوء إليها فوراً عند الشعور بالتوتر أو بداية الهلع.",
           panicReflectLabel: "🩶 برنامج بيرغن للتعرّض التدريجي",
-          panicBreathTitle: "تنفّس الطوارئ (٤-٧-٨)", panicBreathDesc: "اضغطي ابدئي وتابعي الكرة: شهيق ٤ ثوانٍ، حبس ٧ ثوانٍ، زفير بطيء ٨ ثوانٍ.",
+          panicBreathTitle: "تنفّس الطوارئ (٤-٦)", panicBreathDesc: "اضغطي ابدئي وتابعي الكرة: شهيق ٤ ثوانٍ من الأنف إلى البطن، ثم زفير بطيء ٦ ثوانٍ بلا حبس للنفس.",
           btnPanicBreathStart: "ابدئي التنفّس", panicBreathReady: "جاهزة",
           panicGroundTitle: "تأريض ٥-٤-٣-٢-١", panicGroundIntro: "اضغطي لبدء رحلة حسّية قصيرة تعيدكِ للحظة الحالية خطوة بخطوة.",
           btnPanicGroundNext: "الخطوة التالية", btnPanicGroundReset: "ابدئي من جديد", panicGroundDone: "أَحْسَنْتِ! أَعَدْتِ رَبْطَ نَفْسِكِ بِالْحَاضِرِ خُطْوَةً بِخُطْوَةٍ. 🌿",
@@ -3219,7 +3249,15 @@
           videoNarrationLabel: "التعليق الصوتي المرافق لمشاهد الطبيعة:",
           breathTitle: "التنفس التفاعلي ومشاهد الطبيعة الموجهة",
           breathDesc: "تنفّسي مع الإيقاع الهادئ أو شاهدي مشهداً طبيعياً حياً مع إمكانية تفعيل أو إلغاء التعليق الصوتي.",
-          btnBreathCalm: "تنفس التهدئة (4-4-6)", btnBreathBox: "تنفس المربع (4-4-4-4)",
+          btnBreathCalm: "تنفس التهدئة (4-6)", btnBreathBox: "تنفس المربع (4-4-4-4)",
+          breathSafeTitle: "🩺 إرشادات التنفس الآمن والفعّال",
+          breathSafe1: "يُفضَّل الجلوس أو الاستلقاء بوضع مريح ووضع يد على البطن؛ ليرتفع البطن أكثر من الصدر (التنفس الحجابي).",
+          breathSafe2: "الشهيق هادئ من الأنف، والزفير بطيء وأطول من الشهيق، دون إجبار النفس ودون مبالغة في العمق لتجنّب فرط التهوية.",
+          breathSafe3: "عند الشعور بدوخة أو تنميل أو خفقان أو ضيق في الصدر: يُوقَف التمرين ويُترك التنفس طبيعياً.",
+          breathSafe4: "تمارين حبس النفس (المربع و٤-٧-٨) اختيارية ولا تُستخدم أثناء نوبة الهلع؛ ويُستشار الطبيب قبلها عند الربو أو أمراض الرئة أو القلب أو ضغط الدم أو الحمل.",
+          breathSafe5: "الجلسة المقترحة نحو ٥ دقائق يومياً (٦ أنفاس في الدقيقة تقريباً). التمارين مكمِّلة وليست بديلاً عن العلاج، وعند ألم صدر مستمر أو صعوبة تنفس شديدة يُطلب الإسعاف فوراً.",
+          breathCycle: "الدورة {n} من {m}",
+          breathDone: "انتهت الجلسة. يعود التنفس الآن إلى إيقاعه الطبيعي، ولا بأس بلحظة هدوء.",
           btnGuide: "توجيه صوتي", btnNextPart: "الجزء التالي", btnSleepMode: "تشغيل جلسة النوم", btnStart: "ابدأ الآن",
           moodAnx: "قلق", moodSad: "حزن", moodTired: "إرهاق", moodCalm: "هادئة",
           videoNarrationOn: "التعليق الصوتي: مُفعّل", videoNarrationOff: "التعليق الصوتي: مُلغى",
@@ -3237,7 +3275,7 @@
           sk54321: "تأريض الحواس الخمس (5-4-3-2-1)", skReframe: "إعادة صياغة الفكرة بلطف",
           sleepTitle: "تمارين النوم العميق وتهدئة الأرق", sleepDesc: "روتين ليلي لطيف لإراحة العقل وإرخاء الجسد قبل النوم.",
           sl478: "تنفس النوم 4-7-8",
-          sl478Desc: "شهيق هادئ 4 ثوانٍ، حبس لطيف 7 ثوانٍ، زفير طويل 8 ثوانٍ لإبطاء الإيقاع الحيوي.",
+          sl478Desc: "شهيق هادئ 4 ثوانٍ، حبس لطيف 7 ثوانٍ، زفير طويل 8 ثوانٍ. تكفي ٤ دورات في البداية، ويُوقَف التمرين عند أي دوخة.",
           slScan: "مسح واسترخاء الجسد التدريجي", slNight: "صوت المطر الليلي + توجيه النوم",
           bottomStopLabel: "إيقاف كل الأصوات", audioStopped: "الصوت متوقف حالياً",
           sosHeading: "مساعدة عاجلة وطوارئ", sosLine1: "📞 الخط الساخن لوزارة الصحة الكويتية", sosLine2: "🚑 طوارئ الإسعاف والنجدة", sosBtnClose: "إغلاق",
@@ -3520,7 +3558,7 @@
           panicSource: "Source: Bergen study, pages 3–4",
           panicToolkitLabel: "🧰 In-the-Moment Toolkit", panicToolkitDesc: "Short interactive exercises you can turn to right away when you feel tense or notice panic starting.",
           panicReflectLabel: "🩶 Bergen Gradual Exposure Program",
-          panicBreathTitle: "Emergency Breath (4-7-8)", panicBreathDesc: "Press start and follow the orb: inhale 4 seconds, hold 7 seconds, slow exhale 8 seconds.",
+          panicBreathTitle: "Emergency Breath (4-6)", panicBreathDesc: "Press start and follow the orb: inhale through the nose for 4 seconds into your belly, then exhale slowly for 6 seconds. No breath-holding.",
           btnPanicBreathStart: "Start Breathing", panicBreathReady: "Ready",
           panicGroundTitle: "5-4-3-2-1 Grounding", panicGroundIntro: "Tap to begin a short sensory journey that brings you back to the present, step by step.",
           btnPanicGroundNext: "Next Step", btnPanicGroundReset: "Start Over", panicGroundDone: "Well done! You reconnected with the present, step by step. 🌿",
@@ -3557,7 +3595,15 @@
           videoNarrationLabel: "Voiceover accompanying nature scenes:",
           breathTitle: "Interactive Breathing & Guided Nature Scenes",
           breathDesc: "Breathe along with a gentle rhythm or watch a live nature scene with optional voiceover.",
-          btnBreathCalm: "Calm Breath (4-4-6)", btnBreathBox: "Box Breath (4-4-4-4)",
+          btnBreathCalm: "Calm Breath (4-6)", btnBreathBox: "Box Breath (4-4-4-4)",
+          breathSafeTitle: "🩺 Safe & effective breathing tips",
+          breathSafe1: "Sit or lie comfortably with one hand on your belly so it rises more than your chest (diaphragmatic breathing).",
+          breathSafe2: "Inhale gently through the nose and exhale slowly, longer than the inhale. Don’t force it or over-breathe, to avoid hyperventilation.",
+          breathSafe3: "If you feel dizzy, tingling, palpitations or chest tightness, stop and let your breathing return to normal.",
+          breathSafe4: "Breath-hold exercises (Box and 4-7-8) are optional and should not be used during a panic attack. Ask your doctor first if you have asthma, lung or heart disease, high blood pressure, or are pregnant.",
+          breathSafe5: "A suggested session is about 5 minutes a day (around 6 breaths per minute). These exercises complement, not replace, treatment. For persistent chest pain or severe breathlessness, call emergency services immediately.",
+          breathCycle: "Cycle {n} of {m}",
+          breathDone: "Session complete. Your breathing is returning to its natural rhythm — take a quiet moment.",
           btnGuide: "Voice Guide", btnNextPart: "Next Area", btnSleepMode: "Start Sleep Session", btnStart: "Start Now",
           moodAnx: "Anxious", moodSad: "Sad", moodTired: "Tired", moodCalm: "Calm",
           videoNarrationOn: "Voiceover: ON", videoNarrationOff: "Voiceover: OFF",
@@ -3575,7 +3621,7 @@
           sk54321: "5-4-3-2-1 Sensory Grounding", skReframe: "Gentle Thought Reframe",
           sleepTitle: "Deep Sleep & Insomnia Wind-Down", sleepDesc: "A soft evening routine to rest mind and body before sleep.",
           sl478: "4-7-8 Sleep Breathing",
-          sl478Desc: "Gentle 4 seconds inhale, soft 7 seconds hold, long 8 seconds exhale to slow your rhythm.",
+          sl478Desc: "Gentle 4-second inhale, soft 7-second hold, long 8-second exhale. 4 cycles are enough to start; stop if you feel dizzy.",
           slScan: "Progressive Body Scan", slNight: "Night Rain + Sleep Guidance",
           bottomStopLabel: "Stop All Sounds", audioStopped: "Audio is currently stopped",
           sosHeading: "Urgent Help & Emergency", sosLine1: "📞 Kuwait Ministry of Health hotline", sosLine2: "🚑 Ambulance & Emergency", sosBtnClose: "Close",
@@ -3855,7 +3901,7 @@
           panicSource: "Source : étude de Bergen, pages 3–4",
           panicToolkitLabel: "🧰 Boîte à Outils de l'Instant", panicToolkitDesc: "De courts exercices interactifs à utiliser dès que vous sentez une tension ou le début d'une panique.",
           panicReflectLabel: "🩶 Programme d'Exposition Graduelle de Bergen",
-          panicBreathTitle: "Respiration d'Urgence (4-7-8)", panicBreathDesc: "Appuyez sur démarrer et suivez la bulle : inspirez 4 secondes, retenez 7 secondes, expirez lentement 8 secondes.",
+          panicBreathTitle: "Respiration d'Urgence (4-6)", panicBreathDesc: "Appuyez sur démarrer et suivez la bulle : inspirez 4 secondes par le nez vers le ventre, puis expirez lentement 6 secondes, sans retenir votre souffle.",
           btnPanicBreathStart: "Démarrer la Respiration", panicBreathReady: "Prête",
           panicGroundTitle: "Ancrage 5-4-3-2-1", panicGroundIntro: "Appuyez pour commencer un court parcours sensoriel qui vous ramène au moment présent, étape par étape.",
           btnPanicGroundNext: "Étape Suivante", btnPanicGroundReset: "Recommencer", panicGroundDone: "Bravo ! Vous vous êtes reconnectée au présent, étape par étape. 🌿",
@@ -3892,7 +3938,15 @@
           videoNarrationLabel: "Voix off accompagnant les scènes naturelles :",
           breathTitle: "Respiration Interactive et Scènes Naturelles",
           breathDesc: "Respirez à un rythme doux ou observez une scène naturelle avec voix off optionnelle.",
-          btnBreathCalm: "Respiration Calme (4-4-6)", btnBreathBox: "Respiration Carrée (4-4-4-4)",
+          btnBreathCalm: "Respiration Calme (4-6)", btnBreathBox: "Respiration Carrée (4-4-4-4)",
+          breathSafeTitle: "🩺 Conseils pour une respiration sûre et efficace",
+          breathSafe1: "Installez-vous assis ou allongé, une main sur le ventre : il doit se soulever plus que la poitrine (respiration diaphragmatique).",
+          breathSafe2: "Inspirez doucement par le nez et expirez lentement, plus longtemps que l’inspiration, sans forcer ni respirer trop profondément (pour éviter l’hyperventilation).",
+          breathSafe3: "En cas de vertige, de fourmillements, de palpitations ou d’oppression thoracique : arrêtez l’exercice et laissez la respiration redevenir normale.",
+          breathSafe4: "Les exercices avec rétention (Carrée et 4-7-8) sont facultatifs et à éviter pendant une crise de panique ; demandez conseil à votre médecin en cas d’asthme, de maladie pulmonaire ou cardiaque, d’hypertension ou de grossesse.",
+          breathSafe5: "Une séance d’environ 5 minutes par jour est suggérée (environ 6 respirations par minute). Ces exercices complètent un traitement sans le remplacer ; en cas de douleur thoracique persistante ou d’essoufflement intense, appelez immédiatement les secours.",
+          breathCycle: "Cycle {n} sur {m}",
+          breathDone: "Séance terminée. Votre respiration retrouve son rythme naturel ; prenez un instant de calme.",
           btnGuide: "Guide Vocal", btnNextPart: "Zone Suivante", btnSleepMode: "Session Sommeil", btnStart: "Commencer",
           moodAnx: "Anxieux", moodSad: "Triste", moodTired: "Fatigué", moodCalm: "Calme",
           videoNarrationOn: "Voix off : ACTIVÉE", videoNarrationOff: "Voix off : DÉSACTIVÉE",
@@ -3910,7 +3964,7 @@
           sk54321: "Ancrage Sensoriel 5-4-3-2-1", skReframe: "Recadrage Doux des Pensées",
           sleepTitle: "Sommeil Profond et Apaisement", sleepDesc: "Routine douce du soir pour reposer le corps et l'esprit.",
           sl478: "Respiration Sommeil 4-7-8",
-          sl478Desc: "Inspiration douce 4 secondes, rétention 7 secondes, expiration longue 8 secondes pour ralentir le rythme.",
+          sl478Desc: "Inspiration douce 4 secondes, rétention 7 secondes, expiration longue 8 secondes. 4 cycles suffisent au début ; arrêtez en cas de vertige.",
           slScan: "Scan Corporel Progressif", slNight: "Pluie Nocturne + Guide Sommeil",
           bottomStopLabel: "Arrêter Tous les Sons", audioStopped: "Audio actuellement arrêté",
           sosHeading: "Aide Urgente et Secours", sosLine1: "📞 Ligne du ministère koweïtien de la Santé", sosLine2: "🚑 Ambulance et Secours", sosBtnClose: "Fermer",
@@ -5750,9 +5804,9 @@
 
       /* ===== BREATHING ENGINE: spoken words only (no numbers), orb duration matches each phase, live visual countdown ===== */
       const BREATH_NAMES = {
-        ar: { "in": "شَهِيقٌ", hold: "حَبْسُ النَّفَسِ", out: "زَفِيرٌ", rest: "رَاحَةٌ" },
-        en: { "in": "Inhale", hold: "Hold", out: "Exhale", rest: "Rest" },
-        fr: { "in": "Inspirez", hold: "Retenez", out: "Expirez", rest: "Pause" }
+        ar: { "in": "شَهِيقٌ", hold: "حَبْسُ النَّفَسِ", out: "زَفِيرٌ بَطِيءٌ", rest: "رَاحَةٌ" },
+        en: { "in": "Inhale", hold: "Hold", out: "Slow exhale", rest: "Rest" },
+        fr: { "in": "Inspirez", hold: "Retenez", out: "Expirez lentement", rest: "Pause" }
       };
       function breathLangKey() { return currentLang.startsWith("ar") ? "ar" : (currentLang === "fr" ? "fr" : "en"); }
       function breathName(kind) { return BREATH_NAMES[breathLangKey()][kind]; }
@@ -5789,22 +5843,42 @@
       }
 
       let breathTimer = null;
+      function setBreathMeta(txt) {
+        const m = document.getElementById("breathMeta");
+        if (m) m.textContent = txt || "";
+      }
       function stopBreathing() {
         clearBreathCounts();
         if (breathTimer) { clearTimeout(breathTimer); breathTimer = null; }
         resetOrb(document.getElementById("breathOrb"), trG().breathReady);
+        setBreathMeta("");
         setCompanionVisualState("idle");
       }
+      /* Evidence-based paced-breathing patterns (seconds). "46" = 6 breaths/min (resonance breathing, exhale longer than inhale, no hold).
+         "box" and "478" include breath-holds, so they are time-limited: ~5 min for box, 4 cycles for 4-7-8 (standard beginner guidance). */
+      const BREATH_PATTERNS = {
+        "46": { seq: [["in", 4], ["out", 6]], cycles: 30 },
+        "box": { seq: [["in", 4], ["hold", 4], ["out", 4], ["rest", 4]], cycles: 18 },
+        "478": { seq: [["in", 4], ["hold", 7], ["out", 8]], cycles: 4 }
+      };
       function startBreathing(pattern) {
         stopBreathing();
         const orb = document.getElementById("breathOrb");
-        let phases;
-        if (pattern === "box") phases = [mkBreathPhase("in", 4), mkBreathPhase("hold", 4), mkBreathPhase("out", 4), mkBreathPhase("rest", 4)];
-        else if (pattern === "478") phases = [mkBreathPhase("in", 4), mkBreathPhase("hold", 7), mkBreathPhase("out", 8)];
-        else phases = [mkBreathPhase("in", 4), mkBreathPhase("hold", 4), mkBreathPhase("out", 6)];
+        const cfg = BREATH_PATTERNS[pattern] || BREATH_PATTERNS["46"];
+        const phases = cfg.seq.map(function (x) { return mkBreathPhase(x[0], x[1]); });
         let i = 0;
         let cycleCount = 0;
         function runPhase() {
+          if (i % phases.length === 0) {
+            if (cycleCount >= cfg.cycles) {
+              const doneMsg = tg("breathDone") || "";
+              stopBreathing();
+              setBreathMeta(doneMsg);
+              if (doneMsg) speakText(doneMsg, false);
+              return;
+            }
+            setBreathMeta((tg("breathCycle") || "{n}/{m}").replace("{n}", cycleCount + 1).replace("{m}", cfg.cycles));
+          }
           const p = phases[i % phases.length];
           renderBreathPhase(orb, p);
           setCompanionVisualState(p.compMode);
@@ -5831,7 +5905,7 @@
         stopPanicBreathing();
         const orb = document.getElementById("panicBreathOrb");
         if (!orb) return;
-        const phases = [mkBreathPhase("in", 4), mkBreathPhase("hold", 7), mkBreathPhase("out", 8)];
+        const phases = [mkBreathPhase("in", 4), mkBreathPhase("out", 6)];
         let i = 0;
         function runPhase() {
           const p = phases[i % phases.length];
@@ -8099,7 +8173,10 @@
         } else if (action === "toggleArtBoardFullscreen") {
           toggleArtBoardFullscreen();
         } else if (action === "interactFloatingCompanion") {
-          if (isCompanionSpeaking()) { stopSpeechOnly(); return; }
+          /* tap cycle: 1) speak  2) silence  3) hide the chat box  (then again: show + speak) */
+          if (isCompanionSpeaking()) { stopSpeechOnly(); window.__floatTapStopped = true; return; }
+          if (window.__floatTapStopped && floatingChatVisible) { window.__floatTapStopped = false; floatingChatVisible = false; updateFloatingChatVisibility(); return; }
+          window.__floatTapStopped = false;
           const floatAv = document.getElementById("floatingAvatarBox");
           if (floatAv) {
             floatAv.classList.remove("hugged");
@@ -8124,7 +8201,7 @@
           sendChatMessage(document.getElementById("floatingChatInput").value);
         } else if (action === "quickBreathingFromDock") {
           switchTab("tabBreath");
-          startBreathing("446");
+          startBreathing("46");
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else if (action === "selectPersonaSlot") {
           selectedPersonaByGender[userGender] = target.dataset.pid;
@@ -8782,9 +8859,9 @@
 <script>
 (function(){
 var SUPABASE_URL="https://oxjaldbhzbngxynaznao.supabase.co",SUPABASE_ANON_KEY="sb_publishable_G4SWFfIdD1soDb_seqSZgA_PB5ONO9a",LK="cms_content_v1",admin=window.name==="cms-admin";
-var data=norm(null),touched=new Map(),mo,tm,sb,sty=new Map(),ordp=new Set(),atr=new Map(),tv={};
+var data=norm(null),touched=new Map(),mo,tm,sb,sty=new Map(),ordp=new Set(),atr=new Map(),tv={},mvs=new Set();
 var CSSOK=/^(color|background|background-color|background-image|font-size|font-weight|font-family|font-style|text-align|text-decoration|text-shadow|letter-spacing|line-height|border|border-color|border-width|border-style|border-radius|padding|margin|width|max-width|min-width|height|min-height|max-height|opacity|box-shadow|filter|transform|gap|direction|display|overflow|object-fit|cursor|z-index|flex|align-items|justify-content|white-space)$/;
-var ATOK=/^(href|placeholder|alt|title|aria-label|target|rel)$/;
+var ATOK=/^(href|placeholder|alt|title|aria-label|target|rel)$/;var DYN="#floatingCompanionDock,#companionQuoteDisplay,#chatMessages";
 var SKIP=/^(SCRIPT|STYLE|NOSCRIPT|SVG|CANVAS|TEXTAREA|SELECT|OPTION|TEMPLATE|CMS-T)$/i;
 var ANI={pulse:"cms-pulse 1.4s ease-in-out infinite",bounce:"cms-bounce 1s ease-in-out infinite",spin:"cms-spin 3s linear infinite",float:"cms-float 3s ease-in-out infinite",shake:"cms-shake .6s ease-in-out infinite"};
 function norm(x){x=x&&typeof x==="object"?x:{};x.t=x.t||{};x.i=x.i||{};x.d=x.d||[];x.a=x.a||[];x.o=x.o||{};x.s=x.s||{};x.at=x.at||{};x.v=x.v||{};x.g=typeof x.g==="string"?x.g:"";return x}
@@ -8808,13 +8885,15 @@ walk(document.body);
 var aid=data.a.map(function(x){return x.id});
 [].forEach.call(document.querySelectorAll("[data-cms-add]"),function(e){if(aid.indexOf(e.dataset.cmsId)<0)e.remove()});
 data.a.forEach(function(x){if(q(x.id))return;var p=q(x.parent);if(!p)return;var h=document.createElement("template");h.innerHTML=x.html;var n=clean(h.content.firstElementChild);if(!n)return;n.setAttribute("data-cms-add","");var f=x.after&&q(x.after);if(f&&f.parentNode===p)p.insertBefore(n,f.nextSibling);else p.appendChild(n)});
-Object.keys(data.o).forEach(function(id){var p=q(id);if(!p)return;if(!p.__oo)p.__oo=[].map.call(p.children,function(e){return e.dataset.cmsId}).filter(Boolean);ordp.add(p);reord(p,data.o[id])});
+var wantP={};Object.keys(data.o).forEach(function(k){(data.o[k]||[]).forEach(function(c){wantP[c]=k})});
+mvs.forEach(function(e){var h=e.__home,w=wantP[e.dataset.cmsId],wp=w?q(w):null;if(!h||!e.isConnected){mvs.delete(e);return}if(wp&&wp!==h.p)return;if(e.parentNode!==h.p&&h.p.isConnected)h.p.insertBefore(e,h.n&&h.n.parentNode===h.p?h.n:null);delete e.__home;mvs.delete(e)});
+Object.keys(data.o).forEach(function(id){var p=q(id);if(!p)return;if(!p.__oo)p.__oo=[].map.call(p.children,function(e){return e.dataset.cmsId}).filter(Boolean);(data.o[id]||[]).forEach(function(cid){var e=q(cid);if(!e||e.parentNode===p||e===document.body||e.contains(p)||wantP[cid]!==id)return;if(!e.__home)e.__home={p:e.parentNode,n:e.nextSibling};mvs.add(e);p.appendChild(e)});ordp.add(p);reord(p,data.o[id])});
 ordp.forEach(function(p){if(!(p.dataset.cmsId in data.o)){if(p.__oo)reord(p,p.__oo);ordp.delete(p)}});
 [].forEach.call(document.querySelectorAll("[data-cms-del]"),function(e){e.removeAttribute("data-cms-del")});
 data.d.forEach(function(id){var e=q(id);if(e)e.setAttribute("data-cms-del","")});
 var T=data.t[variant()]||{};
 touched.forEach(function(r,e){var k=e.dataset.cmsId;if(!(k in T)){if(e.textContent===r.v)e.textContent=r.o;touched.delete(e)}});
-Object.keys(T).forEach(function(k){var e=q(k);if(!e||e.children.length||e.textContent===T[k])return;var r=touched.get(e);touched.set(e,{o:r&&e.textContent===r.v?r.o:e.textContent,v:T[k]});e.textContent=T[k]});
+Object.keys(T).forEach(function(k){var e=q(k);if(!e||e.children.length||e.textContent===T[k]||e.closest(DYN))return;var r=touched.get(e);touched.set(e,{o:r&&e.textContent===r.v?r.o:e.textContent,v:T[k]});e.textContent=T[k]});
 [].forEach.call(document.querySelectorAll("img[data-cms-osrc]"),function(e){if(!(e.dataset.cmsId in data.i)){e.setAttribute("src",e.dataset.cmsOsrc);e.removeAttribute("data-cms-osrc")}});
 Object.keys(data.i).forEach(function(k){var e=q(k);if(e&&e.tagName==="IMG"&&e.getAttribute("src")!==data.i[k]){if(!e.hasAttribute("data-cms-osrc"))e.setAttribute("data-cms-osrc",e.getAttribute("src")||"");e.setAttribute("src",data.i[k])}});
 var S=data.s;
