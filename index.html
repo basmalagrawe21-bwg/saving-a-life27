@@ -2287,12 +2287,6 @@
             <button type="button" class="btn-pill" style="background:rgba(251,191,36,0.18); border-color:rgba(251,191,36,0.55); color:#fde68a;" data-action="hugCompanion">
               <span>🤍</span><span id="uiBtnHug">اضغطي لطبطبة وعبارة جديدة</span>
             </button>
-            <button type="button" class="btn-pill mode-on" id="stageVoiceToggleBtn" data-action="toggleReadingMode">
-              <span id="stageVoiceIcon">🔊</span><span id="stageVoiceLabel">القراءة بصوت: مُفعّلة</span>
-            </button>
-            <button type="button" class="btn-pill mode-off" id="stageWalkTalkBtn" data-action="toggleWalkTalkMode">
-              <span id="stageWalkTalkIcon">🚶‍♀️</span><span id="stageWalkTalkLabel">وضع التحدث أثناء التنقل: متوقف</span>
-            </button>
           </div>
         </div>
         <div class="companion-grid">
@@ -2935,9 +2929,7 @@
         <button type="button" class="floating-send-btn" id="floatingSendBtn" data-action="sendFloatingChat">إرسال</button>
       </div>
       <div class="floating-bubble-actions" id="floatingBubbleActions">
-        <button type="button" class="mini-dock-btn" id="dockWalkTalkBtn" data-action="toggleWalkTalkMode" title="وضع الحوار المستمر أثناء التنقل">🚶‍♀️ حوار التنقل: متوقف</button>
         <button type="button" class="mini-dock-btn" data-action="hugCompanion" id="dockHugBtn">🤍 طبطبة</button>
-        <button type="button" class="mini-dock-btn voice-active" id="dockVoiceToggleBtn" data-action="toggleReadingMode" title="تشغيل أو إيقاف القراءة بصوت عالٍ">🔊 الصوت: يعمل</button>
         <button type="button" class="mini-dock-btn" data-action="quickBreathingFromDock" id="dockBreathBtn">🌬️ تنفس وياي</button>
       </div>
     </div>
@@ -2970,7 +2962,7 @@
         <div class="drawer-group">
           <input type="checkbox" id="autoSpeakCheck" checked hidden />
           <input type="file" id="personaFileInput" accept="audio/*" style="display:none;" />
-          <div id="personaStudioGrid" style="display:flex; flex-direction:column; gap:7px;"></div>
+          <div id="personaStudioGrid" style="display:none;"></div>
           
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn-pill" data-action="toggleLowStim" style="flex:1; justify-content:center;">
@@ -4150,7 +4142,9 @@
       let currentComp = "nori";
       let currentTab = "tabCompanion";
       let hugIdx = 0;
-      let readingMode = true;
+      let readingMode = false;
+      const COMPANION_MUTED = true; /* the companion never speaks aloud */
+      let _narrationCall = false;
       let videoNarrationEnabled = true;
       let walkTalkMode = false;
       let floatingChatVisible = true;
@@ -5309,6 +5303,7 @@
 
       function speakText(text, forceSpeak, onDoneCallback) {
         const done = function () { if (typeof onDoneCallback === "function") onDoneCallback(); };
+        if (COMPANION_MUTED && !_narrationCall) { done(); return; }
         if (!readingMode && !forceSpeak) { done(); return; }
         const autoChk = document.getElementById("autoSpeakCheck");
         if (!forceSpeak && autoChk && !autoChk.checked) { done(); return; }
@@ -6377,7 +6372,8 @@
         playNatureSound(cfg.sound);
         if (videoNarrationEnabled) {
           const narText = currentLang.startsWith("ar") ? (userGender === "m" ? cfg.narrationArM : cfg.narrationAr) : (currentLang === "fr" ? cfg.narrationFr : cfg.narrationEn);
-          speakText(narText, true);
+          _narrationCall = true;
+          try { speakText(narText, true); } finally { _narrationCall = false; }
         }
         if (sceneAnimId) cancelAnimationFrame(sceneAnimId);
         let t = 0;
@@ -7307,7 +7303,7 @@
       const breathCountTimers = [];
       function clearBreathCounts() { breathCountTimers.splice(0).forEach(clearTimeout); }
       function speakCountTick(word) {
-        if (!readingMode || !("speechSynthesis" in window)) return;
+        if (COMPANION_MUTED || !readingMode || !("speechSynthesis" in window)) return;
         const autoChk = document.getElementById("autoSpeakCheck");
         if (autoChk && !autoChk.checked) return;
         const persona = getActivePersona();
@@ -8173,18 +8169,15 @@
         } else if (action === "toggleArtBoardFullscreen") {
           toggleArtBoardFullscreen();
         } else if (action === "interactFloatingCompanion") {
-          /* tap cycle: 1) speak  2) silence  3) hide the chat box  (then again: show + speak) */
-          if (isCompanionSpeaking()) { stopSpeechOnly(); window.__floatTapStopped = true; return; }
-          if (window.__floatTapStopped && floatingChatVisible) { window.__floatTapStopped = false; floatingChatVisible = false; updateFloatingChatVisibility(); return; }
-          window.__floatTapStopped = false;
+          /* silent companion: a tap gives a hug animation and shows / hides the chat box */
           const floatAv = document.getElementById("floatingAvatarBox");
           if (floatAv) {
             floatAv.classList.remove("hugged");
             void floatAv.offsetWidth;
             floatAv.classList.add("hugged");
           }
-          if (!floatingChatVisible) { floatingChatVisible = true; updateFloatingChatVisibility(); }
-          toggleCompanionSpeech("float");
+          floatingChatVisible = !floatingChatVisible;
+          updateFloatingChatVisibility();
         } else if (action === "toggleCompanionSpeech") {
           if (isCompanionSpeaking()) { stopSpeechOnly(); return; }
           const mainAv = document.getElementById("avatar3d");
