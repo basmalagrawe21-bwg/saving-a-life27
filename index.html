@@ -2323,6 +2323,55 @@
     .mood-quicknav button:focus-visible,.mood-sticky-row #btnMoodBack:focus-visible{outline:3px solid rgba(251,191,36,.85);outline-offset:2px}
     @media (prefers-reduced-motion:reduce){.mood-progress span,.mood-quicknav button{transition:none}}
     @media print{.top-header-wrap,.mood-sticky-head{display:none !important}}
+    /* ===== NOTION-STYLE DAILY TRACKING CARD + ZOOM ===== */
+    .mood-zoom{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+    .mood-zoom button{appearance:none;border:1px solid rgba(148,163,184,.4);background:rgba(30,41,59,.85);color:#e2e8f0;border-radius:10px;min-width:38px;height:38px;font:inherit;font-weight:900;cursor:pointer;touch-action:manipulation}
+    .mood-zoom button:active{transform:scale(.94)}
+    .mood-zoom .zoom-pct{min-width:52px;text-align:center;font-size:.8rem;font-weight:900;color:#5eead4;font-variant-numeric:tabular-nums}
+    .notion-card{background:#191919;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 14px;margin:14px 0;color:#e8e8e8;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+    .notion-title{font-size:1.45rem;font-weight:900;color:#fff;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+    .notion-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px;margin-bottom:12px}
+    .notion-tabs button{appearance:none;border:0;background:transparent;color:#b8b8b8;border-radius:8px;padding:7px 12px;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer;touch-action:manipulation}
+    .notion-tabs button.active{background:rgba(255,255,255,.12);color:#fff}
+    .notion-search{margin-inline-start:auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:9px;color:#fff;padding:8px 12px;font:inherit;font-size:.85rem;min-width:130px}
+    .notion-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border:1px solid rgba(255,255,255,.1);border-radius:10px}
+    .notion-table{border-collapse:collapse;min-width:100%;font-size:.88rem}
+    .notion-table th,.notion-table td{border-bottom:1px solid rgba(255,255,255,.09);border-inline-end:1px solid rgba(255,255,255,.07);padding:9px 12px;white-space:nowrap;text-align:start;vertical-align:middle}
+    .notion-table thead th{color:#a8a8a8;font-size:.8rem;font-weight:700;background:#202020;position:sticky;top:0;z-index:2}
+    .notion-table th.daycell,.notion-table td.daycell{position:sticky;inset-inline-start:0;background:#1f1f1f;z-index:1;min-width:170px;font-weight:800;color:#fff}
+    .notion-table thead th.daycell{z-index:3;background:#232323}
+    .notion-table tbody tr:hover td{background:rgba(255,255,255,.03)}
+    .notion-table tbody tr:hover td.daycell{background:#262626}
+    .notion-cell{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:26px}
+    .notion-num{font-weight:800;color:#fff;font-variant-numeric:tabular-nums;min-width:30px}
+    .notion-track{flex:1;min-width:64px;height:7px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+    .notion-fill{height:100%;border-radius:99px}
+    .notion-count{font-size:.72rem;color:#9a9a9a}
+    .notion-empty{color:#9a9a9a;text-align:center;padding:26px 10px;line-height:1.9}
+    .notion-cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .notion-cal-head b{font-size:1.05rem;color:#fff}
+    .notion-cal-head button{appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:9px;width:40px;height:38px;font-size:1.05rem;cursor:pointer}
+    .notion-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+    .notion-cal .dow{text-align:center;color:#9a9a9a;font-size:.74rem;font-weight:800;padding:4px 0}
+    .notion-day{appearance:none;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);border-radius:10px;min-height:64px;padding:6px;color:#e8e8e8;font:inherit;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+    .notion-day.out{opacity:.28}
+    .notion-day.today{border-color:#2dd4bf;box-shadow:0 0 0 1px #2dd4bf inset}
+    .notion-day .dn{font-weight:900;font-size:.85rem}
+    .notion-dots{display:flex;gap:3px;flex-wrap:wrap}
+    .notion-dots i{width:9px;height:9px;border-radius:50%;display:block}
+    .notion-day .avg{font-size:.7rem;color:#a8a8a8}
+    .notion-week-row{display:grid;grid-template-columns:minmax(110px,170px) 1fr 86px;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.9rem}
+    .notion-week-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .notion-week-stats span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;font-size:.85rem;font-weight:800}
+    .notion-detail{margin-top:12px;background:rgba(255,255,255,.05);border:1px solid rgba(45,212,191,.4);border-radius:12px;padding:12px;line-height:1.9}
+    .notion-detail button{margin-inline-start:8px}
+    @media(max-width:560px){.notion-week-row{grid-template-columns:minmax(92px,130px) 1fr 72px}.notion-day{min-height:54px;padding:4px}.notion-search{margin-inline-start:0;width:100%}}
+    .preview-zoombar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+    .preview-zoombar button{appearance:none;border:1px solid rgba(148,163,184,.45);background:rgba(30,41,59,.9);color:#e2e8f0;border-radius:10px;min-width:44px;height:42px;padding:0 14px;font:inherit;font-weight:900;cursor:pointer;touch-action:manipulation}
+    .preview-zoombar .zoom-pct{min-width:58px;text-align:center;font-weight:900;color:#5eead4;font-variant-numeric:tabular-nums}
+    .a4preview-viewport{overflow:auto;-webkit-overflow-scrolling:touch;max-height:72vh;border-radius:10px;background:rgba(2,6,23,.55);padding:8px}
+    .a4preview{min-width:620px}
+    @media print{.preview-zoombar{display:none !important}#moodPreviewPage{zoom:1 !important}}
   </style>
 </head>
 <body class="home-active">
@@ -2389,7 +2438,7 @@
         <div class="mood-sticky-head">
           <div class="mood-sticky-row">
             <h3>📒 <span id="moodLogTitle">سجل المزاج</span></h3>
-            <button type="button" class="btn-pill" data-action="closeMoodPage" id="btnMoodBack">↩ <span id="moodBackLabel">رجوع</span></button>
+            <div class="mood-zoom"><button type="button" data-action="moodZoomOut" id="btnMoodZoomOut">A−</button><span class="zoom-pct" id="moodZoomPct">100%</span><button type="button" data-action="moodZoomIn" id="btnMoodZoomIn">A+</button></div><button type="button" class="btn-pill" data-action="closeMoodPage" id="btnMoodBack">↩ <span id="moodBackLabel">رجوع</span></button>
           </div>
           <nav class="mood-quicknav" id="moodQuickNav" aria-label="Mood log sections">
             <button type="button" data-action="moodJump" data-target="moodSecRecord" id="moodNavRecord">✍️ تسجيل</button>
@@ -2442,7 +2491,7 @@
         <section class="mood-section" id="moodSecEntries" aria-labelledby="moodLogListTitle">
           <h4 class="mood-step"><span class="mood-step-num">4</span><span id="moodLogListTitle">تسجيلاتك</span></h4>
           <p class="section-desc" id="moodHistoryHint"></p>
-          <div id="moodStatsRow"></div>
+          <div id="moodNotion"></div><div id="moodStatsRow"></div>
           <div id="moodGridWrap"></div><div id="moodEntryDetail"></div><div id="moodNotebook"></div><div id="moodLogList"></div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
             <button type="button" class="secondary-btn" id="btnMoodClear" data-action="clearMoodLog">🗑 مسح السجل</button>
@@ -2513,7 +2562,7 @@
             <div id="moodPrintStatus" role="status" style="margin-top:8px;font-size:.86rem;color:#fde68a;"></div>
           </div>
 </section>
-        <section class="mood-section" id="moodPreviewBox" style="display:none"><h4 class="mood-step"><span id="moodPreviewTitle">معاينة قبل الطباعة</span></h4><div class="a4preview" id="moodPreviewPage"></div><div class="mood-print-actions"><button type="button" class="primary-btn" data-action="moodDoPrint" id="btnMoodDoPrint">🖨 طباعة / حفظ PDF</button><button type="button" class="secondary-btn" data-action="moodClosePreview" id="btnMoodClosePreview">إغلاق المعاينة</button></div></section>
+        <section class="mood-section" id="moodPreviewBox" style="display:none"><h4 class="mood-step"><span id="moodPreviewTitle">معاينة قبل الطباعة</span></h4><div class="preview-zoombar"><button type="button" data-action="previewZoomOut" id="btnPreviewZoomOut">−</button><span class="zoom-pct" id="previewZoomPct">100%</span><button type="button" data-action="previewZoomIn" id="btnPreviewZoomIn">＋</button><button type="button" data-action="previewZoomFit" id="btnPreviewFit">⛶ ملاءمة للعرض</button></div><div class="a4preview-viewport" id="moodPreviewViewport"><div class="a4preview" id="moodPreviewPage"></div></div><div class="mood-print-actions"><button type="button" class="primary-btn" data-action="moodDoPrint" id="btnMoodDoPrint">🖨 طباعة / حفظ PDF</button><button type="button" class="secondary-btn" data-action="moodClosePreview" id="btnMoodClosePreview">إغلاق المعاينة</button></div></section>
       </div>
     </div>
   </div>
@@ -9081,6 +9130,7 @@
         { id: "overwhelmed", emoji: "🌊", labels: { ar: "إرهاق ذهني", en: "Overwhelmed", fr: "Débordé" }, color: "#38bdf8" }
       ];
       const MOOD_FEELINGS = [
+        { id: "fear", emoji: "😨", color: "#818cf8", labels: { ar: "خوف", en: "Fear", fr: "Peur" } },
         { id: "angry", emoji: "😠", color: "#f87171", labels: { ar: "غضب", en: "Anger", fr: "Colère" } },
         { id: "stressed", emoji: "😖", color: "#fb923c", labels: { ar: "توتر", en: "Stress", fr: "Stress" } },
         { id: "anxious", emoji: "😰", color: "#f59e0b", labels: { ar: "قلق", en: "Anxiety", fr: "Anxiété" } },
@@ -9148,6 +9198,116 @@
       Object.assign(MOOD_TXT.en,{back:"Back",navRecord:"✍️ Log",navEntries:"📖 Notebook",navCharts:"📊 Charts",navReminder:"⏰ Reminder",navPrint:"🖨 Print"});
       Object.assign(MOOD_TXT.fr,{back:"Retour",navRecord:"✍️ Noter",navEntries:"📖 Carnet",navCharts:"📊 Graphiques",navReminder:"⏰ Rappel",navPrint:"🖨 Imprimer"});
       Object.assign(MOOD_TXT.fr,{openBook:"📖 Ouvrir mon carnet",closeBook:"Fermer le carnet",bookName:"Nom de mon carnet",defaultBook:"Mon carnet d'émotions",index:"Index des jours",decorate:"🎨 Décorer votre carnet",coverColor:"Couleur de couverture",pageStyle:"Style de page",washi:"Ruban washi",fontLbl:"Police",sizeLbl:"Taille",stickers:"Autocollants — touchez pour ajouter, déplacez, ✕ pour retirer",editEntry:"Modifier",saveEdit:"Enregistrer",cancel:"Annuler",edited:"Entrée modifiée ✓",emptyBook:"Votre carnet est prêt ; sa première page attend votre première émotion."});
+      Object.assign(MOOD_TXT.ar,{notionTitle:"بطاقة المتابعة اليومية",notionTable:"جدول يومي",notionCal:"تقويم",notionWeek:"ملخص أسبوعي",notionSearch:"🔍 بحث…",notionDate:"التاريخ",notionEmpty:"لا تسجيلات بعد — أول شعور تحفظه سيظهر هنا في جدوله اليومي.",notionNoMatch:"لا أيام مطابقة للبحث.",notionTimes:"مرات",notionAvg:"المتوسط",notionTop:"أكثر شعور هذا الأسبوع",notionWeekEntries:"تسجيلات الأسبوع",notionVsPrev:"مقارنة بالأسبوع السابق",notionNoPrev:"لا بيانات في الأسبوع السابق للمقارنة.",notionZoomIn:"تكبير الصفحة",notionZoomOut:"تصغير الصفحة",previewFit:"ملاءمة للعرض",previewZoomIn:"تكبير المعاينة",previewZoomOut:"تصغير المعاينة",notionDayDetail:"تفاصيل اليوم"});
+      Object.assign(MOOD_TXT.en,{notionTitle:"Daily Tracking Card",notionTable:"Daily table",notionCal:"Calendar",notionWeek:"Weekly summary",notionSearch:"🔍 Search…",notionDate:"Date",notionEmpty:"No entries yet — your first saved feeling will appear here in its daily table.",notionNoMatch:"No days match your search.",notionTimes:"times",notionAvg:"average",notionTop:"Most frequent feeling this week",notionWeekEntries:"Entries this week",notionVsPrev:"vs previous week",notionNoPrev:"No previous-week data to compare.",notionZoomIn:"Zoom page in",notionZoomOut:"Zoom page out",previewFit:"Fit to width",previewZoomIn:"Zoom preview in",previewZoomOut:"Zoom preview out",notionDayDetail:"Day details"});
+      Object.assign(MOOD_TXT.fr,{notionTitle:"Carte de suivi quotidien",notionTable:"Tableau quotidien",notionCal:"Calendrier",notionWeek:"Résumé hebdomadaire",notionSearch:"🔍 Rechercher…",notionDate:"Date",notionEmpty:"Aucune entrée — votre première émotion enregistrée apparaîtra ici.",notionNoMatch:"Aucun jour ne correspond à la recherche.",notionTimes:"fois",notionAvg:"moyenne",notionTop:"Émotion la plus fréquente cette semaine",notionWeekEntries:"Entrées de la semaine",notionVsPrev:"vs semaine précédente",notionNoPrev:"Aucune donnée la semaine précédente.",notionZoomIn:"Agrandir la page",notionZoomOut:"Réduire la page",previewFit:"Ajuster à la largeur",previewZoomIn:"Agrandir l'aperçu",previewZoomOut:"Réduire l'aperçu",notionDayDetail:"Détails du jour"});
+      let notionView="table", notionQuery="", notionMonth=null, notionDetailKey="";
+      const MOOD_ZOOM_KEY="ghayma_mood_zoom_v1";
+      let moodZoomPct=Math.max(80,Math.min(160,Number(safeStore.get(MOOD_ZOOM_KEY,"100"))||100));
+      let previewZoomPct=100;
+      function applyMoodZoom(){
+        const inner=document.querySelector(".mood-page-inner");if(!inner)return;
+        Array.prototype.forEach.call(inner.children,function(c){if(!c.classList.contains("mood-sticky-head"))c.style.zoom=moodZoomPct/100;});
+        const lbl=document.getElementById("moodZoomPct");if(lbl)lbl.textContent=moodZoomPct+"%";
+        const zi=document.getElementById("btnMoodZoomIn"),zo=document.getElementById("btnMoodZoomOut");
+        if(zi){zi.title=mt("notionZoomIn");zi.setAttribute("aria-label",mt("notionZoomIn"));}
+        if(zo){zo.title=mt("notionZoomOut");zo.setAttribute("aria-label",mt("notionZoomOut"));}
+      }
+      function applyPreviewZoom(){
+        const page=document.getElementById("moodPreviewPage");if(page)page.style.zoom=previewZoomPct/100;
+        const lbl=document.getElementById("previewZoomPct");if(lbl)lbl.textContent=previewZoomPct+"%";
+        const fit=document.getElementById("btnPreviewFit");if(fit)fit.textContent="⛶ "+mt("previewFit");
+      }
+      function notionColumns(log){
+        const order=["fear","sad","angry","tired","happy","anxious","calm","grateful","stressed","overwhelmed","lonely","hopeful","irritable","numb"];
+        const seen={},cols=[];
+        order.forEach(function(id){seen[id]=1;cols.push(feelingInfo(id));});
+        chartMoodOptions().forEach(function(m){if(!seen[m.id]){seen[m.id]=1;cols.push(m);}});
+        (log||[]).forEach(function(e){if(e.mood&&!seen[e.mood]){seen[e.mood]=1;cols.push(feelingInfo(e.mood));}});
+        return cols;
+      }
+      function notionCellData(entries,id){
+        const hits=(entries||[]).filter(function(e){return e.mood===id||(e.feelings||[]).indexOf(id)>=0;});
+        if(!hits.length)return null;
+        const vals=hits.map(function(e){return e.intensity==null?5:Number(e.intensity);});
+        const avg=vals.reduce(function(a,b){return a+b;},0)/vals.length;
+        return {avg:avg,count:hits.length,last:hits[hits.length-1]};
+      }
+      function notionBarHtml(data,color){
+        if(!data)return '<span class="notion-count">—</span>';
+        const v=Math.round(data.avg*10)/10;
+        return '<span class="notion-num">'+v+'</span><span class="notion-track"><span class="notion-fill" style="display:block;width:'+(data.avg*10)+'%;background:'+escHtml(color)+'"></span></span>'+(data.count>1?'<span class="notion-count">×'+data.count+'</span>':"");
+      }
+      function notionDayDetailHtml(log){
+        if(!notionDetailKey)return "";
+        const g=groupMoodByDay(log).find(function(x){return x.key===notionDetailKey;});
+        if(!g)return "";
+        const day=g.date.toLocaleDateString(tr().speech,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+        return '<div class="notion-detail" id="notionDetail"><b>📌 '+escHtml(mt("notionDayDetail"))+" — "+escHtml(day)+'</b>'+g.entries.map(function(e){return '<div>'+moodDetailHtml(e)+'<button type="button" class="secondary-btn" data-action="notionEditEntry" data-id="'+escHtml(e.id)+'">✏️ '+escHtml(mt("editEntry"))+'</button></div>';}).join("")+"</div>";
+      }
+      function renderNotion(log){
+        const w=document.getElementById("moodNotion");if(!w)return;
+        const cols=notionColumns(log);
+        const groups=groupMoodByDay(log).slice().reverse();
+        let body="";
+        if(notionView==="table"){
+          const q=notionQuery.trim().toLowerCase();
+          const rows=groups.filter(function(g){
+            if(!q)return true;
+            const day=g.date.toLocaleDateString(tr().speech,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+            return (day+" "+g.key+" "+g.entries.map(function(e){return entryInfo(e).label;}).join(" ")).toLowerCase().indexOf(q)>=0;
+          });
+          if(!log.length)body='<div class="notion-empty">'+escHtml(mt("notionEmpty"))+"</div>";
+          else if(!rows.length)body='<div class="notion-empty">'+escHtml(mt("notionNoMatch"))+"</div>";
+          else{
+            body='<div class="notion-wrap"><table class="notion-table"><thead><tr><th class="daycell">Aa '+escHtml(mt("dayWord"))+'</th><th>📅 '+escHtml(mt("notionDate"))+"</th>"+cols.map(function(c){return "<th># "+escHtml(c.emoji+" "+c.label)+"</th>";}).join("")+"</tr></thead><tbody>"
+              +rows.map(function(g){
+                const wd=g.date.toLocaleDateString(tr().speech,{weekday:"long"});
+                const dm=String(g.date.getDate()).padStart(2,"0")+"/"+String(g.date.getMonth()+1).padStart(2,"0")+"/"+g.date.getFullYear();
+                return '<tr><td class="daycell"><button type="button" class="notion-cell" data-action="notionDay" data-key="'+g.key+'">📌 '+escHtml(wd+" "+dm)+'</button></td><td>'+dm+"</td>"
+                  +cols.map(function(c){const d=notionCellData(g.entries,c.id);return "<td>"+(d?'<button type="button" class="notion-cell" data-action="notionDay" data-key="'+g.key+'" title="'+escHtml(c.label+" · "+mt("notionAvg")+" "+(Math.round(d.avg*10)/10)+"/10 · "+d.count+" "+mt("notionTimes"))+'">'+notionBarHtml(d,c.color)+"</button>":notionBarHtml(null,c.color))+"</td>";}).join("")+"</tr>";
+              }).join("")+"</tbody></table></div>";
+          }
+        }else if(notionView==="cal"){
+          const base=notionMonth?new Date(notionMonth):new Date();base.setDate(1);
+          const y=base.getFullYear(),m=base.getMonth();
+          const byKey={};groupMoodByDay(log).forEach(function(g){byKey[g.key]=g;});
+          const first=new Date(y,m,1);const lead=(first.getDay()+6)%7;
+          const daysIn=new Date(y,m+1,0).getDate();
+          const dows=[];for(let i=0;i<7;i++){const d=new Date(2026,11,14+i);dows.push(d.toLocaleDateString(tr().speech,{weekday:"short"}));}
+          let cells=dows.map(function(d){return '<div class="dow">'+escHtml(d)+"</div>";}).join("");
+          for(let i=0;i<lead;i++)cells+='<div class="notion-day out"></div>';
+          for(let dnum=1;dnum<=daysIn;dnum++){
+            const dt=new Date(y,m,dnum);const key=moodDayKey(dt.getTime());const g=byKey[key];
+            const dots=g?cols.map(function(c){return notionCellData(g.entries,c.id)?'<i style="background:'+escHtml(c.color)+'" title="'+escHtml(c.label)+'"></i>':"";}).join(""):"";
+            const avg=g&&g.entries.length?g.entries.reduce(function(a,e){return a+(e.intensity==null?5:Number(e.intensity));},0)/g.entries.length:null;
+            cells+='<button type="button" class="notion-day'+(key===moodDayKey(Date.now())?" today":"")+'" data-action="notionDay" data-key="'+key+'"><span class="dn">'+dnum+'</span><span class="notion-dots">'+dots+"</span>"+(avg!=null?'<span class="avg">'+escHtml(mt("notionAvg"))+" "+(Math.round(avg*10)/10)+"/10 · "+g.entries.length+"</span>":"")+"</button>";
+          }
+          body='<div class="notion-cal-head"><button type="button" data-action="notionMonthPrev" aria-label="‹">‹</button><b>'+escHtml(base.toLocaleDateString(tr().speech,{month:"long",year:"numeric"}))+'</b><button type="button" data-action="notionMonthNext" aria-label="›">›</button></div><div class="notion-cal">'+cells+"</div>";
+        }else{
+          const now=new Date();now.setHours(23,59,59,999);
+          const start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6).getTime();const prevStart=start-7*86400000;
+          const cur=log.filter(function(e){return e.ts>=start&&e.ts<=now.getTime();});
+          const prev=log.filter(function(e){return e.ts>=prevStart&&e.ts<start;});
+          const stats=cols.map(function(c){const d=notionCellData(cur,c.id);return d?{c:c,d:d}:null;}).filter(Boolean).sort(function(a,b){return b.d.count-a.d.count||b.d.avg-a.d.avg;});
+          const avgAll=function(arr){return arr.length?arr.reduce(function(a,e){return a+(e.intensity==null?5:Number(e.intensity));},0)/arr.length:null;};
+          const aCur=avgAll(cur),aPrev=avgAll(prev);
+          body='<div class="notion-week-stats"><span>'+escHtml(mt("notionWeekEntries"))+": "+cur.length+"</span>"
+            +(stats.length?'<span>'+escHtml(mt("notionTop"))+": "+escHtml(stats[0].c.emoji+" "+stats[0].c.label)+" ×"+stats[0].d.count+"</span>":"")
+            +(aCur!=null?'<span>'+escHtml(mt("avgIntensity"))+": "+(Math.round(aCur*10)/10)+"/10</span>":"")
+            +'<span>'+escHtml(mt("notionVsPrev"))+": "+(aPrev==null?escHtml(mt("notionNoPrev")):((aCur-aPrev>=0?"▲ +":"▼ ")+(Math.round((aCur-aPrev)*10)/10)))+"</span></div>"
+            +(stats.length?stats.map(function(s){return '<div class="notion-week-row"><span>'+escHtml(s.c.emoji+" "+s.c.label)+'</span><span class="notion-cell">'+notionBarHtml(s.d,s.c.color)+'</span><span class="notion-count">'+s.d.count+" "+escHtml(mt("notionTimes"))+"</span></div>";}).join(""):'<div class="notion-empty">'+escHtml(mt("notionEmpty"))+"</div>");
+        }
+        w.innerHTML='<div class="notion-card"><h5 class="notion-title">📅 '+escHtml(mt("notionTitle"))+'</h5>'
+          +'<div class="notion-tabs" role="tablist">'
+          +'<button type="button" data-action="notionView" data-view="table" class="'+(notionView==="table"?"active":"")+'">▦ '+escHtml(mt("notionTable"))+"</button>"
+          +'<button type="button" data-action="notionView" data-view="cal" class="'+(notionView==="cal"?"active":"")+'">📅 '+escHtml(mt("notionCal"))+"</button>"
+          +'<button type="button" data-action="notionView" data-view="week" class="'+(notionView==="week"?"active":"")+'">📊 '+escHtml(mt("notionWeek"))+"</button>"
+          +(notionView==="table"?'<input class="notion-search" id="notionSearch" type="search" placeholder="'+escHtml(mt("notionSearch"))+'" value="'+escHtml(notionQuery)+'" aria-label="'+escHtml(mt("notionSearch"))+'">':"")
+          +"</div>"+body+notionDayDetailHtml(log)+"</div>";
+        const s=document.getElementById("notionSearch");
+        if(s)s.addEventListener("input",function(){notionQuery=s.value;const pos=s.selectionStart;renderMoodLog();const s2=document.getElementById("notionSearch");if(s2){s2.focus();try{s2.setSelectionRange(pos,pos);}catch(e){}}});
+      }
       let moodDraft = null; let moodBookIdx=0, moodPreviewHtml="", moodBookOpen=false, moodEditId="";
       let moodFeelingDraft = new Set();
       let moodChartRange = "30";
@@ -9512,7 +9672,7 @@
             }).join("");
           }
         }
-        renderMoodGrid(log); renderMoodNotebook(log);
+        renderNotion(log); renderMoodGrid(log); renderMoodNotebook(log); applyMoodZoom(); applyPreviewZoom();
         renderMoodPills();
       }
       function moodDetailHtml(e){const i=entryInfo(e);const d=[];if(e.intensity!=null)d.push(mt("intensityWord")+": "+e.intensity+"/10");if(e.energy!=null)d.push(mt("energyWord")+": "+e.energy+"/10");if(e.sleepHours!=null)d.push(mt("sleepWord")+": "+e.sleepHours);[e.trigger,e.thoughts,e.body,e.helped,e.gratitude,e.note].forEach(function(x){if(x)d.push(x)});return "<b>"+escHtml(moodTimeText(e.ts))+" "+escHtml(i.emoji+" "+i.label)+"</b><br>"+escHtml(d.join(" | ")||"—");}
@@ -9691,6 +9851,16 @@
           renderMoodLog();
         },
         moodShowEntry:function(el){const e=loadMoodArr(MOOD_LOG_KEY).find(function(x){return x.id===el.dataset.id});const d=document.getElementById("moodEntryDetail");if(e&&d)d.innerHTML='<div class="notebook">'+moodDetailHtml(e)+"</div>";},
+        notionView:function(el){notionView=el.dataset.view||"table";renderMoodLog();},
+        notionDay:function(el){notionDetailKey=notionDetailKey===el.dataset.key?"":el.dataset.key;renderMoodLog();const d=document.getElementById("notionDetail");if(d)d.scrollIntoView({behavior:"smooth",block:"nearest"});},
+        notionMonthPrev:function(){const b=notionMonth?new Date(notionMonth):new Date();b.setDate(1);b.setMonth(b.getMonth()-1);notionMonth=b.getTime();renderMoodLog();},
+        notionMonthNext:function(){const b=notionMonth?new Date(notionMonth):new Date();b.setDate(1);b.setMonth(b.getMonth()+1);notionMonth=b.getTime();renderMoodLog();},
+        notionEditEntry:function(el){const log=loadMoodArr(MOOD_LOG_KEY);const e=log.find(function(x){return x.id===el.dataset.id});if(!e)return;const gs=groupMoodByDay(log);moodBookIdx=Math.max(0,gs.findIndex(function(g){return g.key===moodDayKey(e.ts);}));moodBookOpen=true;moodEditId=e.id;renderMoodLog();const w=document.getElementById("moodNotebook");if(w)w.scrollIntoView({behavior:"smooth",block:"start"});},
+        moodZoomIn:function(){moodZoomPct=Math.min(160,moodZoomPct+10);safeStore.set(MOOD_ZOOM_KEY,String(moodZoomPct));applyMoodZoom();},
+        moodZoomOut:function(){moodZoomPct=Math.max(80,moodZoomPct-10);safeStore.set(MOOD_ZOOM_KEY,String(moodZoomPct));applyMoodZoom();},
+        previewZoomIn:function(){previewZoomPct=Math.min(250,previewZoomPct+25);applyPreviewZoom();},
+        previewZoomOut:function(){previewZoomPct=Math.max(50,previewZoomPct-25);applyPreviewZoom();},
+        previewZoomFit:function(){previewZoomPct=100;applyPreviewZoom();const v=document.getElementById("moodPreviewViewport");if(v){v.scrollTop=0;v.scrollLeft=0;}},
         moodBookPrev:function(){moodBookIdx=Math.max(0,moodBookIdx-1);moodEditId="";renderMoodLog();},
         moodBookNext:function(){moodBookIdx++;moodEditId="";renderMoodLog();},
         moodBookOpen:function(){moodBookOpen=true;const gs=groupMoodByDay(loadMoodArr(MOOD_LOG_KEY));moodBookIdx=Math.max(0,gs.length-1);renderMoodLog();const w=document.getElementById("moodNotebook");if(w)w.scrollIntoView({behavior:"smooth",block:"start"});},
