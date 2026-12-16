@@ -228,7 +228,7 @@
       height: 44px;
       flex-shrink: 0;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(167, 139, 250, 0.22));
+      background:#000;overflow:hidden;
       border: 1px solid rgba(45, 212, 191, 0.45);
       box-shadow: 0 4px 14px rgba(45, 212, 191, 0.18);
       display: flex;
@@ -2264,24 +2264,7 @@
           <span>☰</span><span id="uiBtnMenu">القائمة</span>
     </button>
         <div class="brand-box" data-action="goHome" role="button" tabindex="0">
-          <div class="brand-logo" aria-hidden="true">
-            <svg width="28" height="28" viewBox="8 30 124 78" fill="none">
-              <defs>
-                <radialGradient id="logoGrad" cx="34%" cy="24%" r="74%">
-                  <stop offset="0%" stop-color="#ffffff" />
-                  <stop offset="48%" stop-color="#e0f2fe" />
-                  <stop offset="82%" stop-color="#bae6fd" />
-                  <stop offset="100%" stop-color="#7dd3fc" />
-                </radialGradient>
-              </defs>
-              <path d="M36 98 C20 98 13 84 22 71 C19 54 36 42 52 49 C61 33 88 34 96 51 C113 48 125 63 118 79 C125 91 114 102 98 102 Z" fill="url(#logoGrad)" />
-              <ellipse cx="68" cy="44" rx="18" ry="6" fill="#ffffff" opacity="0.7" />
-              <circle cx="55" cy="72" r="6" fill="#0f172a" /><circle cx="53.5" cy="70" r="2.4" fill="#fff" />
-              <circle cx="85" cy="72" r="6" fill="#0f172a" /><circle cx="83.5" cy="70" r="2.4" fill="#fff" />
-              <ellipse cx="44" cy="81" rx="6" ry="3.5" fill="#fb7185" opacity="0.65" /><ellipse cx="96" cy="81" rx="6" ry="3.5" fill="#fb7185" opacity="0.65" />
-              <path d="M62 82 Q70 90 78 82" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round" />
-            </svg>
-          </div>
+          <div class="brand-logo" aria-hidden="true"><img src="/logo.svg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
           <div class="brand-text">
             <div class="brand-title" id="uiBrandTitle">غيمة</div>
             <div class="brand-sub" id="uiBrandSub">مساحة أمان وهدوء ودعم نفسي</div>
@@ -7958,7 +7941,7 @@
         return Object.assign({ layout: "journal", bg: "lines", deco: "border", paper: "#fffdf7", accent: "#0d9488", fs: 12, title: "", scope: "all" }, o);
       }
       function wtLogo(n) {
-        const s = document.querySelector(".brand-logo svg");
+        const s = document.querySelector(".brand-logo img"); if (s) return '<img src="/logo.svg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />';
         if (!s) return "";
         return s.outerHTML.replace(/logoGrad/g, "lg" + n).replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"');
       }
