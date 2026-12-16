@@ -9542,6 +9542,12 @@
         }, Math.min(next - now, 2147483647));
       }
       function renderMoodLog() {
+        ["record","card","charts","more"].forEach(function(t){
+          const panel=document.getElementById("moodPanel"+t.charAt(0).toUpperCase()+t.slice(1));
+          if(panel)panel.hidden=moodTab!==t;
+          const btn=document.getElementById("moodTab"+t.charAt(0).toUpperCase()+t.slice(1));
+          if(btn){btn.classList.toggle("active",moodTab===t);btn.setAttribute("aria-selected",moodTab===t);}
+        });
         const set = function (id, v, ph) { const el = document.getElementById(id); if (el) { if (ph) el.placeholder = v; else el.textContent = v; } };
         set("moodLogTitle", mt("title")); set("moodNavLabel", mt("title")); set("moodBackLabel", mt("back")); set("moodTabRecord", mt("tabRecord")); set("moodTabCard", mt("tabCard")); set("moodTabCharts", mt("tabCharts")); set("moodTabMore", mt("tabMore")); set("moodPickLabel", mt("pick")); set("moodDateLabel", mt("dateLbl")); set("moodTimeLabel", mt("timeLbl")); set("btnMoodSaveFirst", mt("saveFirst")); set("moodExportTitle", mt("exportTitle")); set("btnMoodCsv", mt("csv"));
         set("moodNoteInput", mt("notePh"), true); set("btnMoodSave", mt("saveSecond"));
@@ -9604,12 +9610,6 @@
         if (log.length && printFrom && !printFrom.value) printFrom.value = moodDayKey(Math.min.apply(null, log.map(function (e) { return e.ts || Date.now(); })));
         if (log.length && printTo && !printTo.value) printTo.value = moodDayKey(Math.max.apply(null, log.map(function (e) { return e.ts || Date.now(); })));
         renderNotion(log); applyMoodZoom(); applyPreviewZoom();
-        ["record","card","charts","more"].forEach(function(t){
-          const panel=document.getElementById("moodPanel"+t.charAt(0).toUpperCase()+t.slice(1));
-          if(panel)panel.hidden=moodTab!==t;
-          const btn=document.getElementById("moodTab"+t.charAt(0).toUpperCase()+t.slice(1));
-          if(btn){btn.classList.toggle("active",moodTab===t);btn.setAttribute("aria-selected",moodTab===t);}
-        });
         const dIn=document.getElementById("moodDateInput"),tIn=document.getElementById("moodTimeInput");
         if(dIn&&!dIn.value)dIn.value=moodDayKey(Date.now());
         if(tIn&&!tIn.value){const n=new Date();tIn.value=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");}
