@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="غيمة — مساحة أمان وهدوء ودعم نفسي">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="غيمة — مساحة أمان ودعم نفسي">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#090d16"/>
@@ -27,5 +27,5 @@
   </g>
   <text x="520" y="270" font-family="Arial, sans-serif" font-size="112" font-weight="700" fill="#ffffff">غيمة</text>
   <text x="525" y="350" font-family="Arial, sans-serif" font-size="58" font-weight="700" fill="#2dd4bf">Cloud · Nuage</text>
-  <text x="525" y="430" font-family="Arial, sans-serif" font-size="42" fill="#dbeafe">مساحة أمان وهدوء ودعم نفسي</text>
+  <text x="525" y="430" font-family="Arial, sans-serif" font-size="42" fill="#dbeafe">مساحة أمان ودعم نفسي</text>
 </svg>
