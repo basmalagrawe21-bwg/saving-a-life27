@@ -2216,6 +2216,15 @@
     .mood-entry-main { min-width: 0; }
     @keyframes moodHighlight { 0%,100% { box-shadow: none; } 30% { box-shadow: 0 0 0 3px #2dd4bf, 0 0 24px rgba(45,212,191,.65); } }
     .mood-highlight { animation: moodHighlight 1.2s ease 2; background: rgba(45,212,191,.16) !important; }
+    .mood-gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(45,212,191,.45);border-radius:14px;margin:12px 0}
+    .mood-gridtable{border-collapse:collapse;min-width:100%}
+    .mood-gridtable th,.mood-gridtable td{border:1px solid rgba(148,163,184,.3);padding:10px;min-width:128px;vertical-align:top;text-align:start}
+    .mood-gridtable th.daycell{position:sticky;inset-inline-start:0;background:#0f3d3a;color:#fef3c7;min-width:150px;z-index:1}
+    .mood-cellbtn{all:unset;cursor:pointer;display:block;width:100%}
+    .notebook{background:linear-gradient(90deg,rgba(45,212,191,.14),rgba(15,23,42,.9) 8%);border:1px solid rgba(253,230,138,.45);border-radius:16px;padding:16px;margin:14px 0;min-height:180px}
+    .notebook-nav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+    .a4preview{background:#fff;color:#111;width:100%;aspect-ratio:297/210;overflow:auto;border-radius:8px;padding:14px;box-sizing:border-box}
+    .a4preview table{width:100%;border-collapse:collapse;font-size:12px}.a4preview th,.a4preview td{border:1px solid #bbb;padding:6px;text-align:start}
     .mood-print-box { border: 1px dashed rgba(253,230,138,.55); border-radius: 16px; padding: 14px; margin: 14px 0; }
     .mood-print-box h5 { margin: 0 0 10px; color: #fde68a; font-size: 1rem; }
     .mood-print-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
@@ -2905,7 +2914,7 @@
         <button type="button" class="secondary-btn" data-action="wtDelSel" data-wt="delSel"></button>
         <button type="button" class="primary-btn" data-action="wtPrintOpen" data-wt="print"></button>
       </div>
-      <ul class="grat-list" id="wtList"></ul>
+      <div id="wtNotebook"></div><ul class="grat-list" id="wtList"></ul>
       <div class="grat-sub" id="gratitudeSection" role="region" aria-labelledby="gratitudeTitle">
         <div class="section-title"><span aria-hidden="true">🌻</span><span id="gratitudeTitle" data-t="gratTitle">دفتر الامتنان</span></div>
         <p class="section-desc" data-t="gratDesc">كل يوم، اكتبي ثلاثة أشياء جميلة حدثت لكِ، مهما كانت صغيرة. الامتنان يذكّر القلب بنعم الله.</p>
@@ -3097,7 +3106,7 @@
         <div id="moodFlash" role="status" style="min-height:18px; font-size:0.86rem; font-weight:700;"></div>
 
         <section class="mood-section" aria-labelledby="moodPickLabel">
-          <h4 class="mood-step"><span class="mood-step-num">1</span><span id="moodPickLabel">اختر ما يصف شعورك الآن</span></h4>
+          <h4 class="mood-step"><span class="mood-step-num">1</span><span id="moodPickLabel">سجّلي شعورًا</span></h4>
           <div class="mood-pills" id="moodPickRow"></div>
           <h4 class="mood-step mood-substep"><span class="mood-step-num">2</span><span id="moodMeasureLabel">قيّمي شعورك</span></h4>
           <div class="mood-grid">
@@ -3136,13 +3145,15 @@
           <h4 class="mood-step"><span class="mood-step-num">4</span><span id="moodLogListTitle">تسجيلاتك</span></h4>
           <p class="section-desc" id="moodHistoryHint"></p>
           <div id="moodStatsRow"></div>
-          <div id="moodLogList"></div>
+          <div id="moodGridWrap"></div><div id="moodEntryDetail"></div><div id="moodNotebook"></div><div id="moodLogList"></div>
           <div class="mood-print-box">
             <h5 id="moodPrintTitle">طباعة السجل</h5>
             <div class="mood-grid">
               <div class="mood-field"><label for="moodPrintFrom" id="moodPrintFromLabel">من تاريخ</label><input type="date" id="moodPrintFrom" class="text-input" /></div>
               <div class="mood-field"><label for="moodPrintTo" id="moodPrintToLabel">إلى تاريخ</label><input type="date" id="moodPrintTo" class="text-input" /></div>
             </div>
+            <div class="mood-grid"><div class="mood-field"><label id="moodPrintDocTitleLabel">عنوان المستند</label><input id="moodPrintDocTitle" class="text-input"></div><div class="mood-field"><label id="moodPrintNoteLabel">ملاحظة</label><input id="moodPrintNote" class="text-input"></div></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px"><label><input type="checkbox" id="moodColDetails" checked> <span id="moodColDetailsLabel">التفاصيل</span></label><label><input type="checkbox" id="moodColFeelings" checked> <span id="moodColFeelingsLabel">مشاعر مصاحبة</span></label><label><input type="checkbox" id="moodColSleep" checked> <span id="moodColSleepLabel">النوم</span></label></div>
             <div class="mood-print-actions">
               <button type="button" class="primary-btn" id="btnMoodPrintRange" data-action="printMoodRange">🖨 طباعة الفترة المحددة</button>
               <button type="button" class="secondary-btn" id="btnMoodPrint" data-action="printMoodLog">🖨 طباعة كل السجل</button>
@@ -3157,6 +3168,7 @@
 
         
 
+        <section class="mood-section" id="moodPreviewBox" style="display:none"><h4 class="mood-step"><span id="moodPreviewTitle">معاينة قبل الطباعة</span></h4><div class="a4preview" id="moodPreviewPage"></div><div class="mood-print-actions"><button type="button" class="primary-btn" data-action="moodDoPrint" id="btnMoodDoPrint">🖨 طباعة / حفظ PDF</button><button type="button" class="secondary-btn" data-action="moodClosePreview" id="btnMoodClosePreview">إغلاق المعاينة</button></div></section>
         <section class="mood-section" aria-labelledby="moodChartsTitle">
           <h4 class="mood-step"><span class="mood-step-num">5</span><span id="moodChartsTitle">رسوم المزاج</span></h4>
           <div class="mood-grid" style="margin-bottom:12px;">
@@ -7768,7 +7780,7 @@
         setTimeout(function () { w.focus(); w.print(); }, 400);
       }
       const WT_KEY = "saving_writing_v1";
-      let wtPromptIdx = -1;
+      let wtPromptIdx = -1; let wtBookIdx = 0;
       function loadWriting() {
         try { const a = JSON.parse(safeStore.get(WT_KEY, "[]")); return Array.isArray(a) ? a : []; } catch (e) { return []; }
       }
@@ -7789,7 +7801,7 @@
       function renderWriting() {
         const list = document.getElementById("wtList");
         if (!list) return;
-        wtToolsRender();
+        wtToolsRender(); renderWtNotebook();
         list.replaceChildren();
         const entries = loadWriting();
         if (!entries.length) {
@@ -7855,6 +7867,7 @@
           list.appendChild(li);
         });
       }
+      function renderWtNotebook(){const w=document.getElementById("wtNotebook");if(!w)return;const es=loadWriting();if(!es.length){w.innerHTML="";return;}wtBookIdx=Math.max(0,Math.min(wtBookIdx,es.length-1));const e=es[wtBookIdx];const L=currentLang==="en"?{b:"Writing notebook",p:"Page",pr:"Previous",n:"Next",e:"Edit",d:"Delete",v:"Preview / Print"}:currentLang==="fr"?{b:"Carnet d'écriture",p:"Page",pr:"Précédent",n:"Suivant",e:"Modifier",d:"Supprimer",v:"Aperçu / Imprimer"}:{b:"دفتر العلاج الكتابي",p:"صفحة",pr:"السابق",n:"التالي",e:"تعديل",d:"حذف",v:"معاينة / طباعة"};w.innerHTML='<div class="notebook"><h5 style="margin:0 0 8px;color:#fde68a">📖 '+escHtml(L.b)+" — "+escHtml(fmtEntryDate(e))+"</h5>"+(e.prompt?'<div style="color:#5eead4;font-size:.82rem">'+escHtml(e.prompt)+"</div>":"")+'<div style="white-space:pre-wrap;line-height:1.8">'+escHtml(e.text)+'</div><div class="notebook-nav"><button type="button" class="secondary-btn" data-action="wtBookPrev">‹ '+escHtml(L.pr)+'</button><span>'+escHtml(L.p)+" "+(wtBookIdx+1)+" / "+es.length+'</span><button type="button" class="secondary-btn" data-action="wtBookNext">'+escHtml(L.n)+' ›</button></div><div class="notebook-nav"><button type="button" class="secondary-btn" data-action="wtBookEdit">✏️ '+escHtml(L.e)+'</button><button type="button" class="secondary-btn" data-action="wtBookDelete">🗑 '+escHtml(L.d)+'</button><button type="button" class="primary-btn" data-action="wtPrintOpen">'+escHtml(L.v)+"</button></div></div>";}
       function flashWt(text, color) {
         const msg = document.getElementById("wtSavedMsg");
         if (!msg) return;
@@ -8475,6 +8488,10 @@
           wtGroupSel(true);
         } else if (action === "wtDelSel") {
           wtDelSel();
+        } else if (action === "wtBookPrev") { wtBookIdx=Math.max(0,wtBookIdx-1); renderWriting();
+        } else if (action === "wtBookNext") { wtBookIdx++; renderWriting();
+        } else if (action === "wtBookDelete") { const es=loadWriting(); if(es[wtBookIdx]) deleteWriting(es[wtBookIdx].id);
+        } else if (action === "wtBookEdit") { const es=loadWriting(); const e=es[wtBookIdx]; if(e){const v=window.prompt(WT("edit"),e.text); if(v!==null&&v.trim()){e.text=v.trim().slice(0,5000); wtSaveEntries(es);}}
         } else if (action === "wtPrintOpen") {
           wtPrintOpen();
         } else if (action === "openDrawer") {
@@ -8938,7 +8955,7 @@
       const MOOD_TXT = {
         ar: {
           title: "سجل المزاج", openTip: "افتح سجل المزاج", privacy: "🔒 يُحفظ السجل على جهازك فقط ولا يُرسل لأي مكان.",
-          pick: "اختر ما يصف شعورك الآن", notePh: "ملاحظة قصيرة (اختياري)", save: "حفظ في السجل",
+          pick: "سجّلي شعورًا", notePh: "ملاحظة قصيرة (اختياري)", save: "حفظ في السجل",
           customTitle: "إنشاء مزاج خاص", emojiPh: "رمز تعبيري", labelPh: "اسم المزاج", add: "إضافة المزاج",
           customEmpty: "لم تضف أي مزاج خاص بعد.", logTitle: "تسجيلاتك", empty: "السجل فارغ. اختر مزاجاً واحفظه ليظهر هنا.",
           print: "🖨 طباعة السجل", clear: "🗑 مسح السجل", confirmClear: "اضغط مرة أخرى لتأكيد المسح", close: "إغلاق",
@@ -8949,7 +8966,7 @@
         },
         en: {
           title: "Mood Log", openTip: "Open the mood log", privacy: "🔒 The log is stored on your device only and is never sent anywhere.",
-          pick: "Choose what describes how you feel now", notePh: "A short note (optional)", save: "Save to log",
+          pick: "Log a feeling", notePh: "A short note (optional)", save: "Save to log",
           customTitle: "Create a custom mood", emojiPh: "Emoji", labelPh: "Mood name", add: "Add mood",
           customEmpty: "You have not added any custom mood yet.", logTitle: "Your entries", empty: "The log is empty. Choose a mood and save it to see it here.",
           print: "🖨 Print the log", clear: "🗑 Clear the log", confirmClear: "Tap again to confirm clearing", close: "Close",
@@ -8960,7 +8977,7 @@
         },
         fr: {
           title: "Journal d'humeur", openTip: "Ouvrir le journal d'humeur", privacy: "🔒 Le journal reste uniquement sur votre appareil et n'est envoyé nulle part.",
-          pick: "Choisissez ce qui décrit votre ressenti maintenant", notePh: "Une courte note (facultatif)", save: "Enregistrer dans le journal",
+          pick: "Noter une émotion", notePh: "Une courte note (facultatif)", save: "Enregistrer dans le journal",
           customTitle: "Créer une humeur personnalisée", emojiPh: "Émoji", labelPh: "Nom de l'humeur", add: "Ajouter l'humeur",
           customEmpty: "Vous n'avez pas encore ajouté d'humeur personnalisée.", logTitle: "Vos entrées", empty: "Le journal est vide. Choisissez une humeur et enregistrez-la pour la voir ici.",
           print: "🖨 Imprimer le journal", clear: "🗑 Effacer le journal", confirmClear: "Touchez encore pour confirmer l'effacement", close: "Fermer",
@@ -8979,7 +8996,10 @@
       Object.assign(MOOD_TXT.ar, { measure:"قيّمي شعورك", noteLabel:"ملاحظة قصيرة (اختياري)", historyHint:"كل يوم له خانته الخاصة، وداخلها كل تسجيلاته مرتبة بالوقت، من أول يوم سجّلتِ فيه إلى آخر يوم.", printTitle:"طباعة السجل", printRange:"🖨 طباعة الفترة المحددة", printAll:"🖨 طباعة كل السجل", printNeedDates:"اختاري تاريخ البداية وتاريخ النهاية أولًا.", printBadRange:"تاريخ البداية بعد تاريخ النهاية. راجعي التاريخين.", printNoneRange:"لا توجد تسجيلات في الفترة المحددة.", dayWord:"اليوم", timeWord:"الوقت", detailsWord:"التفاصيل", periodWord:"الفترة", allPeriod:"كل السجل", savedInDay:"تم الحفظ في خانة اليوم ✓" });
       Object.assign(MOOD_TXT.en, { measure:"Rate how you feel", noteLabel:"Short note (optional)", historyHint:"Each day has its own box with all its entries in time order, from your first day to your latest.", printTitle:"Print the log", printRange:"🖨 Print selected period", printAll:"🖨 Print whole log", printNeedDates:"Choose a start date and an end date first.", printBadRange:"The start date is after the end date. Check both dates.", printNoneRange:"No entries in the selected period.", dayWord:"Day", timeWord:"Time", detailsWord:"Details", periodWord:"Period", allPeriod:"Whole log", savedInDay:"Saved in today's box ✓" });
       Object.assign(MOOD_TXT.fr, { measure:"Évaluez votre ressenti", noteLabel:"Courte note (facultatif)", historyHint:"Chaque jour a sa propre case avec toutes ses entrées par heure, du premier au dernier jour.", printTitle:"Imprimer le journal", printRange:"🖨 Imprimer la période choisie", printAll:"🖨 Imprimer tout le journal", printNeedDates:"Choisissez d'abord une date de début et une date de fin.", printBadRange:"La date de début est après la date de fin. Vérifiez les dates.", printNoneRange:"Aucune entrée dans la période choisie.", dayWord:"Jour", timeWord:"Heure", detailsWord:"Détails", periodWord:"Période", allPeriod:"Tout le journal", savedInDay:"Enregistré dans la case du jour ✓" });
-      let moodDraft = null;
+      Object.assign(MOOD_TXT.ar,{gridTitle:"جدول مشاعر اليوم",notebook:"دفتر المزاج",page:"صفحة",prev:"السابق",next:"التالي",preview:"معاينة قبل الطباعة",docTitle:"عنوان المستند",printNote:"ملاحظة على المستند",doPrint:"🖨 طباعة / حفظ PDF",closePreview:"إغلاق المعاينة",feelingsCol:"مشاعر اليوم"});
+      Object.assign(MOOD_TXT.en,{gridTitle:"Feelings by day",notebook:"Mood notebook",page:"Page",prev:"Previous",next:"Next",preview:"Print preview",docTitle:"Document title",printNote:"Document note",doPrint:"🖨 Print / Save PDF",closePreview:"Close preview",feelingsCol:"Feelings"});
+      Object.assign(MOOD_TXT.fr,{gridTitle:"Émotions par jour",notebook:"Carnet d'humeur",page:"Page",prev:"Précédent",next:"Suivant",preview:"Aperçu avant impression",docTitle:"Titre du document",printNote:"Note du document",doPrint:"🖨 Imprimer / PDF",closePreview:"Fermer l'aperçu",feelingsCol:"Émotions"});
+      let moodDraft = null; let moodBookIdx=0, moodPreviewHtml="";
       let moodFeelingDraft = new Set();
       let moodChartRange = "30";
       let moodChartFrom = "";
@@ -9248,11 +9268,11 @@
       }
       function renderMoodLog() {
         const set = function (id, v, ph) { const el = document.getElementById(id); if (el) { if (ph) el.placeholder = v; else el.textContent = v; } };
-        set("moodLogTitle", mt("title")); set("moodNavLabel", mt("title")); set("moodPickLabel", trG().moodPrompt || mt("pick"));
+        set("moodLogTitle", mt("title")); set("moodNavLabel", mt("title")); set("moodPickLabel", mt("pick"));
         set("moodNoteInput", mt("notePh"), true); set("btnMoodSave", mt("save"));
         set("moodCustomTitle", mt("customTitle")); set("moodCustomEmoji", mt("emojiPh"), true);
         set("moodCustomLabel", mt("labelPh"), true); set("btnMoodAddCustom", mt("add"));
-        set("moodLogListTitle", mt("logTitle")); set("btnMoodPrint", mt("printAll")); set("btnMoodPrintRange", mt("printRange")); set("moodPrintTitle", mt("printTitle")); set("moodPrintFromLabel", mt("fromDate")); set("moodPrintToLabel", mt("toDate")); set("moodHistoryHint", mt("historyHint")); set("moodMeasureLabel", mt("measure")); set("moodNoteLabel", mt("noteLabel"));
+        set("moodLogListTitle", mt("logTitle")); set("btnMoodPrint", mt("printAll")); set("btnMoodPrintRange", mt("printRange")); set("moodPrintTitle", mt("printTitle")); set("moodPrintFromLabel", mt("fromDate")); set("moodPrintDocTitleLabel",mt("docTitle")); set("moodPrintNoteLabel",mt("printNote")); set("moodPreviewTitle",mt("preview")); set("btnMoodDoPrint",mt("doPrint")); set("btnMoodClosePreview",mt("closePreview")); set("moodColDetailsLabel",mt("detailsWord")); set("moodColFeelingsLabel",mt("feelingsWord")); set("moodColSleepLabel",mt("sleepWord")); set("moodPrintToLabel", mt("toDate")); set("moodHistoryHint", mt("historyHint")); set("moodMeasureLabel", mt("measure")); set("moodNoteLabel", mt("noteLabel"));
         set("btnMoodClear", moodClearArmed ? mt("confirmClear") : mt("clear")); set("btnMoodClose", mt("close"));
         set("moodPrivacy", mt("privacy"));
         set("moodIntensityLabel", mt("intensity")); set("moodEnergyLabel", mt("energy"));
@@ -9342,8 +9362,12 @@
             }).join("");
           }
         }
+        renderMoodGrid(log); renderMoodNotebook(log);
         renderMoodPills();
       }
+      function moodDetailHtml(e){const i=entryInfo(e);const d=[];if(e.intensity!=null)d.push(mt("intensityWord")+": "+e.intensity+"/10");if(e.energy!=null)d.push(mt("energyWord")+": "+e.energy+"/10");if(e.sleepHours!=null)d.push(mt("sleepWord")+": "+e.sleepHours);[e.trigger,e.thoughts,e.body,e.helped,e.gratitude,e.note].forEach(function(x){if(x)d.push(x)});return "<b>"+escHtml(moodTimeText(e.ts))+" "+escHtml(i.emoji+" "+i.label)+"</b><br>"+escHtml(d.join(" | ")||"—");}
+      function renderMoodGrid(log){const w=document.getElementById("moodGridWrap");if(!w)return;if(!log.length){w.innerHTML="";return;}const groups=groupMoodByDay(log);const max=Math.max.apply(null,groups.map(function(g){return g.entries.length}));let h='<h5 style="color:#fde68a">'+escHtml(mt("gridTitle"))+'</h5><div class="mood-gridwrap"><table class="mood-gridtable"><thead><tr><th class="daycell">'+escHtml(mt("dayWord"))+'</th>';for(let i=0;i<max;i++)h+="<th>"+escHtml(mt("feelingsCol"))+" "+(i+1)+"</th>";h+="</tr></thead><tbody>";groups.forEach(function(g){const day=g.date.toLocaleDateString(tr().speech,{weekday:"long",day:"numeric",month:"long",year:"numeric"});h+='<tr id="mood-grid-'+g.key+'"><th class="daycell">📅 '+escHtml(day)+"<br>"+g.entries.length+" "+escHtml(mt("entriesWord"))+"</th>";g.entries.forEach(function(e){const i=entryInfo(e);h+='<td'+(e.id===moodHighlightId?' class="mood-highlight"':'')+' id="mood-cell-'+escHtml(e.id)+'"><button type="button" class="mood-cellbtn" data-action="moodShowEntry" data-id="'+escHtml(e.id)+'"><b>'+escHtml(moodTimeText(e.ts))+"</b><br>"+escHtml(i.emoji+" "+i.label)+"<br>"+(e.intensity!=null?escHtml(mt("intensityWord"))+" "+e.intensity+"/10 ":"")+(e.energy!=null?"· "+escHtml(mt("energyWord"))+" "+e.energy+"/10":"")+"</button></td>"});for(let i=g.entries.length;i<max;i++)h+="<td>—</td>";h+="</tr>"});w.innerHTML=h+"</tbody></table></div>";}
+      function renderMoodNotebook(log){const w=document.getElementById("moodNotebook");if(!w)return;const groups=groupMoodByDay(log);if(!groups.length){w.innerHTML="";return;}moodBookIdx=Math.max(0,Math.min(moodBookIdx,groups.length-1));const g=groups[moodBookIdx];const day=g.date.toLocaleDateString(tr().speech,{weekday:"long",day:"numeric",month:"long",year:"numeric"});w.innerHTML='<div class="notebook"><h5 style="margin:0 0 10px;color:#fde68a">📖 '+escHtml(mt("notebook"))+" — "+escHtml(day)+"</h5>"+g.entries.map(function(e){return "<p>"+moodDetailHtml(e)+"</p>"}).join("")+'<div class="notebook-nav"><button type="button" class="secondary-btn" data-action="moodBookPrev">‹ '+escHtml(mt("prev"))+'</button><span>'+escHtml(mt("page"))+" "+(moodBookIdx+1)+" / "+groups.length+'</span><button type="button" class="secondary-btn" data-action="moodBookNext">'+escHtml(mt("next"))+" ›</button></div></div>";}
       function printHtmlDoc(html) {
         const f = document.createElement("iframe");
         f.setAttribute("aria-hidden", "true");
@@ -9377,7 +9401,7 @@
           period = from + " ← " + to;
         }
         if (status) status.textContent = "";
-        const cell = function (v) { return v == null || v === "" ? "—" : escHtml(v); };
+        const showD=(document.getElementById("moodColDetails")||{}).checked!==false,showF=(document.getElementById("moodColFeelings")||{}).checked!==false,showS=(document.getElementById("moodColSleep")||{}).checked!==false; const cell = function (v) { return v == null || v === "" ? "—" : escHtml(v); };
         const days = groupMoodByDay(log).map(function (g) {
           const day = g.date.toLocaleDateString(tr().speech, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
           const rows = g.entries.map(function (e) {
@@ -9391,7 +9415,10 @@
         const html = '<!DOCTYPE html><html lang="' + document.documentElement.lang + '" dir="' + document.documentElement.dir + '"><head><meta charset="UTF-8"><title>' + escHtml(mt("title")) + "</title>" +
           "<style>@page{size:A4 landscape;margin:12mm}body{font-family:Tahoma,Arial,sans-serif;color:#111;line-height:1.65;margin:0}h1{margin:0 0 4px;font-size:24px}.meta{color:#444;font-size:14px;margin-bottom:16px}.day{margin:0 0 22px;page-break-inside:auto}h2{font-size:18px;margin:0;padding:9px 12px;background:#ccfbf1;border:1px solid #99f6e4;border-bottom:0;border-radius:10px 10px 0 0}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #bbb;padding:8px 9px;text-align:start;vertical-align:top;overflow-wrap:anywhere}th{background:#f1f5f9;font-size:13px}tr{page-break-inside:avoid}.time,.num{white-space:nowrap;font-weight:700;text-align:center}</style></head><body>" +
           "<h1>📒 " + escHtml(mt("title")) + '</h1><div class="meta">' + escHtml(mt("periodWord")) + ": " + escHtml(period) + " — " + escHtml(mt("count")) + ": " + log.length + " — " + escHtml(mt("printedOn")) + " " + escHtml(moodDateText(Date.now())) + "</div>" + days + "</body></html>";
-        printHtmlDoc(html);
+        const dt=(document.getElementById("moodPrintDocTitle")||{}).value;const pn=(document.getElementById("moodPrintNote")||{}).value;
+        moodPreviewHtml=html.replace(/<h1>[^<]*<\/h1>/,"<h1>📒 "+escHtml(dt||mt("title"))+"</h1>"+(pn?'<div class="meta">'+escHtml(pn)+"</div>":""));
+        const box=document.getElementById("moodPreviewBox"),page=document.getElementById("moodPreviewPage");
+        if(box&&page){box.style.display="";page.innerHTML=moodPreviewHtml.replace(/^<!DOCTYPE[^>]*><html[^>]*><head>[\s\S]*?<\/head><body>/,"").replace(/<\/body><\/html>$/,"");box.scrollIntoView({behavior:"smooth"});}
       }
       const MOOD_ACTIONS = {
         openMoodLog: function () {
@@ -9456,7 +9483,7 @@
           renderMoodLog();
           flashMood(mt("savedInDay"));
           setTimeout(function () {
-            const target = document.getElementById("mood-entry-" + moodHighlightId) || document.getElementById("mood-day-" + moodDayKey(savedInfo.ts));
+            const target = document.getElementById("mood-cell-" + moodHighlightId)||document.getElementById("mood-entry-" + moodHighlightId) || document.getElementById("mood-day-" + moodDayKey(savedInfo.ts));
             if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
           }, 80);
         },
@@ -9491,6 +9518,11 @@
           safeStore.set(MOOD_LOG_KEY, JSON.stringify(loadMoodArr(MOOD_LOG_KEY).filter(function (e) { return e.id !== el.dataset.id; })));
           renderMoodLog();
         },
+        moodShowEntry:function(el){const e=loadMoodArr(MOOD_LOG_KEY).find(function(x){return x.id===el.dataset.id});const d=document.getElementById("moodEntryDetail");if(e&&d)d.innerHTML='<div class="notebook">'+moodDetailHtml(e)+"</div>";},
+        moodBookPrev:function(){moodBookIdx=Math.max(0,moodBookIdx-1);renderMoodLog();},
+        moodBookNext:function(){moodBookIdx++;renderMoodLog();},
+        moodDoPrint:function(){if(moodPreviewHtml)printHtmlDoc(moodPreviewHtml);},
+        moodClosePreview:function(){const b=document.getElementById("moodPreviewBox");if(b)b.style.display="none";},
         printMoodLog: function () { printMoodLog("all"); },
         printMoodRange: function () { printMoodLog("range"); },
         clearMoodLog: function () {
