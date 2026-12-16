@@ -2191,6 +2191,38 @@
     .mood-entry-date { font-size: 0.76rem; color: var(--text-muted); }
     .mood-entry-note { font-size: 0.84rem; color: #e2e8f0; margin-top: 4px; overflow-wrap: anywhere; }
     .mood-log-card { max-width: 560px !important; max-height: 90vh; overflow-y: auto; }
+    .fullpage-backdrop { padding: 0 !important; align-items: stretch !important; justify-content: stretch !important; background: #080c15 !important; }
+    .fullpage-card { width: 100vw !important; max-width: none !important; height: 100dvh; max-height: 100dvh !important; border-radius: 0 !important; border: 0 !important; overflow-y: auto; padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)) !important; }
+    .fullpage-inner { max-width: 980px; margin: 0 auto; }
+    .fullpage-head { position: sticky; top: -16px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0 10px; background: rgba(15,23,42,.96); backdrop-filter: blur(10px); }
+    .mood-section { background: rgba(15,23,42,.72); border: 1px solid var(--border-soft); border-radius: 18px; padding: 16px; margin: 14px 0; }
+    .mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .mood-field label { display: block; font-size: .82rem; font-weight: 800; color: #a5f3fc; margin-bottom: 6px; }
+    .mood-field textarea, .mood-field input, .mood-field select { width: 100%; box-sizing: border-box; }
+    .mood-field textarea { min-height: 76px; resize: vertical; }
+    .mood-range-row { display: flex; align-items: center; gap: 10px; }
+    .mood-range-row input { flex: 1; accent-color: #2dd4bf; }
+    .mood-range-val { min-width: 42px; text-align: center; font-weight: 900; color: #5eead4; }
+    .feeling-pill.selected { background: rgba(45,212,191,.34) !important; border-color: #2dd4bf !important; color: #fff !important; }
+    .mood-charts { display: grid; grid-template-columns: minmax(220px,.9fr) minmax(260px,1.1fr); gap: 18px; align-items: start; }
+    .mood-donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .mood-legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .mood-legend span { font-size: .78rem; background: rgba(30,41,59,.9); border-radius: 999px; padding: 4px 9px; }
+    .mood-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 5px; }
+    .mood-bar-row { display: grid; grid-template-columns: minmax(92px,150px) 1fr 52px; gap: 8px; align-items: center; margin: 8px 0; font-size: .84rem; }
+    .mood-bar-track { height: 16px; background: rgba(51,65,85,.75); border-radius: 999px; overflow: hidden; }
+    .mood-bar-fill { height: 100%; border-radius: 999px; min-width: 2px; }
+    .mood-day { margin: 18px 0 8px; color: #fde68a; font-size: 1rem; }
+    .mood-entry-details { font-size: .84rem; color: #cbd5e1; line-height: 1.75; margin-top: 6px; overflow-wrap: anywhere; }
+    .mood-entry-details b { color: #a5f3fc; }
+    .reminder-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .reminder-row input[type="time"] { width: auto; }
+    .guide-search { position: sticky; top: 58px; z-index: 4; display: flex; gap: 8px; align-items: center; background: rgba(15,23,42,.97); padding: 10px 0; }
+    .guide-search input { flex: 1; min-width: 0; }
+    .guide-section { background: rgba(15,23,42,.72); border: 1px solid var(--border-soft); border-radius: 18px; padding: 16px; margin: 12px 0; line-height: 1.85; color: #cbd5e1; }
+    .guide-section h4 { color: #5eead4; margin: 0 0 8px; font-size: 1.02rem; }
+    .guide-section ol { margin: 0; padding-inline-start: 22px; }
+    @media (max-width: 700px) { .mood-grid, .mood-charts { grid-template-columns: 1fr; } .mood-form-row { flex-wrap: wrap; } .mood-bar-row { grid-template-columns: minmax(78px,110px) 1fr 46px; } }
     .mood-log-card h4 { color: #5eead4; font-size: 0.9rem; margin: 14px 0 6px; }
     .mood-form-row { display: flex; gap: 8px; margin-top: 8px; }
     .mood-form-row .text-input { flex: 1 1 auto; min-width: 0; }
@@ -3033,44 +3065,126 @@
       <button type="button" class="secondary-btn" style="width:100%; margin-top:6px;" data-action="closeModal" data-modal="sosModal" id="uiBtnSosClose">إغلاق</button>
     </div>
   </div>
-  <div id="guideModal" class="modal-backdrop" data-action="closeBackdrop" role="dialog" aria-modal="true" aria-labelledby="uiGuideHeading">
-    <div class="modal-card" style="max-height:88vh; overflow-y:auto;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="color:#2dd4bf;" id="uiGuideHeading">📖 دليل الاستخدام</h3>
-        <button type="button" class="btn-pill" data-action="closeModal" data-modal="guideModal">✕</button>
+  <div id="guideModal" class="modal-backdrop fullpage-backdrop" role="dialog" aria-modal="true" aria-labelledby="uiGuideHeading">
+    <div class="modal-card fullpage-card">
+      <div class="fullpage-inner">
+        <div class="fullpage-head">
+          <h3 style="color:#2dd4bf; margin:0;" id="uiGuideHeading">📖 دليل الاستخدام</h3>
+          <button type="button" class="btn-pill" data-action="closeModal" data-modal="guideModal" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="guide-search" role="search">
+          <span aria-hidden="true" style="font-size:1.25rem;">🔍</span>
+          <input type="search" id="guideSearchInput" class="text-input" placeholder="ابحثي: مزاج، صوت، هلع، نوم..." aria-label="البحث في الدليل" autocomplete="off" />
+          <button type="button" class="secondary-btn" id="btnGuideClearSearch" data-action="clearGuideSearch">مسح</button>
+        </div>
+        <p class="section-desc" id="guideSearchHint"></p>
+        <div id="guideBody" style="font-size:0.92rem; color:#cbd5e1; line-height:1.8;"></div>
+        <button type="button" class="secondary-btn" style="width:100%; margin-top:16px;" data-action="closeModal" data-modal="guideModal" id="btnGuideClose">إغلاق</button>
       </div>
-      <div id="guideBody" style="font-size:0.86rem; color:#cbd5e1; line-height:1.8;"></div>
     </div>
   </div>
-  <!-- MOOD LOG MODAL -->
-  <div id="moodLogModal" class="modal-backdrop" data-action="closeBackdrop" role="dialog" aria-modal="true" aria-labelledby="moodLogTitle">
-    <div class="modal-card mood-log-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <h3 style="color:#2dd4bf;">📒 <span id="moodLogTitle">سجل المزاج</span></h3>
-        <button type="button" class="btn-pill" data-action="closeModal" data-modal="moodLogModal" aria-label="إغلاق">✕</button>
-      </div>
-      <p class="section-desc" id="moodPrivacy" style="font-size:0.78rem; margin-bottom:8px;"></p>
-      <div id="moodFlash" role="status" style="min-height:18px; font-size:0.82rem; font-weight:700;"></div>
-      <h4 id="moodPickLabel">اختر ما يصف شعورك الآن</h4>
-      <div class="mood-pills" id="moodPickRow"></div>
-      <div class="mood-form-row">
-        <input type="text" id="moodNoteInput" class="text-input" maxlength="300" placeholder="ملاحظة قصيرة (اختياري)" aria-label="ملاحظة" />
-        <button type="button" class="primary-btn" id="btnMoodSave" data-action="saveMoodEntry">حفظ في السجل</button>
-      </div>
-      <h4 id="moodCustomTitle">إنشاء مزاج خاص</h4>
-      <div class="mood-form-row">
-        <input type="text" id="moodCustomEmoji" class="text-input" maxlength="8" placeholder="رمز تعبيري" aria-label="رمز تعبيري" />
-        <input type="text" id="moodCustomLabel" class="text-input" maxlength="24" placeholder="اسم المزاج" aria-label="اسم المزاج" />
-        <button type="button" class="secondary-btn" id="btnMoodAddCustom" data-action="addCustomMood">إضافة المزاج</button>
-      </div>
-      <div id="moodCustomList" style="margin-top:8px;"></div>
-      <h4 id="moodLogListTitle">تسجيلاتك</h4>
-      <div id="moodStatsRow"></div>
-      <div id="moodLogList"></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-        <button type="button" class="primary-btn" id="btnMoodPrint" data-action="printMoodLog">🖨 طباعة السجل</button>
-        <button type="button" class="secondary-btn" id="btnMoodClear" data-action="clearMoodLog">🗑 مسح السجل</button>
-        <button type="button" class="secondary-btn" id="btnMoodClose" data-action="closeModal" data-modal="moodLogModal">إغلاق</button>
+  <!-- MOOD LOG FULL PAGE -->
+  <div id="moodLogModal" class="modal-backdrop fullpage-backdrop" role="dialog" aria-modal="true" aria-labelledby="moodLogTitle">
+    <div class="modal-card fullpage-card mood-log-card">
+      <div class="fullpage-inner">
+        <div class="fullpage-head">
+          <h3 style="color:#2dd4bf; margin:0;">📒 <span id="moodLogTitle">سجل المزاج</span></h3>
+          <button type="button" class="btn-pill" data-action="closeModal" data-modal="moodLogModal" aria-label="إغلاق">✕</button>
+        </div>
+        <p class="section-desc" id="moodPrivacy" style="font-size:0.82rem; margin-bottom:8px;"></p>
+        <div id="moodFlash" role="status" style="min-height:18px; font-size:0.86rem; font-weight:700;"></div>
+
+        <section class="mood-section" aria-labelledby="moodPickLabel">
+          <h4 id="moodPickLabel">اختر ما يصف شعورك الآن</h4>
+          <div class="mood-pills" id="moodPickRow"></div>
+          <div class="mood-grid" style="margin-top:14px;">
+            <div class="mood-field">
+              <label for="moodIntensity" id="moodIntensityLabel">شدة الشعور</label>
+              <div class="mood-range-row"><input type="range" id="moodIntensity" min="1" max="10" step="1" value="5" /><span class="mood-range-val" id="moodIntensityVal">5/10</span></div>
+            </div>
+            <div class="mood-field">
+              <label for="moodEnergy" id="moodEnergyLabel">الطاقة</label>
+              <div class="mood-range-row"><input type="range" id="moodEnergy" min="1" max="10" step="1" value="5" /><span class="mood-range-val" id="moodEnergyVal">5/10</span></div>
+            </div>
+            <div class="mood-field">
+              <label for="moodSleepHours" id="moodSleepLabel">النوم الليلة الماضية (ساعات)</label>
+              <input type="number" id="moodSleepHours" class="text-input" min="0" max="24" step="0.5" inputmode="decimal" placeholder="7" />
+            </div>
+            <div class="mood-field">
+              <label for="moodTrigger" id="moodTriggerLabel">المحفز أو السبب</label>
+              <input type="text" id="moodTrigger" class="text-input" maxlength="300" />
+            </div>
+          </div>
+          <h4 id="moodFeelingsLabel">مشاعر مصاحبة</h4>
+          <div class="mood-pills" id="moodFeelingsRow"></div>
+          <div class="mood-grid" style="margin-top:12px;">
+            <div class="mood-field"><label for="moodThoughts" id="moodThoughtsLabel">الأفكار</label><textarea id="moodThoughts" class="text-input" maxlength="1200"></textarea></div>
+            <div class="mood-field"><label for="moodBody" id="moodBodyLabel">إحساس الجسم</label><textarea id="moodBody" class="text-input" maxlength="800"></textarea></div>
+            <div class="mood-field"><label for="moodHelped" id="moodHelpedLabel">ما الذي ساعد؟</label><textarea id="moodHelped" class="text-input" maxlength="800"></textarea></div>
+            <div class="mood-field"><label for="moodGratitude" id="moodGratitudeLabel">امتنان أو ملاحظة حرة</label><textarea id="moodGratitude" class="text-input" maxlength="1200"></textarea></div>
+          </div>
+          <div class="mood-form-row">
+            <input type="text" id="moodNoteInput" class="text-input" maxlength="300" placeholder="ملاحظة قصيرة (اختياري)" aria-label="ملاحظة" />
+            <button type="button" class="primary-btn" id="btnMoodSave" data-action="saveMoodEntry">حفظ في السجل</button>
+          </div>
+        </section>
+
+        <section class="mood-section" aria-labelledby="moodReminderTitle">
+          <h4 id="moodReminderTitle">تذكير يومي</h4>
+          <div class="reminder-row">
+            <label style="display:flex; gap:8px; align-items:center; font-weight:800;"><input type="checkbox" id="moodReminderEnabled" /> <span id="moodReminderEnableLabel">تفعيل التذكير اليومي</span></label>
+            <input type="time" id="moodReminderTime" class="text-input" value="20:00" aria-label="وقت التذكير" />
+            <button type="button" class="secondary-btn" id="btnMoodReminderSave" data-action="saveMoodReminder">حفظ التذكير</button>
+          </div>
+          <p class="section-desc" id="moodReminderHint" style="margin-top:10px;"></p>
+          <div id="moodReminderStatus" role="status" style="font-size:.84rem; color:#5eead4;"></div>
+        </section>
+
+        <section class="mood-section" aria-labelledby="moodChartsTitle">
+          <h4 id="moodChartsTitle">رسوم المزاج</h4>
+          <div class="mood-grid" style="margin-bottom:12px;">
+            <div class="mood-field"><label for="moodChartRange" id="moodChartRangeLabel">مدة الرسم</label>
+              <select id="moodChartRange" class="text-input">
+                <option value="7">آخر أسبوع</option>
+                <option value="30" selected>آخر شهر</option>
+                <option value="90">آخر 3 شهور</option>
+                <option value="all">كل الفترة</option>
+                <option value="custom">مدة مخصصة</option>
+              </select>
+            </div>
+            <div class="mood-field"><label id="moodChartMoodsLabel">المزاجات المعروضة</label>
+              <div class="mood-pills" id="moodChartMoodRow"></div>
+              <p class="section-desc" id="moodChartMoodsHint" style="font-size:.76rem;"></p>
+            </div>
+            <div class="mood-field" id="moodChartFromWrap" style="display:none;"><label for="moodChartFrom" id="moodChartFromLabel">من تاريخ</label><input type="date" id="moodChartFrom" class="text-input" /></div>
+            <div class="mood-field" id="moodChartToWrap" style="display:none;"><label for="moodChartTo" id="moodChartToLabel">إلى تاريخ</label><input type="date" id="moodChartTo" class="text-input" /></div>
+          </div>
+          <div id="moodChartBasis" role="status" style="font-size:.84rem; color:#a5f3fc; margin-bottom:10px;"></div>
+          <div id="moodCharts"></div>
+          <h4 id="moodTimelineTitle">آخر 14 يومًا</h4>
+          <div id="moodTimeline"></div>
+        </section>
+
+        <section class="mood-section">
+          <h4 id="moodCustomTitle">إنشاء مزاج خاص</h4>
+          <div class="mood-form-row">
+            <input type="text" id="moodCustomEmoji" class="text-input" maxlength="8" placeholder="رمز تعبيري" aria-label="رمز تعبيري" />
+            <input type="text" id="moodCustomLabel" class="text-input" maxlength="24" placeholder="اسم المزاج" aria-label="اسم المزاج" />
+            <button type="button" class="secondary-btn" id="btnMoodAddCustom" data-action="addCustomMood">إضافة المزاج</button>
+          </div>
+          <div id="moodCustomList" style="margin-top:8px;"></div>
+        </section>
+
+        <section class="mood-section" aria-labelledby="moodLogListTitle">
+          <h4 id="moodLogListTitle">تسجيلاتك</h4>
+          <div id="moodStatsRow"></div>
+          <div id="moodLogList"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="primary-btn" id="btnMoodPrint" data-action="printMoodLog">🖨 طباعة السجل</button>
+            <button type="button" class="secondary-btn" id="btnMoodClear" data-action="clearMoodLog">🗑 مسح السجل</button>
+            <button type="button" class="secondary-btn" id="btnMoodClose" data-action="closeModal" data-modal="moodLogModal">إغلاق</button>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -4666,6 +4780,93 @@
       let isAudioPaused = false;
       const customAudioEl = new Audio();
       customAudioEl.loop = true;
+      const natureAudioEl = new Audio();
+      natureAudioEl.loop = true;
+      natureAudioEl.preload = "auto";
+      let mediaStreamDest = null;
+      let currentMediaTitle = "";
+      function siteBrandName() {
+        return currentLang.startsWith("ar") ? "غيمة" : (currentLang === "fr" ? "Nuage" : "Cloud");
+      }
+      function setMediaSession(title, state) {
+        if (title) currentMediaTitle = title;
+        if (!("mediaSession" in navigator)) return;
+        try {
+          if ("MediaMetadata" in window) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: currentMediaTitle || siteBrandName(),
+              artist: siteBrandName(),
+              album: currentLang.startsWith("ar") ? "مساحة أمان وهدوء ودعم نفسي" : (currentLang === "fr" ? "Un espace de sécurité, de calme et de soutien psychologique" : "A space of safety, calm, and emotional support"),
+              artwork: [{ src: new URL("/logo.svg", window.location.href).href, sizes: "any", type: "image/svg+xml" }]
+            });
+          }
+          navigator.mediaSession.playbackState = state || "none";
+          navigator.mediaSession.setActionHandler("play", function () { resumeMediaSound(); });
+          navigator.mediaSession.setActionHandler("pause", function () { pauseMediaSound(); });
+          navigator.mediaSession.setActionHandler("stop", function () { stopMediaSound(); });
+        } catch (e) {}
+      }
+      function pauseMediaSound() {
+        if (isCustomPlaying) {
+          customAudioEl.pause();
+          isCustomPlaying = false;
+          updateAudioStatusUI("⏸️ " + (document.getElementById("customAudioName").textContent || ""), false);
+          setMediaSession(currentMediaTitle, "paused");
+          return;
+        }
+        if (currentSoundType !== "none" && !isAudioPaused) {
+          try { natureAudioEl.pause(); } catch (e) {}
+          if (audioCtx) audioCtx.suspend().catch(function () {});
+          isAudioPaused = true;
+          updateAudioStatusUI("⏸️ " + currentMediaTitle, false);
+          setMediaSession(currentMediaTitle, "paused");
+        }
+      }
+      function resumeMediaSound() {
+        if (hasCustomAudio && currentSoundType === "none" && customAudioEl.src && !isCustomPlaying) {
+          customAudioEl.play().then(function () {
+            isCustomPlaying = true;
+            const name = document.getElementById("customAudioName").textContent || "";
+            updateAudioStatusUI("🎵 " + name, true);
+            setMediaSession(name, "playing");
+          }).catch(function () {});
+          return;
+        }
+        if (currentSoundType !== "none" && isAudioPaused) {
+          const ctx = ensureAudioContext();
+          if (ctx) ctx.resume().catch(function () {});
+          natureAudioEl.play().catch(function () {});
+          isAudioPaused = false;
+          updateAudioStatusUI("🎧 " + currentMediaTitle, true);
+          setMediaSession(currentMediaTitle, "playing");
+        }
+      }
+      function stopMediaSound() {
+        clearSynthNodes();
+        currentSoundType = "none";
+        isAudioPaused = false;
+        try { natureAudioEl.pause(); } catch (e) {}
+        if (isCustomPlaying || customAudioEl.src) {
+          customAudioEl.pause();
+          try { customAudioEl.currentTime = 0; } catch (e) {}
+          isCustomPlaying = false;
+        }
+        document.querySelectorAll(".sound-btn").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.sound === "none");
+        });
+        updateAudioStatusUI(tr().audioStopped, false);
+        setMediaSession(currentMediaTitle, "none");
+      }
+      customAudioEl.addEventListener("play", function () {
+        isCustomPlaying = true;
+        setMediaSession(document.getElementById("customAudioName").textContent || currentMediaTitle, "playing");
+      });
+      customAudioEl.addEventListener("pause", function () {
+        if (isCustomPlaying) {
+          isCustomPlaying = false;
+          setMediaSession(currentMediaTitle, "paused");
+        }
+      });
       let hasCustomAudio = false;
       let isCustomPlaying = false;
 
@@ -4678,7 +4879,18 @@
           masterGain = audioCtx.createGain();
           const vol = (parseInt(document.getElementById("volumeSlider").value, 10) || 55) / 100;
           masterGain.gain.setValueAtTime(vol * 0.45, audioCtx.currentTime);
-          masterGain.connect(audioCtx.destination);
+          try {
+            if (audioCtx.createMediaStreamDestination) {
+              mediaStreamDest = audioCtx.createMediaStreamDestination();
+              masterGain.connect(mediaStreamDest);
+              natureAudioEl.srcObject = mediaStreamDest.stream;
+            } else {
+              masterGain.connect(audioCtx.destination);
+            }
+          } catch (e) {
+            mediaStreamDest = null;
+            masterGain.connect(audioCtx.destination);
+          }
         }
         if (audioCtx.state === "suspended") {
           audioCtx.resume().catch(function () {});
@@ -4748,7 +4960,9 @@
           isCustomPlaying = false;
         }
         if (type === "none") {
+          try { natureAudioEl.pause(); } catch (e) {}
           updateAudioStatusUI(tr().audioStopped, false);
+          if (!isCustomPlaying) setMediaSession(currentMediaTitle, "none");
           return;
         }
         const ctx = ensureAudioContext();
@@ -4790,34 +5004,19 @@
         activeSoundNodes.push(src, filter, nodeGain);
         const t = tr();
         const names = { rain: t.sndRain, ocean: t.sndOcean, forest: t.sndForest, brown: t.sndBrown, stream: t.sndStream };
-        updateAudioStatusUI("🎧 " + (names[type] || type), true);
+        const soundName = names[type] || type;
+        natureAudioEl.play().catch(function () {});
+        updateAudioStatusUI("🎧 " + soundName, true);
+        setMediaSession(soundName, "playing");
       }
 
 
       function togglePauseAudio() {
-        if (isCustomPlaying) {
-          customAudioEl.pause();
-          isCustomPlaying = false;
-          updateAudioStatusUI("⏸️ " + (document.getElementById("customAudioName").textContent || ""), false);
+        if (isCustomPlaying || (currentSoundType !== "none" && !isAudioPaused)) {
+          pauseMediaSound();
           return;
         }
-        if (hasCustomAudio && currentSoundType === "none" && customAudioEl.src) {
-          customAudioEl.play().then(function () {
-            isCustomPlaying = true;
-            updateAudioStatusUI("🎵 " + document.getElementById("customAudioName").textContent, true);
-          }).catch(function () {});
-          return;
-        }
-        if (!audioCtx || currentSoundType === "none") return;
-        if (!isAudioPaused) {
-          audioCtx.suspend();
-          isAudioPaused = true;
-          updateAudioStatusUI("⏸️ " + currentSoundType, false);
-        } else {
-          audioCtx.resume();
-          isAudioPaused = false;
-          updateAudioStatusUI("🎧 " + currentSoundType, true);
-        }
+        resumeMediaSound();
       }
 
 
@@ -4826,6 +5025,7 @@
         clearSynthNodes();
         currentSoundType = "none";
         isAudioPaused = false;
+        try { natureAudioEl.pause(); } catch (e) {}
         if (isCustomPlaying) {
           customAudioEl.pause();
           customAudioEl.currentTime = 0;
@@ -4840,6 +5040,7 @@
           b.classList.toggle("active", b.dataset.sound === "none");
         });
         updateAudioStatusUI(tr().audioStopped, false);
+        setMediaSession(currentMediaTitle, "none");
       }
 
 
@@ -4865,6 +5066,7 @@
         customAudioEl.play().then(function () {
           isCustomPlaying = true;
           updateAudioStatusUI("🎵 " + file.name, true);
+          setMediaSession(file.name, "playing");
         }).catch(function () {});
       });
 
@@ -7462,6 +7664,8 @@
       function stopCustomAudioOnly() {
         try { customAudioEl.pause(); customAudioEl.currentTime = 0; } catch (e) {}
         isCustomPlaying = false;
+        if (currentSoundType === "none") setMediaSession(currentMediaTitle, "none");
+        isCustomPlaying = false;
         if (currentSoundType === "none") updateAudioStatusUI(tr().audioStopped, false);
       }
       function stopBtn(attrs) { return '<button type="button" class="secondary-btn ind-stop" title="Stop" ' + attrs + '>⏹</button>'; }
@@ -8094,7 +8298,7 @@
         const navStopEl = document.getElementById("uiNavStopAll");
         if (navStopEl) navStopEl.textContent = tg("navStopAll");
         document.getElementById("uiGuideHeading").textContent = "📖 " + tg("guideTitle");
-        document.getElementById("guideBody").innerHTML = tg("guideHtml");
+        renderGuide();
         renderWritingPrompts();
         renderWriting();
         document.getElementById("breathOrb").textContent = g.breathReady;
@@ -8389,11 +8593,13 @@
             customAudioEl.pause();
             isCustomPlaying = false;
             updateAudioStatusUI("⏸️ " + document.getElementById("customAudioName").textContent, false);
+            setMediaSession(currentMediaTitle, "paused");
           } else {
             playNatureSound("none");
             customAudioEl.play().then(function () {
               isCustomPlaying = true;
               updateAudioStatusUI("🎵 " + document.getElementById("customAudioName").textContent, true);
+            setMediaSession(document.getElementById("customAudioName").textContent, "playing");
             }).catch(function () {});
           }
         } else if (action === "startSafeTimer") {
@@ -8597,15 +8803,119 @@
         });
       }
 
+      const GUIDE_TXT = {
+        ar: { searchPh: "ابحثي: مزاج، صوت، هلع، نوم...", clear: "مسح", close: "إغلاق", hint: "اكتبي سؤالك أو كلمة واحدة وستظهر الأقسام المناسبة فورًا.", none: "لا توجد نتيجة مطابقة. جرّبي كلمة أبسط مثل: مزاج، تنفس، صوت، نوم، طوارئ.", sections: [
+          ["☁️ الرفيق في غيمة", "رفيق محادثة صوت ميكروفون اسم شخصية غيمة النجمة أرنب عصفور ميمي", ["اختاري شخصية الرفيق من البطاقات في الصفحة الرئيسية.", "اكتبي اسمك ومزاجك، ثم اكتبي رسالتك أو استخدمي الميكروفون.", "اضغطي على الرفيق للطبطبة، ويمكنك إيقاف الصوت من الشريط العلوي."]],
+          ["📒 سجل المزاج واليوميات", "مزاج سجل يوميات journal شدة مشاعر غضب توتر قلق حزن نوم طاقة محفز أفكار جسم امتنان", ["افتحي سجل المزاج من زر السجل أو القائمة، وسيفتح صفحة كاملة.", "اختاري المزاج الأساسي، الشدة، الطاقة، النوم، والمشاعر المصاحبة.", "اكتبي المحفز والأفكار وإحساس الجسم وما ساعدك والامتنان، ثم اضغطي حفظ.", "تسجيلاتك محفوظة على جهازك فقط في نفس السجل القديم."]],
+          ["📊 رسوم المزاج والفلاتر", "chart رسم بياني pie donut bar نسب مئوية أسبوع شهر ثلاثة شهور مدة مخصصة مزاج معين", ["في قسم رسوم المزاج اختاري آخر أسبوع أو شهر أو 3 شهور أو كل الفترة أو مدة مخصصة.", "اتركي المزاجات دون اختيار لعرض الكل، أو اختاري مزاجًا إلى ثلاثة.", "تتحدث الدائرة والأعمدة والرسم الزمني والنسب فورًا، ويظهر عدد التسجيلات المطابقة وأساس الحساب."]],
+          ["🗂️ سجل المزاج الكامل", "history تاريخ كل الأيام تسجيلات حذف طباعة مسح", ["السجل الكامل أسفل الرسوم مجمع بالأيام من الأحدث، ويشمل أول تسجيل.", "اضغطي ✕ لحذف تسجيل واحد، أو طباعة السجل، أو مسح السجل مع تأكيد ثانٍ."]],
+          ["⏰ تذكير سجل المزاج", "تذكير يومي إشعار وقت notification reminder", ["فعّلي التذكير واختاري الوقت ثم اضغطي حفظ التذكير ووافقي على الإشعارات.", "يعمل أثناء فتح غيمة أو بقائها في الخلفية، والنقر على الإشعار يفتح سجل المزاج.", "إذا أُغلق التطبيق تمامًا فقد يحتاج الإشعار المضمون إلى تثبيت غيمة والسماح بالإشعارات حسب الجهاز."]],
+          ["🎧 أصوات الطبيعة والتحكم من الهاتف", "صوت طبيعة مطر بحر غابة خلفية إشعارات قفل الشاشة play pause stop soundcloud ملف صوتي", ["اختاري مطرًا أو بحرًا أو غابة أو ضوضاء دافئة أو جدولًا، واضبطي مستوى الصوت.", "يمكنك تشغيل ملف صوتي من جهازك وإيقافه أو استئنافه.", "عند التشغيل يظهر تحكم وسائط في شريط/إشعارات الهاتف على الأجهزة الداعمة لتشغيل الصوت أو إيقافه مؤقتًا أو إيقافه دون فتح الموقع.", "زر ⏹ بجانب الصوت أو إيقاف كل الأصوات يوقف الصوت فورًا."]],
+          ["🛡️ حقيبة الأمان", "حقيبة أمان دقيقة تهدئة صامتة رسالة إفراغ أفكار", ["عدّاد دقيقة واحدة يساعدك على التركيز على اللحظة فقط.", "التهدئة الصامتة مناسبة وسط الناس، ورسالة أنا الأهدى وإفراغ الأفكار يساعدان على التفريغ."]],
+          ["🌬️ التنفس ومشاهد الطبيعة", "تنفس مربع 4-7-8 طبيعة فيديو تعليق صوتي تكبير", ["اختاري تمرين التنفس واتبعي الكرة والعد الصوتي دون إجبار النفس.", "شاهدي مشاهد الطبيعة مع تعليق صوتي اختياري وتكبير أو تصغير وملء الشاشة.", "أوقفي التمرين إذا شعرت بدوخة أو ضيق."]],
+          ["🎨 العلاج بالفن والتلوين", "فن رسم تلوين فرشاة ثلاثي الأبعاد حفظ مشاركة طباعة", ["اختاري قالبًا أو ارسمي بالفرشاة والظلال والممحاة وألوان المزاج.", "حوّلي الرسمة إلى مجسم ثلاثي الأبعاد، ثم احفظيها أو شاركيها أو اطبعيها."]],
+          ["🧭 مهارات التوازن", "stop tipp aware احتضان فراشة تأريض 5-4-3-2-1 إعادة صياغة", ["استخدمي STOP للتوقف، وTIPP لتهدئة الجسم، وAWARE للوعي بالموجة.", "جرّبي احتضان الفراشة، تأريض الحواس الخمس، وإعادة صياغة الفكرة بلطف."]],
+          ["💓 نوبات الهلع وبيرغن", "هلع panic بيرغن bergen تعرض خوف تنفس تأريض", ["ابدئي بأدوات اللحظة: تنفس الطوارئ، التأريض، وإرخاء العضلات.", "برنامج بيرغن للتعرض تدريجي، وتمارين التعرض الجسدي تكون بإشراف مختص.", "ألم الصدر المفاجئ أو صعوبة التنفس الشديدة يحتاجان طوارئ فورًا."]],
+          ["🌙 النوم والأرق", "نوم أرق 4-7-8 مسح جسم مطر ليلي", ["جرّبي تنفس 4-7-8، مسح الجسم، والمطر الليلي مع توجيه صوتي.", "يمكن إيقاف الصوت أو التمرين في أي وقت."]],
+          ["✍️ الامتنان والعلاج بالكتابة", "امتنان كتابة دفتر تصدير طباعة", ["اكتبي ثلاثة أشياء جميلة يوميًا في دفتر الامتنان واحفظيها على جهازك.", "في العلاج بالكتابة اختاري محفزًا أو اكتبي بحرية ثم احفظي أو صدّري أو اطبعي."]],
+          ["🌐 اللغة والتثبيت", "لغة عربي english français تثبيت تطبيق هاتف pwa", ["بدّلي العربية أو English أو Français من الشريط العلوي، وتتغير النصوص والاتجاه.", "للتثبيت: من Safari اختاري إضافة إلى الشاشة الرئيسية، ومن Chrome اختاري تثبيت التطبيق."]],
+          ["🔒 الخصوصية والطوارئ", "خصوصية بيانات محلي طوارئ 112 151 أزمة خطر", ["بيانات المزاج والامتنان والكتابة محفوظة محليًا على جهازك.", "غيمة مساحة دعم وليست بديلًا عن العلاج المتخصص.", "في الخطر الفوري اضغطي زر الطوارئ أو اتصلي برقم الطوارئ المحلي، وفي الكويت 112 وخط الصحة 151."]]
+        ]},
+        en: { searchPh: "Search: mood, sound, panic, sleep...", clear: "Clear", close: "Close", hint: "Type a question or one word and matching sections appear instantly.", none: "No matching result. Try a simpler word such as mood, breathing, sound, sleep, or emergency.", sections: [
+          ["☁️ Companion in Cloud", "companion chat voice microphone name character cloud rabbit bird mimi", ["Choose a companion card on the home page.", "Enter your name and mood, then type or use the microphone.", "Tap the companion for a gentle pat; stop sound from the top bar."]],
+          ["📒 Mood log and journaling", "mood journal intensity feelings anger stress anxiety sadness sleep energy trigger thoughts body gratitude", ["Open the mood log from its button or menu; it opens as a full page.", "Choose the primary mood, intensity, energy, sleep, and accompanying feelings.", "Write the trigger, thoughts, body sensations, what helped, and gratitude, then save.", "Entries stay on your device in the same existing log."]],
+          ["📊 Mood charts and filters", "chart pie donut bar percentages week month three months custom period selected mood", ["Choose last week, month, 3 months, all time, or a custom period.", "Leave moods unselected for all, or choose one to three moods.", "Donut, bars, timeline, percentages, matching count, and calculation basis update instantly."]],
+          ["🗂️ Full mood history", "history all days entries delete print clear", ["Full history below the charts is grouped by day, newest first, back to the first entry.", "Use ✕ to delete one entry, print the log, or clear it with a second confirmation."]],
+          ["⏰ Mood reminder", "daily reminder notification time", ["Enable the reminder, choose a time, save, and allow notifications.", "It works while Cloud is open or in the background; tapping it opens the mood log.", "If fully closed, guaranteed delivery may require installing Cloud and allowing notifications, depending on device."]],
+          ["🎧 Nature sounds and phone controls", "nature sound rain ocean forest background notifications lock screen play pause stop custom audio", ["Choose rain, ocean, forest, warm noise, or stream and adjust volume.", "You can play and pause your own audio file.", "On supported devices, media controls appear in the phone bar/notifications to play, pause, or stop without reopening the site.", "Use the stop button beside a sound or Stop all sounds."]],
+          ["🛡️ Safety kit", "safety kit one minute silent grounding letter brain dump", ["The one-minute timer focuses on this moment only.", "Use silent grounding around people, a calmer-self letter, and vanishing brain dump."]],
+          ["🌬️ Breathing and nature scenes", "breathing box 4-7-8 nature video voiceover zoom", ["Follow the breathing orb and spoken counts without forcing breath.", "Watch nature scenes with optional voiceover, zoom, and fullscreen.", "Stop if dizzy or short of breath."]],
+          ["🎨 Art therapy and coloring", "art drawing coloring brush 3d save share print", ["Choose a template or draw with brush, shadows, eraser, and mood colors.", "Turn art into a living 3D piece, then save, share, or print."]],
+          ["🧭 Balance skills", "stop tipp aware butterfly hug grounding 5-4-3-2-1 reframing", ["Use STOP to pause, TIPP to calm the body, and AWARE to ride the wave.", "Try butterfly hug, five-sense grounding, and gentle thought reframing."]],
+          ["💓 Panic and Bergen", "panic bergen exposure fear breathing grounding", ["Start with emergency breathing, grounding, and muscle release.", "Bergen exposure is gradual; physical exposure exercises need clinician supervision.", "Sudden chest pain or severe breathing difficulty needs emergency care."]],
+          ["🌙 Sleep and insomnia", "sleep insomnia 4-7-8 body scan night rain", ["Try 4-7-8 breathing, body scan, and night rain with voice guidance.", "Stop sound or exercise at any time."]],
+          ["✍️ Gratitude and writing therapy", "gratitude writing journal export print", ["Write three good things daily; they stay on your device.", "Choose a writing prompt or write freely, then save, export, or print."]],
+          ["🌐 Language and install", "language arabic english french install app phone pwa", ["Switch Arabic, English, or Français in the top bar; text and direction update.", "Install from Safari via Add to Home Screen or Chrome via Install App."]],
+          ["🔒 Privacy and emergency", "privacy local data emergency 112 151 crisis danger", ["Mood, gratitude, and writing data are stored locally on your device.", "Cloud is supportive and not a substitute for professional treatment.", "In immediate danger use Emergency or local emergency number; in Kuwait, 112 and health line 151."]]
+        ]},
+        fr: { searchPh: "Rechercher : humeur, son, panique, sommeil...", clear: "Effacer", close: "Fermer", hint: "Écrivez une question ou un mot et les sections adaptées apparaissent aussitôt.", none: "Aucun résultat. Essayez un mot simple : humeur, respiration, son, sommeil, urgence.", sections: [
+          ["☁️ Compagnon dans Nuage", "compagnon discussion voix micro prénom personnage nuage lapin oiseau mimi", ["Choisissez une carte de compagnon sur l'accueil.", "Indiquez votre prénom et votre humeur, puis écrivez ou utilisez le micro.", "Touchez le compagnon pour un geste doux ; coupez le son depuis la barre supérieure."]],
+          ["📒 Journal d'humeur", "humeur journal intensité émotions colère stress anxiété tristesse sommeil énergie déclencheur pensées corps gratitude", ["Ouvrez le journal depuis son bouton ou le menu ; il s'ouvre en pleine page.", "Choisissez l'humeur principale, l'intensité, l'énergie, le sommeil et les émotions associées.", "Notez le déclencheur, les pensées, le corps, ce qui a aidé et la gratitude, puis enregistrez.", "Les entrées restent sur votre appareil dans le journal existant."]],
+          ["📊 Graphiques et filtres", "graphique pie donut barres pourcentages semaine mois trois mois période personnalisée humeur choisie", ["Choisissez la dernière semaine, le mois, 3 mois, toute la période ou une période personnalisée.", "Ne sélectionnez rien pour toutes les humeurs, ou choisissez-en une à trois.", "Donut, barres, chronologie, pourcentages, nombre d'entrées et base de calcul se mettent à jour aussitôt."]],
+          ["🗂️ Historique complet", "historique tous les jours entrées supprimer imprimer effacer", ["L'historique sous les graphiques est groupé par jour, du plus récent à la première entrée.", "Utilisez ✕ pour supprimer une entrée, imprimer ou effacer avec confirmation."]],
+          ["⏰ Rappel du journal", "rappel quotidien notification heure", ["Activez le rappel, choisissez l'heure, enregistrez et autorisez les notifications.", "Il fonctionne lorsque Nuage est ouvert ou en arrière-plan ; le toucher ouvre le journal.", "Fermé complètement, la livraison garantie peut exiger l'installation et l'autorisation des notifications selon l'appareil."]],
+          ["🎧 Sons de la nature et contrôles du téléphone", "son nature pluie océan forêt arrière-plan notifications écran verrouillé lecture pause arrêt audio personnalisé", ["Choisissez pluie, océan, forêt, bruit chaud ou ruisseau et réglez le volume.", "Vous pouvez lire et mettre en pause votre propre fichier audio.", "Sur les appareils compatibles, les contrôles média apparaissent dans la barre/notifications pour lire, pauser ou arrêter sans rouvrir le site.", "Utilisez le bouton d'arrêt du son ou Arrêter tous les sons."]],
+          ["🛡️ Trousse de sécurité", "sécurité minute ancrage discret lettre libération pensées", ["Le minuteur d'une minute concentre sur l'instant présent.", "Utilisez l'ancrage discret, la lettre à soi plus calme et la libération des pensées."]],
+          ["🌬️ Respiration et scènes naturelles", "respiration carrée 4-7-8 nature vidéo voix zoom", ["Suivez la sphère et les comptes vocaux sans forcer le souffle.", "Regardez les scènes naturelles avec voix facultative, zoom et plein écran.", "Arrêtez en cas de vertige ou d'essoufflement."]],
+          ["🎨 Art-thérapie et coloriage", "art dessin coloriage pinceau 3d enregistrer partager imprimer", ["Choisissez un modèle ou dessinez avec pinceau, ombres, gomme et couleurs d'humeur.", "Transformez l'œuvre en 3D vivant, puis enregistrez, partagez ou imprimez."]],
+          ["🧭 Compétences d'équilibre", "stop tipp aware câlin papillon ancrage 5-4-3-2-1 recadrage", ["STOP pour pauser, TIPP pour calmer le corps, AWARE pour traverser la vague.", "Essayez le câlin papillon, l'ancrage des cinq sens et le recadrage doux."]],
+          ["💓 Panique et Bergen", "panique bergen exposition peur respiration ancrage", ["Commencez par respiration d'urgence, ancrage et relâchement musculaire.", "L'exposition Bergen est progressive ; les exercices physiques exigent un clinicien.", "Douleur thoracique soudaine ou difficulté respiratoire grave : urgences."]],
+          ["🌙 Sommeil et insomnie", "sommeil insomnie 4-7-8 scan corporel pluie nocturne", ["Essayez la respiration 4-7-8, le scan corporel et la pluie nocturne guidée.", "Arrêtez le son ou l'exercice à tout moment."]],
+          ["✍️ Gratitude et écriture", "gratitude écriture journal exporter imprimer", ["Notez trois belles choses chaque jour ; elles restent sur votre appareil.", "Choisissez une amorce ou écrivez librement, puis enregistrez, exportez ou imprimez."]],
+          ["🌐 Langue et installation", "langue arabe english français installer application téléphone pwa", ["Changez العربية, English ou Français dans la barre supérieure.", "Installez depuis Safari via Ajouter à l'écran d'accueil ou Chrome via Installer l'application."]],
+          ["🔒 Confidentialité et urgence", "confidentialité données locales urgence 112 151 crise danger", ["Humeur, gratitude et écriture sont stockées localement sur votre appareil.", "Nuage soutient sans remplacer un traitement professionnel.", "En danger immédiat, utilisez Urgence ou le numéro local ; au Koweït, 112 et ligne santé 151."]]
+        ]}
+      };
+      function guideLang() { return currentLang.startsWith("ar") ? "ar" : (currentLang === "fr" ? "fr" : "en"); }
+      function normalizeGuideText(v) {
+        return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+      }
+      function renderGuide() {
+        const lang = guideLang(), g = GUIDE_TXT[lang];
+        const input = document.getElementById("guideSearchInput");
+        const body = document.getElementById("guideBody");
+        if (!body) return;
+        if (input) { input.placeholder = g.searchPh; input.setAttribute("aria-label", g.searchPh); }
+        const clearBtn = document.getElementById("btnGuideClearSearch");
+        if (clearBtn) clearBtn.textContent = g.clear;
+        const closeBtn = document.getElementById("btnGuideClose");
+        if (closeBtn) closeBtn.textContent = g.close;
+        const hint = document.getElementById("guideSearchHint");
+        if (hint) hint.textContent = g.hint;
+        const q = normalizeGuideText(input ? input.value : "").trim();
+        const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+        const shown = g.sections.filter(function (sec) {
+          if (!terms.length) return true;
+          const hay = normalizeGuideText(sec[0] + " " + sec[1] + " " + sec[2].join(" "));
+          return terms.every(function (term) { return hay.indexOf(term) !== -1; });
+        });
+        body.innerHTML = shown.length ? shown.map(function (sec) {
+          return '<section class="guide-section"><h4>' + escHtml(sec[0]) + "</h4><ol>" + sec[2].map(function (step) { return "<li>" + escHtml(step) + "</li>"; }).join("") + "</ol></section>";
+        }).join("") : '<p class="section-desc">' + escHtml(g.none) + "</p>";
+        if (input && !input.dataset.guideBound) {
+          input.dataset.guideBound = "1";
+          input.addEventListener("input", renderGuide);
+        }
+      }
+
       /* ===== MOOD LOG (journal, custom moods, printing) ===== */
       const MOOD_LOG_KEY = "saving_mood_log_v1";
       const MOOD_CUSTOM_KEY = "saving_mood_custom_v1";
       const MOOD_BUILTIN = [
-        { id: "anxious", emoji: "😰", key: "moodAnx" },
-        { id: "sad", emoji: "😔", key: "moodSad" },
-        { id: "tired", emoji: "🥱", key: "moodTired" },
-        { id: "calm", emoji: "🌿", key: "moodCalm" }
+        { id: "anxious", emoji: "😰", key: "moodAnx", color: "#f59e0b" },
+        { id: "sad", emoji: "😔", key: "moodSad", color: "#60a5fa" },
+        { id: "tired", emoji: "🥱", key: "moodTired", color: "#a78bfa" },
+        { id: "calm", emoji: "🌿", key: "moodCalm", color: "#34d399" },
+        { id: "angry", emoji: "😠", labels: { ar: "غضب", en: "Anger", fr: "Colère" }, color: "#f87171" },
+        { id: "stressed", emoji: "😖", labels: { ar: "توتر", en: "Stress", fr: "Stress" }, color: "#fb923c" },
+        { id: "happy", emoji: "😊", labels: { ar: "فرح", en: "Joy", fr: "Joie" }, color: "#facc15" },
+        { id: "overwhelmed", emoji: "🌊", labels: { ar: "إرهاق ذهني", en: "Overwhelmed", fr: "Débordé" }, color: "#38bdf8" }
       ];
+      const MOOD_FEELINGS = [
+        { id: "angry", emoji: "😠", color: "#f87171", labels: { ar: "غضب", en: "Anger", fr: "Colère" } },
+        { id: "stressed", emoji: "😖", color: "#fb923c", labels: { ar: "توتر", en: "Stress", fr: "Stress" } },
+        { id: "anxious", emoji: "😰", color: "#f59e0b", labels: { ar: "قلق", en: "Anxiety", fr: "Anxiété" } },
+        { id: "sad", emoji: "😔", color: "#60a5fa", labels: { ar: "حزن", en: "Sadness", fr: "Tristesse" } },
+        { id: "calm", emoji: "🌿", color: "#34d399", labels: { ar: "هدوء", en: "Calm", fr: "Calme" } },
+        { id: "happy", emoji: "😊", color: "#facc15", labels: { ar: "فرح", en: "Joy", fr: "Joie" } },
+        { id: "tired", emoji: "🥱", color: "#a78bfa", labels: { ar: "إرهاق", en: "Fatigue", fr: "Fatigue" } },
+        { id: "lonely", emoji: "🫂", color: "#f472b6", labels: { ar: "وحدة", en: "Loneliness", fr: "Solitude" } },
+        { id: "grateful", emoji: "🤲", color: "#2dd4bf", labels: { ar: "امتنان", en: "Gratitude", fr: "Gratitude" } },
+        { id: "hopeful", emoji: "🌤️", color: "#fde68a", labels: { ar: "أمل", en: "Hope", fr: "Espoir" } },
+        { id: "irritable", emoji: "⚡", color: "#e879f9", labels: { ar: "عصبية", en: "Irritability", fr: "Irritabilité" } },
+        { id: "numb", emoji: "🌫️", color: "#94a3b8", labels: { ar: "خدر", en: "Numbness", fr: "Engourdissement" } }
+      ];
+      const MOOD_REMINDER_KEY = "ghayma_mood_reminder_v1";
       const MOOD_TXT = {
         ar: {
           title: "سجل المزاج", openTip: "افتح سجل المزاج", privacy: "🔒 يُحفظ السجل على جهازك فقط ولا يُرسل لأي مكان.",
@@ -8641,7 +8951,19 @@
           colDate: "Date et heure", colMood: "Humeur", colNote: "Note", nothing: "Aucune entrée à imprimer.", cleared: "Le journal a été effacé."
         }
       };
+      Object.assign(MOOD_TXT.ar, { intensity:"شدة الشعور", energy:"الطاقة", sleep:"النوم الليلة الماضية (ساعات)", trigger:"المحفز أو السبب", feelings:"مشاعر مصاحبة (اختر أكثر من شعور)", thoughts:"الأفكار", body:"إحساس الجسم", helped:"ما الذي ساعد؟", gratitude:"امتنان أو ملاحظة حرة", charts:"رسوم المزاج", timeline:"آخر 14 يومًا: عدد التسجيلات ومتوسط الشدة", history:"السجل الكامل من أول تسجيل", chartEmpty:"🌱 لا توجد تسجيلات بعد. احفظ أول مزاج وستظهر هنا رسوم بالنسب المئوية.", chartNote:"النسب من مجموع المزاج الأساسي والمشاعر المصاحبة المسجلة.", entriesWord:"تسجيل", avgIntensity:"متوسط الشدة", reminder:"تذكير يومي بسجل المزاج", reminderEnable:"تفعيل التذكير اليومي", reminderSave:"حفظ التذكير", reminderHint:"يعمل التذكير أثناء فتح غيمة أو بقائها في الخلفية. إذا أُغلق الموقع/التطبيق تمامًا، فالإشعار المضمون يحتاج تثبيت غيمة كتطبيق والسماح بالإشعارات، وقد يختلف حسب الجهاز والمتصفح.", reminderSaved:"تم حفظ التذكير ✓", reminderOff:"التذكير متوقف.", reminderDenied:"لم يُسمح بالإشعارات؛ فعّلها من إعدادات المتصفح/الجهاز ثم حاول مجددًا.", reminderTitle:"غيمة ☁️ وقت سجل المزاج", reminderBody:"كيف تشعر الآن؟ سجّل مزاجك في غيمة.", intensityWord:"الشدة", energyWord:"الطاقة", sleepWord:"النوم", triggerWord:"المحفز", thoughtsWord:"الأفكار", bodyWord:"الجسم", helpedWord:"ما ساعد", gratitudeWord:"امتنان/ملاحظة", feelingsWord:"مشاعر مصاحبة", hoursWord:"ساعة" });
+      Object.assign(MOOD_TXT.en, { intensity:"Feeling intensity", energy:"Energy", sleep:"Sleep last night (hours)", trigger:"Trigger or reason", feelings:"Accompanying feelings (choose any)", thoughts:"Thoughts", body:"Body sensations", helped:"What helped?", gratitude:"Gratitude or free note", charts:"Mood charts", timeline:"Last 14 days: entries and average intensity", history:"Full history from your first entry", chartEmpty:"🌱 No entries yet. Save your first mood and percentage charts will appear here.", chartNote:"Percentages use the primary mood plus accompanying feelings recorded.", entriesWord:"entries", avgIntensity:"Average intensity", reminder:"Daily mood-log reminder", reminderEnable:"Enable daily reminder", reminderSave:"Save reminder", reminderHint:"The reminder works while Cloud is open or in the background. If the site/app is fully closed, a guaranteed notification requires installing Cloud and allowing notifications, and may vary by device and browser.", reminderSaved:"Reminder saved ✓", reminderOff:"Reminder is off.", reminderDenied:"Notifications were not allowed; enable them in browser/device settings and try again.", reminderTitle:"Cloud ☁️ Mood log time", reminderBody:"How do you feel now? Log your mood in Cloud.", intensityWord:"Intensity", energyWord:"Energy", sleepWord:"Sleep", triggerWord:"Trigger", thoughtsWord:"Thoughts", bodyWord:"Body", helpedWord:"What helped", gratitudeWord:"Gratitude/note", feelingsWord:"Feelings", hoursWord:"hours" });
+      Object.assign(MOOD_TXT.fr, { intensity:"Intensité du ressenti", energy:"Énergie", sleep:"Sommeil de la nuit dernière (heures)", trigger:"Déclencheur ou raison", feelings:"Émotions associées (plusieurs choix)", thoughts:"Pensées", body:"Sensations corporelles", helped:"Qu'est-ce qui a aidé ?", gratitude:"Gratitude ou note libre", charts:"Graphiques d'humeur", timeline:"14 derniers jours : entrées et intensité moyenne", history:"Historique complet depuis la première entrée", chartEmpty:"🌱 Aucune entrée pour le moment. Enregistrez votre première humeur et les graphiques en pourcentages apparaîtront ici.", chartNote:"Les pourcentages utilisent l'humeur principale et les émotions associées.", entriesWord:"entrées", avgIntensity:"Intensité moyenne", reminder:"Rappel quotidien du journal", reminderEnable:"Activer le rappel quotidien", reminderSave:"Enregistrer le rappel", reminderHint:"Le rappel fonctionne lorsque Nuage est ouvert ou en arrière-plan. Si le site/l'application est complètement fermé, une notification garantie nécessite d'installer Nuage et d'autoriser les notifications, selon l'appareil et le navigateur.", reminderSaved:"Rappel enregistré ✓", reminderOff:"Le rappel est désactivé.", reminderDenied:"Les notifications n'ont pas été autorisées ; activez-les dans les réglages puis réessayez.", reminderTitle:"Nuage ☁️ Journal d'humeur", reminderBody:"Comment vous sentez-vous ? Notez votre humeur dans Nuage.", intensityWord:"Intensité", energyWord:"Énergie", sleepWord:"Sommeil", triggerWord:"Déclencheur", thoughtsWord:"Pensées", bodyWord:"Corps", helpedWord:"Ce qui a aidé", gratitudeWord:"Gratitude/note", feelingsWord:"Émotions", hoursWord:"heures" });
+      Object.assign(MOOD_TXT.ar, { range:"مدة الرسم", range7:"آخر أسبوع", range30:"آخر شهر", range90:"آخر 3 شهور", rangeAll:"كل الفترة", rangeCustom:"مدة مخصصة", chartMoods:"المزاجات المعروضة", chartMoodsHint:"اتركها دون اختيار لعرض كل المزاجات، أو اختر مزاجًا إلى ثلاثة.", fromDate:"من تاريخ", toDate:"إلى تاريخ", basisAll:"أساس الحساب: كل المزاجات والمشاعر المصاحبة داخل المدة المختارة", basisSelected:"أساس الحساب: المزاجات المختارة فقط داخل المدة المختارة", matchingEntries:"تسجيل مطابق", maxThree:"يمكن اختيار ثلاثة مزاجات كحد أقصى." });
+      Object.assign(MOOD_TXT.en, { range:"Chart period", range7:"Last week", range30:"Last month", range90:"Last 3 months", rangeAll:"All time", rangeCustom:"Custom period", chartMoods:"Moods shown", chartMoodsHint:"Leave none selected for all moods, or choose one to three.", fromDate:"From date", toDate:"To date", basisAll:"Basis: all primary moods and accompanying feelings in the selected period", basisSelected:"Basis: selected moods only in the selected period", matchingEntries:"matching entries", maxThree:"Choose up to three moods." });
+      Object.assign(MOOD_TXT.fr, { range:"Période du graphique", range7:"Dernière semaine", range30:"Dernier mois", range90:"3 derniers mois", rangeAll:"Toute la période", rangeCustom:"Période personnalisée", chartMoods:"Humeurs affichées", chartMoodsHint:"Ne sélectionnez rien pour toutes les humeurs, ou choisissez-en une à trois.", fromDate:"Date de début", toDate:"Date de fin", basisAll:"Base : toutes les humeurs principales et associées sur la période", basisSelected:"Base : humeurs sélectionnées uniquement sur la période", matchingEntries:"entrées correspondantes", maxThree:"Choisissez trois humeurs maximum." });
       let moodDraft = null;
+      let moodFeelingDraft = new Set();
+      let moodChartRange = "30";
+      let moodChartFrom = "";
+      let moodChartTo = "";
+      let moodChartSelected = new Set();
+      let moodReminderTimer = 0;
       let moodClearArmed = 0;
       let moodFlashTimer = 0;
       function mlang() { return currentLang.startsWith("ar") ? "ar" : (currentLang === "fr" ? "fr" : "en"); }
@@ -8651,28 +8973,38 @@
       }
       function moodInfo(id) {
         const b = MOOD_BUILTIN.find(function (x) { return x.id === id; });
-        if (b) return { id: id, emoji: b.emoji, label: tr()[b.key] || id, custom: false };
+        if (b) return { id: id, emoji: b.emoji, label: (b.labels && b.labels[mlang()]) || tr()[b.key] || id, custom: false, color: b.color || "#2dd4bf" };
         const c = loadMoodArr(MOOD_CUSTOM_KEY).find(function (x) { return x.id === id; });
-        if (c) return { id: id, emoji: c.emoji, label: c.label, custom: true };
-        return { id: id, emoji: "💭", label: id, custom: true };
+        if (c) return { id: id, emoji: c.emoji, label: c.label, custom: true, color: "#94a3b8" };
+        return { id: id, emoji: "💭", label: id, custom: true, color: "#94a3b8" };
       }
       function entryInfo(e) {
-        if (e.custom) return { emoji: e.emoji || "💭", label: e.custom };
+        if (e.custom) return { emoji: e.emoji || "💭", label: e.custom, color: "#94a3b8" };
         const i = moodInfo(e.mood);
-        return { emoji: i.emoji, label: i.label };
+        return { emoji: i.emoji, label: i.label, color: i.color };
       }
       function moodDateText(ts) {
         try {
           return new Date(ts).toLocaleString(tr().speech, { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
         } catch (e) { return new Date(ts).toString(); }
       }
-      function logMood(moodId, note) {
+      function logMood(moodId, note, extra) {
         const info = moodInfo(moodId);
         const log = loadMoodArr(MOOD_LOG_KEY);
+        const x = extra || {};
         log.unshift({
           id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
           ts: Date.now(), mood: moodId, emoji: info.emoji,
-          custom: info.custom ? info.label : "", note: String(note || "").slice(0, 300)
+          custom: info.custom ? info.label : "", note: String(note || "").slice(0, 300),
+          intensity: x.intensity == null ? null : Math.max(1, Math.min(10, Number(x.intensity) || 5)),
+          feelings: Array.isArray(x.feelings) ? x.feelings.slice(0, 12) : [],
+          trigger: String(x.trigger || "").slice(0, 300),
+          thoughts: String(x.thoughts || "").slice(0, 1200),
+          body: String(x.body || "").slice(0, 800),
+          sleepHours: x.sleepHours === "" || x.sleepHours == null || isNaN(Number(x.sleepHours)) ? null : Math.max(0, Math.min(24, Number(x.sleepHours))),
+          energy: x.energy == null ? null : Math.max(1, Math.min(10, Number(x.energy) || 5)),
+          helped: String(x.helped || "").slice(0, 800),
+          gratitude: String(x.gratitude || "").slice(0, 1200)
         });
         safeStore.set(MOOD_LOG_KEY, JSON.stringify(log.slice(0, 1000)));
         renderMoodLog();
@@ -8706,6 +9038,168 @@
         });
         row.insertAdjacentHTML("beforeend", '<button type="button" class="mood-pill mood-add" data-action="openMoodLog" aria-label="' + escHtml(mt("addPill")) + '">＋ <span>' + escHtml(mt("addPill")) + "</span></button>");
       }
+
+      function feelingInfo(id) {
+        const f = MOOD_FEELINGS.find(function (x) { return x.id === id; });
+        if (f) return { id: id, emoji: f.emoji, label: f.labels[mlang()], color: f.color };
+        return moodInfo(id);
+      }
+      function chartMoodOptions() {
+        const seen = {}, out = [];
+        allMoods().concat(MOOD_FEELINGS.map(function (f) { return feelingInfo(f.id); })).forEach(function (m) {
+          if (!seen[m.id]) { seen[m.id] = 1; out.push(m); }
+        });
+        return out;
+      }
+      function chartRangeBounds(log) {
+        const now = Date.now();
+        if (moodChartRange === "custom") {
+          const from = moodChartFrom ? new Date(moodChartFrom + "T00:00:00").getTime() : 0;
+          const to = moodChartTo ? new Date(moodChartTo + "T23:59:59.999").getTime() : now;
+          return { from: Math.min(from, to), to: Math.max(from, to) };
+        }
+        if (moodChartRange === "all") {
+          const oldest = log.length ? Math.min.apply(null, log.map(function (e) { return e.ts || now; })) : now;
+          return { from: oldest, to: now };
+        }
+        const days = Number(moodChartRange) || 30;
+        return { from: now - (days - 1) * 86400000, to: now };
+      }
+      function entryMatchesChart(e) {
+        if (!moodChartSelected.size) return true;
+        if (moodChartSelected.has(e.mood)) return true;
+        return (e.feelings || []).some(function (f) { return moodChartSelected.has(f); });
+      }
+      function filteredChartLog(log) {
+        const b = chartRangeBounds(log);
+        return { bounds: b, entries: log.filter(function (e) { return e.ts >= b.from && e.ts <= b.to && entryMatchesChart(e); }) };
+      }
+      function moodCounts(entries) {
+        const counts = {};
+        function add(id, info) {
+          if (moodChartSelected.size && !moodChartSelected.has(id)) return;
+          const k = id;
+          if (!counts[k]) counts[k] = { id: id, emoji: info.emoji, label: info.label, color: info.color || "#2dd4bf", count: 0 };
+          counts[k].count++;
+        }
+        entries.forEach(function (e) {
+          add(e.mood, entryInfo(e));
+          (e.feelings || []).forEach(function (f) { if (f !== e.mood) add(f, feelingInfo(f)); });
+        });
+        return Object.keys(counts).map(function (k) { return counts[k]; }).sort(function (a, b) { return b.count - a.count; });
+      }
+      function renderMoodCharts(log) {
+        const box = document.getElementById("moodCharts");
+        const tl = document.getElementById("moodTimeline");
+        const basis = document.getElementById("moodChartBasis");
+        if (!box || !tl) return;
+        const filtered = filteredChartLog(log);
+        const entries = filtered.entries;
+        const rows = moodCounts(entries);
+        const total = rows.reduce(function (a, r) { return a + r.count; }, 0);
+        if (basis) basis.textContent = (moodChartSelected.size ? mt("basisSelected") : mt("basisAll")) + " — " + entries.length + " " + mt("matchingEntries") + (total ? " — " + total + " " + mt("entriesWord") : "");
+        if (!total) {
+          box.innerHTML = '<p class="section-desc">' + escHtml(mt("chartEmpty")) + "</p>";
+          tl.innerHTML = "";
+          return;
+        }
+        let acc = 0;
+        const C = 2 * Math.PI * 70;
+        const segments = rows.map(function (r) {
+          const frac = r.count / total;
+          const seg = '<circle cx="90" cy="90" r="70" fill="none" stroke="' + r.color + '" stroke-width="34" stroke-dasharray="' + (frac * C) + " " + C + '" stroke-dashoffset="' + (-acc * C) + '" transform="rotate(-90 90 90)"><title>' + escHtml(r.label) + " " + Math.round(frac * 100) + '%</title></circle>';
+          acc += frac;
+          return seg;
+        }).join("");
+        const legend = rows.map(function (r) {
+          return '<span><i class="mood-dot" style="background:' + r.color + '"></i>' + escHtml(r.emoji + " " + r.label) + " " + Math.round(r.count / total * 100) + "% (" + r.count + ")</span>";
+        }).join("");
+        const bars = rows.map(function (r) {
+          const pct = Math.round(r.count / total * 100);
+          return '<div class="mood-bar-row"><span>' + escHtml(r.emoji + " " + r.label) + '</span><div class="mood-bar-track" role="img" aria-label="' + escHtml(r.label + " " + pct + "%") + '"><div class="mood-bar-fill" style="width:' + pct + "%;background:" + r.color + '"></div></div><strong>' + pct + "%</strong></div>";
+        }).join("");
+        box.innerHTML = '<div class="mood-charts"><div class="mood-donut-wrap"><svg viewBox="0 0 180 180" width="220" height="220" role="img" aria-label="' + escHtml(mt("charts")) + '">' + segments + '<text x="90" y="86" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="800">' + entries.length + '</text><text x="90" y="108" text-anchor="middle" fill="#94a3b8" font-size="12">' + escHtml(mt("matchingEntries")) + '</text></svg><div class="mood-legend">' + legend + '</div></div><div>' + bars + '<p class="section-desc" style="font-size:.78rem;">' + escHtml(mt("chartNote")) + "</p></div></div>";
+        const spanDays = Math.max(1, Math.ceil((filtered.bounds.to - filtered.bounds.from) / 86400000) + 1);
+        const bucketDays = spanDays <= 45 ? 1 : 7;
+        const buckets = [];
+        for (let t = filtered.bounds.from; t <= filtered.bounds.to; t += bucketDays * 86400000) {
+          buckets.push({ from: t, to: Math.min(filtered.bounds.to, t + bucketDays * 86400000 - 1), count: 0, intensitySum: 0, intensityCount: 0 });
+        }
+        entries.forEach(function (e) {
+          const idx = Math.min(buckets.length - 1, Math.max(0, Math.floor((e.ts - filtered.bounds.from) / (bucketDays * 86400000))));
+          buckets[idx].count++;
+          if (e.intensity != null) { buckets[idx].intensitySum += Number(e.intensity); buckets[idx].intensityCount++; }
+        });
+        const maxCount = Math.max(1, Math.max.apply(null, buckets.map(function (b) { return b.count; })));
+        const W = 720, H = 220, pad = 34, bw = (W - pad * 2) / Math.max(1, buckets.length);
+        const barsSvg = buckets.map(function (b, i) {
+          const h = (b.count / maxCount) * 130;
+          return '<rect x="' + (pad + i * bw + 2) + '" y="' + (170 - h) + '" width="' + Math.max(2, bw - 4) + '" height="' + h + '" rx="4" fill="#2dd4bf" opacity=".75"><title>' + b.count + " " + escHtml(mt("entriesWord")) + "</title></rect>";
+        }).join("");
+        const pts = buckets.map(function (b, i) {
+          if (!b.intensityCount) return null;
+          const avg = b.intensitySum / b.intensityCount;
+          return (pad + i * bw + bw / 2) + "," + (170 - (avg / 10) * 130);
+        }).filter(Boolean).join(" ");
+        const firstLabel = new Date(filtered.bounds.from).toLocaleDateString(tr().speech, { day: "numeric", month: "short" });
+        const lastLabel = new Date(filtered.bounds.to).toLocaleDateString(tr().speech, { day: "numeric", month: "short" });
+        tl.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="' + escHtml(mt("timeline")) + '"><line x1="' + pad + '" y1="170" x2="' + (W - pad) + '" y2="170" stroke="#475569"/>' + barsSvg + (pts ? '<polyline points="' + pts + '" fill="none" stroke="#facc15" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' : "") + '<text x="' + pad + '" y="198" fill="#94a3b8" font-size="13">' + escHtml(firstLabel) + '</text><text x="' + (W - pad) + '" y="198" text-anchor="end" fill="#94a3b8" font-size="13">' + escHtml(lastLabel) + '</text></svg><p class="section-desc" style="font-size:.78rem;">■ ' + escHtml(mt("entriesWord")) + " — <span style=\"color:#facc15;\">—</span> " + escHtml(mt("avgIntensity")) + " /10</p>";
+      }
+      function reminderSettings() {
+        try { return Object.assign({ enabled: false, time: "20:00", lastFired: "" }, JSON.parse(safeStore.get(MOOD_REMINDER_KEY, "{}"))); }
+        catch (e) { return { enabled: false, time: "20:00", lastFired: "" }; }
+      }
+      function saveReminderSettings(v) { safeStore.set(MOOD_REMINDER_KEY, JSON.stringify(v)); }
+      async function fireMoodReminder() {
+        const title = mt("reminderTitle"), body = mt("reminderBody");
+        try {
+          ["moodIntensity", "moodEnergy"].forEach(function (id) {
+        const input = document.getElementById(id);
+        if (input) input.addEventListener("input", function () {
+          const val = document.getElementById(id + "Val");
+          if (val) val.textContent = input.value + "/10";
+        });
+      });
+      const chartRangeEl = document.getElementById("moodChartRange");
+      if (chartRangeEl) chartRangeEl.addEventListener("change", function () { moodChartRange = chartRangeEl.value; renderMoodLog(); });
+      const chartFromEl = document.getElementById("moodChartFrom");
+      if (chartFromEl) chartFromEl.addEventListener("change", function () { moodChartFrom = chartFromEl.value; renderMoodLog(); });
+      const chartToEl = document.getElementById("moodChartTo");
+      if (chartToEl) chartToEl.addEventListener("change", function () { moodChartTo = chartToEl.value; renderMoodLog(); });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) scheduleMoodReminder(); });
+      scheduleMoodReminder();
+      function openMoodFromHash() {
+        if (window.location.hash === "#mood") MOOD_ACTIONS.openMoodLog();
+      }
+      window.addEventListener("hashchange", openMoodFromHash);
+      setTimeout(openMoodFromHash, 300);
+
+      if ("serviceWorker" in navigator) {
+            const reg = await navigator.serviceWorker.ready;
+            await reg.showNotification(title, { body: body, icon: "/logo.svg", badge: "/logo.svg", tag: "ghayma-mood-reminder", data: { url: "/#mood" } });
+            return;
+          }
+        } catch (e) {}
+        try { if ("Notification" in window && Notification.permission === "granted") new Notification(title, { body: body, icon: "/logo.svg" }); } catch (e) {}
+        flashMood(body);
+      }
+      function scheduleMoodReminder() {
+        clearTimeout(moodReminderTimer);
+        const v = reminderSettings();
+        if (!v.enabled || !/^\d{2}:\d{2}$/.test(v.time || "")) return;
+        const parts = v.time.split(":"), now = new Date();
+        const next = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Number(parts[0]), Number(parts[1]), 0, 0);
+        if (next <= now) next.setDate(next.getDate() + 1);
+        moodReminderTimer = setTimeout(async function () {
+          const today = new Date().toISOString().slice(0, 10);
+          const cur = reminderSettings();
+          if (cur.enabled && cur.lastFired !== today) {
+            cur.lastFired = today; saveReminderSettings(cur);
+            await fireMoodReminder();
+          }
+          scheduleMoodReminder();
+        }, Math.min(next - now, 2147483647));
+      }
       function renderMoodLog() {
         const set = function (id, v, ph) { const el = document.getElementById(id); if (el) { if (ph) el.placeholder = v; else el.textContent = v; } };
         set("moodLogTitle", mt("title")); set("moodNavLabel", mt("title")); set("moodPickLabel", trG().moodPrompt || mt("pick"));
@@ -8715,6 +9209,46 @@
         set("moodLogListTitle", mt("logTitle")); set("btnMoodPrint", mt("print"));
         set("btnMoodClear", moodClearArmed ? mt("confirmClear") : mt("clear")); set("btnMoodClose", mt("close"));
         set("moodPrivacy", mt("privacy"));
+        set("moodIntensityLabel", mt("intensity")); set("moodEnergyLabel", mt("energy"));
+        set("moodSleepLabel", mt("sleep")); set("moodTriggerLabel", mt("trigger"));
+        set("moodFeelingsLabel", mt("feelings")); set("moodThoughtsLabel", mt("thoughts"));
+        set("moodBodyLabel", mt("body")); set("moodHelpedLabel", mt("helped"));
+        set("moodGratitudeLabel", mt("gratitude")); set("moodChartsTitle", mt("charts"));
+        set("moodTimelineTitle", mt("timeline")); set("moodLogListTitle", mt("history"));
+        set("moodReminderTitle", mt("reminder")); set("moodReminderEnableLabel", mt("reminderEnable"));
+        set("btnMoodReminderSave", mt("reminderSave")); set("moodReminderHint", mt("reminderHint"));
+        set("moodChartRangeLabel", mt("range")); set("moodChartMoodsLabel", mt("chartMoods"));
+        set("moodChartMoodsHint", mt("chartMoodsHint")); set("moodChartFromLabel", mt("fromDate"));
+        set("moodChartToLabel", mt("toDate"));
+        const rangeSel = document.getElementById("moodChartRange");
+        if (rangeSel) {
+          rangeSel.value = moodChartRange;
+          const labels = { "7": mt("range7"), "30": mt("range30"), "90": mt("range90"), all: mt("rangeAll"), custom: mt("rangeCustom") };
+          Array.prototype.forEach.call(rangeSel.options, function (o) { o.textContent = labels[o.value] || o.textContent; });
+        }
+        const fromWrap = document.getElementById("moodChartFromWrap"), toWrap = document.getElementById("moodChartToWrap");
+        if (fromWrap) fromWrap.style.display = moodChartRange === "custom" ? "" : "none";
+        if (toWrap) toWrap.style.display = moodChartRange === "custom" ? "" : "none";
+        const fromEl = document.getElementById("moodChartFrom"), toEl = document.getElementById("moodChartTo");
+        if (fromEl && document.activeElement !== fromEl) fromEl.value = moodChartFrom;
+        if (toEl && document.activeElement !== toEl) toEl.value = moodChartTo;
+        const chartMoodRow = document.getElementById("moodChartMoodRow");
+        if (chartMoodRow) chartMoodRow.innerHTML = chartMoodOptions().map(function (m) {
+          return '<button type="button" class="mood-pill feeling-pill' + (moodChartSelected.has(m.id) ? " selected" : "") + '" data-action="toggleChartMood" data-mood="' + escHtml(m.id) + '" aria-pressed="' + moodChartSelected.has(m.id) + '">' + escHtml(m.emoji) + " <span>" + escHtml(m.label) + "</span></button>";
+        }).join("");
+        const feelingsRow = document.getElementById("moodFeelingsRow");
+        if (feelingsRow) feelingsRow.innerHTML = MOOD_FEELINGS.map(function (f) {
+          const info = feelingInfo(f.id);
+          return '<button type="button" class="mood-pill feeling-pill' + (moodFeelingDraft.has(f.id) ? " selected" : "") + '" data-action="toggleFeeling" data-mood="' + escHtml(f.id) + '" aria-pressed="' + moodFeelingDraft.has(f.id) + '">' + escHtml(info.emoji) + " <span>" + escHtml(info.label) + "</span></button>";
+        }).join("");
+        ["moodIntensity", "moodEnergy"].forEach(function (id) {
+          const input = document.getElementById(id), val = document.getElementById(id + "Val");
+          if (input && val) val.textContent = input.value + "/10";
+        });
+        const rem = reminderSettings();
+        const remEnabled = document.getElementById("moodReminderEnabled"), remTime = document.getElementById("moodReminderTime");
+        if (remEnabled && document.activeElement !== remEnabled) remEnabled.checked = !!rem.enabled;
+        if (remTime && document.activeElement !== remTime) remTime.value = rem.time || "20:00";
         const tip = mt("openTip");
         document.querySelectorAll("[data-mood-log-icon]").forEach(function (b) { b.setAttribute("aria-label", tip); b.title = tip; });
         const pick = document.getElementById("moodPickRow");
@@ -8726,7 +9260,7 @@
             return '<span class="mood-chip">' + escHtml(c.emoji) + " " + escHtml(c.label) + ' <button type="button" class="mood-x" data-action="deleteCustomMood" data-id="' + escHtml(c.id) + '" aria-label="' + escHtml(mt("delMood")) + '">✕</button></span>';
           }).join("") : '<span class="section-desc" style="font-size:0.78rem;">' + escHtml(mt("customEmpty")) + "</span>";
         }
-        const log = loadMoodArr(MOOD_LOG_KEY);
+        const log = loadMoodArr(MOOD_LOG_KEY).slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
         const stats = document.getElementById("moodStatsRow");
         if (stats) {
           const counts = {};
@@ -8735,14 +9269,41 @@
             return '<span class="mood-chip">' + escHtml(k) + " × " + counts[k] + "</span>";
           }).join("") : "";
         }
+        renderMoodCharts(log);
         const list = document.getElementById("moodLogList");
         if (list) {
-          list.innerHTML = log.length ? log.map(function (e) {
-            const i = entryInfo(e);
-            return '<div class="mood-entry"><div class="mood-entry-main"><div class="mood-entry-head">' + escHtml(i.emoji) + " <strong>" + escHtml(i.label) + '</strong></div><div class="mood-entry-date">' + escHtml(moodDateText(e.ts)) + "</div>" +
-              (e.note ? '<div class="mood-entry-note">' + escHtml(e.note) + "</div>" : "") +
-              '</div><button type="button" class="mood-x" data-action="deleteMoodEntry" data-id="' + escHtml(e.id) + '" aria-label="' + escHtml(mt("delEntry")) + '">✕</button></div>';
-          }).join("") : '<p class="section-desc">' + escHtml(mt("empty")) + "</p>";
+          if (!log.length) {
+            list.innerHTML = '<p class="section-desc">' + escHtml(mt("empty")) + "</p>";
+          } else {
+            const groups = {}, order = [];
+            log.forEach(function (e) {
+              const d = new Date(e.ts || Date.now());
+              const key = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+              if (!groups[key]) { groups[key] = { date: d, entries: [] }; order.push(key); }
+              groups[key].entries.push(e);
+            });
+            list.innerHTML = order.map(function (key) {
+              const g = groups[key];
+              const day = g.date.toLocaleDateString(tr().speech, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+              return '<h5 class="mood-day">' + escHtml(day) + " (" + g.entries.length + ")</h5>" + g.entries.map(function (e) {
+                const i = entryInfo(e);
+                const details = [];
+                if (e.intensity != null) details.push("<b>" + escHtml(mt("intensityWord")) + ":</b> " + escHtml(e.intensity) + "/10");
+                if (e.energy != null) details.push("<b>" + escHtml(mt("energyWord")) + ":</b> " + escHtml(e.energy) + "/10");
+                if (e.sleepHours != null) details.push("<b>" + escHtml(mt("sleepWord")) + ":</b> " + escHtml(e.sleepHours) + " " + escHtml(mt("hoursWord")));
+                if (e.feelings && e.feelings.length) details.push("<b>" + escHtml(mt("feelingsWord")) + ":</b> " + e.feelings.map(function (f) { const fi = feelingInfo(f); return escHtml(fi.emoji + " " + fi.label); }).join("، "));
+                if (e.trigger) details.push("<b>" + escHtml(mt("triggerWord")) + ":</b> " + escHtml(e.trigger));
+                if (e.thoughts) details.push("<b>" + escHtml(mt("thoughtsWord")) + ":</b> " + escHtml(e.thoughts));
+                if (e.body) details.push("<b>" + escHtml(mt("bodyWord")) + ":</b> " + escHtml(e.body));
+                if (e.helped) details.push("<b>" + escHtml(mt("helpedWord")) + ":</b> " + escHtml(e.helped));
+                if (e.gratitude) details.push("<b>" + escHtml(mt("gratitudeWord")) + ":</b> " + escHtml(e.gratitude));
+                return '<div class="mood-entry"><div class="mood-entry-main"><div class="mood-entry-head">' + escHtml(i.emoji) + " <strong>" + escHtml(i.label) + '</strong></div><div class="mood-entry-date">' + escHtml(moodDateText(e.ts)) + "</div>" +
+                  (e.note ? '<div class="mood-entry-note">' + escHtml(e.note) + "</div>" : "") +
+                  (details.length ? '<div class="mood-entry-details">' + details.join("<br>") + "</div>" : "") +
+                  '</div><button type="button" class="mood-x" data-action="deleteMoodEntry" data-id="' + escHtml(e.id) + '" aria-label="' + escHtml(mt("delEntry")) + '">✕</button></div>';
+              }).join("");
+            }).join("");
+          }
         }
         renderMoodPills();
       }
@@ -8768,7 +9329,8 @@
         if (!log.length) { flashMood(mt("nothing"), true); return; }
         const rows = log.map(function (e) {
           const i = entryInfo(e);
-          return "<tr><td>" + escHtml(moodDateText(e.ts)) + "</td><td>" + escHtml(i.emoji + " " + i.label) + "</td><td>" + escHtml(e.note || "") + "</td></tr>";
+          const extra = [e.intensity != null ? mt("intensityWord") + ": " + e.intensity + "/10" : "", e.energy != null ? mt("energyWord") + ": " + e.energy + "/10" : "", e.sleepHours != null ? mt("sleepWord") + ": " + e.sleepHours : "", (e.feelings || []).map(function (f) { return feelingInfo(f).label; }).join(", "), e.trigger || "", e.thoughts || "", e.body || "", e.helped || "", e.gratitude || ""].filter(Boolean).join(" | ");
+          return "<tr><td>" + escHtml(moodDateText(e.ts)) + "</td><td>" + escHtml(i.emoji + " " + i.label) + "</td><td>" + escHtml([e.note || "", extra].filter(Boolean).join(" — ")) + "</td></tr>";
         }).join("");
         const html = '<!DOCTYPE html><html lang="' + document.documentElement.lang + '" dir="' + document.documentElement.dir + '"><head><meta charset="UTF-8"><title>' + escHtml(mt("title")) + "</title>" +
           "<style>@page{margin:16mm}body{font-family:Tahoma,Arial,sans-serif;color:#111;line-height:1.6;margin:0}h1{margin:0 0 4px;font-size:22px}.meta{color:#555;font-size:13px;margin-bottom:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #bbb;padding:7px 9px;text-align:start;vertical-align:top}th{background:#eef2f7}tr{page-break-inside:avoid}</style></head><body>" +
@@ -8788,12 +9350,53 @@
           moodDraft = moodDraft === el.dataset.mood ? null : el.dataset.mood;
           renderMoodLog();
         },
+        clearGuideSearch: function () {
+          const input = document.getElementById("guideSearchInput");
+          if (input) { input.value = ""; input.focus(); }
+          renderGuide();
+        },
+        toggleFeeling: function (el) {
+          if (moodFeelingDraft.has(el.dataset.mood)) moodFeelingDraft.delete(el.dataset.mood);
+          else moodFeelingDraft.add(el.dataset.mood);
+          renderMoodLog();
+        },
+        toggleChartMood: function (el) {
+          if (moodChartSelected.has(el.dataset.mood)) moodChartSelected.delete(el.dataset.mood);
+          else if (moodChartSelected.size >= 3) { flashMood(mt("maxThree"), true); return; }
+          else moodChartSelected.add(el.dataset.mood);
+          renderMoodLog();
+        },
+        saveMoodReminder: async function () {
+          const enabled = document.getElementById("moodReminderEnabled").checked;
+          const time = document.getElementById("moodReminderTime").value || "20:00";
+          const status = document.getElementById("moodReminderStatus");
+          if (enabled && "Notification" in window && Notification.permission === "default") {
+            try { await Notification.requestPermission(); } catch (e) {}
+          }
+          if (enabled && "Notification" in window && Notification.permission !== "granted") {
+            if (status) status.textContent = mt("reminderDenied");
+            flashMood(mt("reminderDenied"), true);
+            return;
+          }
+          saveReminderSettings({ enabled: enabled, time: time, lastFired: reminderSettings().lastFired || "" });
+          scheduleMoodReminder();
+          if (status) status.textContent = enabled ? mt("reminderSaved") + " " + time : mt("reminderOff");
+          flashMood(enabled ? mt("reminderSaved") : mt("reminderOff"));
+        },
         saveMoodEntry: function () {
           if (!moodDraft) { flashMood(mt("needMood"), true); return; }
+          const val = function (id) { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
           const note = document.getElementById("moodNoteInput");
-          logMood(moodDraft, note ? note.value.trim() : "");
-          if (note) note.value = "";
+          logMood(moodDraft, note ? note.value.trim() : "", {
+            intensity: val("moodIntensity"), energy: val("moodEnergy"), sleepHours: val("moodSleepHours"),
+            feelings: Array.from(moodFeelingDraft), trigger: val("moodTrigger"), thoughts: val("moodThoughts"),
+            body: val("moodBody"), helped: val("moodHelped"), gratitude: val("moodGratitude")
+          });
+          ["moodNoteInput", "moodTrigger", "moodThoughts", "moodBody", "moodHelped", "moodGratitude", "moodSleepHours"].forEach(function (id) {
+            const el = document.getElementById(id); if (el) el.value = "";
+          });
           moodDraft = null;
+          moodFeelingDraft.clear();
           renderMoodLog();
           flashMood(mt("saved"));
         },
