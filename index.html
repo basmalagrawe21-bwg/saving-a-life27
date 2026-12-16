@@ -2409,7 +2409,7 @@
           <span>☰</span><span id="uiBtnMenu">القائمة</span>
     </button>
         <div class="brand-box" data-action="goHome" role="button" tabindex="0">
-          <div class="brand-logo" aria-hidden="true"><img src="/logo.svg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+          <div class="brand-logo" aria-hidden="true" style="background:none;border:0;box-shadow:none"><img src="/cloud.svg" alt="" style="width:100%;height:100%;object-fit:contain;display:block" /></div>
           <div class="brand-text">
             <div class="brand-title" id="uiBrandTitle">غيمة</div>
             <div class="brand-sub" id="uiBrandSub">مساحة أمان ودعم نفسي</div>
@@ -8202,7 +8202,7 @@
         return Object.assign({ layout: "journal", bg: "lines", deco: "border", paper: "#fffdf7", accent: "#0d9488", fs: 12, title: "", scope: "all" }, o);
       }
       function wtLogo(n) {
-        const s = document.querySelector(".brand-logo img"); if (s) return '<img src="/logo.svg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />';
+        const s = document.querySelector(".brand-logo img"); if (s) return '<img src="/cloud.svg" alt="" style="width:100%;height:100%;object-fit:contain;display:block" />';
         if (!s) return "";
         return s.outerHTML.replace(/logoGrad/g, "lg" + n).replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"');
       }
