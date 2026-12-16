@@ -2191,6 +2191,7 @@
     .mood-entry-date { font-size: 0.76rem; color: var(--text-muted); }
     .mood-entry-note { font-size: 0.84rem; color: #e2e8f0; margin-top: 4px; overflow-wrap: anywhere; }
     .mood-log-card { max-width: 560px !important; max-height: 90vh; overflow-y: auto; }
+    .mood-page{display:none;max-width:980px;margin:18px auto;padding:0 14px 30px}.mood-page.open{display:block}.mood-log-card{border-radius:24px;padding:22px}.mood-today{background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(56,189,248,.14));border:1px solid rgba(45,212,191,.4);border-radius:20px;padding:18px;margin:14px 0;font-size:1rem;line-height:1.9}.mood-today b{font-size:1.25rem;color:#5eead4}.mood-save-btn{width:100%;margin:16px 0 6px;padding:15px;font-size:1.05rem;border-radius:16px}.mood-section{margin-top:22px}
     .fullpage-backdrop { padding: 0 !important; align-items: stretch !important; justify-content: stretch !important; background: #080c15 !important; }
     .fullpage-card { width: 100vw !important; max-width: none !important; height: 100dvh; max-height: 100dvh !important; border-radius: 0 !important; border: 0 !important; overflow-y: auto; padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)) !important; }
     .fullpage-inner { max-width: 980px; margin: 0 auto; }
@@ -3095,15 +3096,15 @@
     </div>
   </div>
   <!-- MOOD LOG FULL PAGE -->
-  <div id="moodLogModal" class="modal-backdrop fullpage-backdrop" role="dialog" aria-modal="true" aria-labelledby="moodLogTitle">
-    <div class="modal-card fullpage-card mood-log-card">
-      <div class="fullpage-inner">
+  <div id="moodLogModal" class="mood-page" role="region" aria-labelledby="moodLogTitle">
+    <div class="card mood-log-card">
+      <div class="mood-page-inner">
         <div class="fullpage-head">
           <h3 style="color:#2dd4bf; margin:0;">📒 <span id="moodLogTitle">سجل المزاج</span></h3>
-          <button type="button" class="btn-pill" data-action="closeModal" data-modal="moodLogModal" aria-label="إغلاق">✕</button>
+          <button type="button" class="btn-pill" data-action="closeMoodPage" id="btnMoodBack">↩ رجوع</button>
         </div>
         <p class="section-desc" id="moodPrivacy" style="font-size:0.82rem; margin-bottom:8px;"></p>
-        <div id="moodFlash" role="status" style="min-height:18px; font-size:0.86rem; font-weight:700;"></div>
+        <div id="moodFlash" role="status" style="min-height:18px; font-size:0.86rem; font-weight:700;"></div><div class="mood-today" id="moodTodayCard"></div>
 
         <section class="mood-section" aria-labelledby="moodPickLabel">
           <h4 class="mood-step"><span class="mood-step-num">1</span><span id="moodPickLabel">سجّلي شعورًا</span></h4>
@@ -3127,7 +3128,7 @@
               <input type="text" id="moodTrigger" class="text-input" maxlength="300" />
             </div>
           </div>
-          <h4 class="mood-step mood-substep"><span class="mood-step-num">3</span><span id="moodFeelingsLabel">مشاعر مصاحبة</span></h4>
+          <button type="button" class="primary-btn mood-save-btn" data-action="saveMoodEntry">💾 حفظ هذا الشعور في جدول اليوم</button><h4 class="mood-step mood-substep"><span class="mood-step-num">3</span><span id="moodFeelingsLabel">مشاعر مصاحبة</span></h4>
           <div class="mood-pills" id="moodFeelingsRow"></div>
           <div class="mood-grid" style="margin-top:12px;">
             <div class="mood-field"><label for="moodThoughts" id="moodThoughtsLabel">الأفكار</label><textarea id="moodThoughts" class="text-input" maxlength="1200"></textarea></div>
@@ -3138,7 +3139,7 @@
           <div class="mood-field" style="margin-top:12px;"><label for="moodNoteInput" id="moodNoteLabel">ملاحظة قصيرة (اختياري)</label>
             <input type="text" id="moodNoteInput" class="text-input" maxlength="300" placeholder="ملاحظة قصيرة (اختياري)" aria-label="ملاحظة" />
           </div>
-          <button type="button" class="primary-btn" id="btnMoodSave" data-action="saveMoodEntry">حفظ في السجل</button>
+          <button type="button" class="primary-btn" id="btnMoodSave" data-action="saveMoodEntry">💾 حفظ الشعور واليوميات في جدول اليوم</button>
         </section>
 
         <section class="mood-section" aria-labelledby="moodLogListTitle">
@@ -3146,20 +3147,6 @@
           <p class="section-desc" id="moodHistoryHint"></p>
           <div id="moodStatsRow"></div>
           <div id="moodGridWrap"></div><div id="moodEntryDetail"></div><div id="moodNotebook"></div><div id="moodLogList"></div>
-          <div class="mood-print-box">
-            <h5 id="moodPrintTitle">طباعة السجل</h5>
-            <div class="mood-grid">
-              <div class="mood-field"><label for="moodPrintFrom" id="moodPrintFromLabel">من تاريخ</label><input type="date" id="moodPrintFrom" class="text-input" /></div>
-              <div class="mood-field"><label for="moodPrintTo" id="moodPrintToLabel">إلى تاريخ</label><input type="date" id="moodPrintTo" class="text-input" /></div>
-            </div>
-            <div class="mood-grid"><div class="mood-field"><label id="moodPrintDocTitleLabel">عنوان المستند</label><input id="moodPrintDocTitle" class="text-input"></div><div class="mood-field"><label id="moodPrintNoteLabel">ملاحظة</label><input id="moodPrintNote" class="text-input"></div></div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px"><label><input type="checkbox" id="moodColDetails" checked> <span id="moodColDetailsLabel">التفاصيل</span></label><label><input type="checkbox" id="moodColFeelings" checked> <span id="moodColFeelingsLabel">مشاعر مصاحبة</span></label><label><input type="checkbox" id="moodColSleep" checked> <span id="moodColSleepLabel">النوم</span></label></div>
-            <div class="mood-print-actions">
-              <button type="button" class="primary-btn" id="btnMoodPrintRange" data-action="printMoodRange">🖨 طباعة الفترة المحددة</button>
-              <button type="button" class="secondary-btn" id="btnMoodPrint" data-action="printMoodLog">🖨 طباعة كل السجل</button>
-            </div>
-            <div id="moodPrintStatus" role="status" style="margin-top:8px;font-size:.86rem;color:#fde68a;"></div>
-          </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
             <button type="button" class="secondary-btn" id="btnMoodClear" data-action="clearMoodLog">🗑 مسح السجل</button>
             <button type="button" class="secondary-btn" id="btnMoodClose" data-action="closeModal" data-modal="moodLogModal">إغلاق</button>
@@ -3168,7 +3155,6 @@
 
         
 
-        <section class="mood-section" id="moodPreviewBox" style="display:none"><h4 class="mood-step"><span id="moodPreviewTitle">معاينة قبل الطباعة</span></h4><div class="a4preview" id="moodPreviewPage"></div><div class="mood-print-actions"><button type="button" class="primary-btn" data-action="moodDoPrint" id="btnMoodDoPrint">🖨 طباعة / حفظ PDF</button><button type="button" class="secondary-btn" data-action="moodClosePreview" id="btnMoodClosePreview">إغلاق المعاينة</button></div></section>
         <section class="mood-section" aria-labelledby="moodChartsTitle">
           <h4 class="mood-step"><span class="mood-step-num">5</span><span id="moodChartsTitle">رسوم المزاج</span></h4>
           <div class="mood-grid" style="margin-bottom:12px;">
@@ -3215,7 +3201,22 @@
           <div id="moodCustomList" style="margin-top:8px;"></div>
         </section>
 
-        
+        <section class="mood-section mood-print-final"><h4 class="mood-step"><span class="mood-step-num">8</span><span>الطباعة</span></h4>          <div class="mood-print-box">
+            <h5 id="moodPrintTitle">طباعة السجل</h5>
+            <div class="mood-grid">
+              <div class="mood-field"><label for="moodPrintFrom" id="moodPrintFromLabel">من تاريخ</label><input type="date" id="moodPrintFrom" class="text-input" /></div>
+              <div class="mood-field"><label for="moodPrintTo" id="moodPrintToLabel">إلى تاريخ</label><input type="date" id="moodPrintTo" class="text-input" /></div>
+            </div>
+            <div class="mood-grid"><div class="mood-field"><label id="moodPrintDocTitleLabel">عنوان المستند</label><input id="moodPrintDocTitle" class="text-input"></div><div class="mood-field"><label id="moodPrintNoteLabel">ملاحظة</label><input id="moodPrintNote" class="text-input"></div></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px"><label><input type="checkbox" id="moodColDetails" checked> <span id="moodColDetailsLabel">التفاصيل</span></label><label><input type="checkbox" id="moodColFeelings" checked> <span id="moodColFeelingsLabel">مشاعر مصاحبة</span></label><label><input type="checkbox" id="moodColSleep" checked> <span id="moodColSleepLabel">النوم</span></label></div>
+            <div class="mood-print-actions">
+              <button type="button" class="primary-btn" id="btnMoodPrintRange" data-action="printMoodRange">🖨 طباعة الفترة المحددة</button>
+              <button type="button" class="secondary-btn" id="btnMoodPrint" data-action="printMoodLog">🖨 طباعة كل السجل</button>
+            </div>
+            <div id="moodPrintStatus" role="status" style="margin-top:8px;font-size:.86rem;color:#fde68a;"></div>
+          </div>
+</section>
+        <section class="mood-section" id="moodPreviewBox" style="display:none"><h4 class="mood-step"><span id="moodPreviewTitle">معاينة قبل الطباعة</span></h4><div class="a4preview" id="moodPreviewPage"></div><div class="mood-print-actions"><button type="button" class="primary-btn" data-action="moodDoPrint" id="btnMoodDoPrint">🖨 طباعة / حفظ PDF</button><button type="button" class="secondary-btn" data-action="moodClosePreview" id="btnMoodClosePreview">إغلاق المعاينة</button></div></section>
       </div>
     </div>
   </div>
@@ -8987,9 +8988,9 @@
           colDate: "Date et heure", colMood: "Humeur", colNote: "Note", nothing: "Aucune entrée à imprimer.", cleared: "Le journal a été effacé."
         }
       };
-      Object.assign(MOOD_TXT.ar, { intensity:"شدة الشعور", energy:"الطاقة", sleep:"النوم الليلة الماضية (ساعات)", trigger:"المحفز أو السبب", feelings:"مشاعر مصاحبة (اختر أكثر من شعور)", thoughts:"الأفكار", body:"إحساس الجسم", helped:"ما الذي ساعد؟", gratitude:"امتنان أو ملاحظة حرة", charts:"رسوم المزاج", timeline:"آخر 14 يومًا: عدد التسجيلات ومتوسط الشدة", history:"السجل الكامل من أول تسجيل", chartEmpty:"🌱 لا توجد تسجيلات بعد. احفظ أول مزاج وستظهر هنا رسوم بالنسب المئوية.", chartNote:"النسب من مجموع المزاج الأساسي والمشاعر المصاحبة المسجلة.", entriesWord:"تسجيل", avgIntensity:"متوسط الشدة", reminder:"تذكير يومي بسجل المزاج", reminderEnable:"تفعيل التذكير اليومي", reminderSave:"حفظ التذكير", reminderHint:"يعمل التذكير أثناء فتح غيمة أو بقائها في الخلفية. إذا أُغلق الموقع/التطبيق تمامًا، فالإشعار المضمون يحتاج تثبيت غيمة كتطبيق والسماح بالإشعارات، وقد يختلف حسب الجهاز والمتصفح.", reminderSaved:"تم حفظ التذكير ✓", reminderOff:"التذكير متوقف.", reminderDenied:"لم يُسمح بالإشعارات؛ فعّلها من إعدادات المتصفح/الجهاز ثم حاول مجددًا.", reminderTitle:"غيمة ☁️ وقت سجل المزاج", reminderBody:"كيف تشعر الآن؟ سجّل مزاجك في غيمة.", intensityWord:"الشدة", energyWord:"الطاقة", sleepWord:"النوم", triggerWord:"المحفز", thoughtsWord:"الأفكار", bodyWord:"الجسم", helpedWord:"ما ساعد", gratitudeWord:"امتنان/ملاحظة", feelingsWord:"مشاعر مصاحبة", hoursWord:"ساعة" });
-      Object.assign(MOOD_TXT.en, { intensity:"Feeling intensity", energy:"Energy", sleep:"Sleep last night (hours)", trigger:"Trigger or reason", feelings:"Accompanying feelings (choose any)", thoughts:"Thoughts", body:"Body sensations", helped:"What helped?", gratitude:"Gratitude or free note", charts:"Mood charts", timeline:"Last 14 days: entries and average intensity", history:"Full history from your first entry", chartEmpty:"🌱 No entries yet. Save your first mood and percentage charts will appear here.", chartNote:"Percentages use the primary mood plus accompanying feelings recorded.", entriesWord:"entries", avgIntensity:"Average intensity", reminder:"Daily mood-log reminder", reminderEnable:"Enable daily reminder", reminderSave:"Save reminder", reminderHint:"The reminder works while Cloud is open or in the background. If the site/app is fully closed, a guaranteed notification requires installing Cloud and allowing notifications, and may vary by device and browser.", reminderSaved:"Reminder saved ✓", reminderOff:"Reminder is off.", reminderDenied:"Notifications were not allowed; enable them in browser/device settings and try again.", reminderTitle:"Cloud ☁️ Mood log time", reminderBody:"How do you feel now? Log your mood in Cloud.", intensityWord:"Intensity", energyWord:"Energy", sleepWord:"Sleep", triggerWord:"Trigger", thoughtsWord:"Thoughts", bodyWord:"Body", helpedWord:"What helped", gratitudeWord:"Gratitude/note", feelingsWord:"Feelings", hoursWord:"hours" });
-      Object.assign(MOOD_TXT.fr, { intensity:"Intensité du ressenti", energy:"Énergie", sleep:"Sommeil de la nuit dernière (heures)", trigger:"Déclencheur ou raison", feelings:"Émotions associées (plusieurs choix)", thoughts:"Pensées", body:"Sensations corporelles", helped:"Qu'est-ce qui a aidé ?", gratitude:"Gratitude ou note libre", charts:"Graphiques d'humeur", timeline:"14 derniers jours : entrées et intensité moyenne", history:"Historique complet depuis la première entrée", chartEmpty:"🌱 Aucune entrée pour le moment. Enregistrez votre première humeur et les graphiques en pourcentages apparaîtront ici.", chartNote:"Les pourcentages utilisent l'humeur principale et les émotions associées.", entriesWord:"entrées", avgIntensity:"Intensité moyenne", reminder:"Rappel quotidien du journal", reminderEnable:"Activer le rappel quotidien", reminderSave:"Enregistrer le rappel", reminderHint:"Le rappel fonctionne lorsque Nuage est ouvert ou en arrière-plan. Si le site/l'application est complètement fermé, une notification garantie nécessite d'installer Nuage et d'autoriser les notifications, selon l'appareil et le navigateur.", reminderSaved:"Rappel enregistré ✓", reminderOff:"Le rappel est désactivé.", reminderDenied:"Les notifications n'ont pas été autorisées ; activez-les dans les réglages puis réessayez.", reminderTitle:"Nuage ☁️ Journal d'humeur", reminderBody:"Comment vous sentez-vous ? Notez votre humeur dans Nuage.", intensityWord:"Intensité", energyWord:"Énergie", sleepWord:"Sommeil", triggerWord:"Déclencheur", thoughtsWord:"Pensées", bodyWord:"Corps", helpedWord:"Ce qui a aidé", gratitudeWord:"Gratitude/note", feelingsWord:"Émotions", hoursWord:"heures" });
+      Object.assign(MOOD_TXT.ar, { intensity:"شدة الشعور", energy:"الطاقة", sleep:"النوم الليلة الماضية (ساعات)", trigger:"المحفز أو السبب", feelings:"مشاعر مصاحبة (اختر أكثر من شعور)", thoughts:"الأفكار", body:"إحساس الجسم", helped:"ما الذي ساعد؟", gratitude:"امتنان أو ملاحظة حرة", charts:"رسوم المزاج", timeline:"آخر 14 يومًا: عدد التسجيلات ومتوسط الشدة", history:"السجل الكامل من أول تسجيل", chartEmpty:"🌱 لا توجد تسجيلات بعد. احفظ أول مزاج وستظهر هنا رسوم بالنسب المئوية.", chartNote:"النسب من مجموع المزاج الأساسي والمشاعر المصاحبة المسجلة.", entriesWord:"تسجيل", avgIntensity:"متوسط الشدة", reminder:"تذكير يومي بسجل المزاج", reminderEnable:"تفعيل التذكير اليومي", reminderSave:"حفظ التذكير", reminderHint:"يعمل التذكير أثناء فتح غيمة أو بقائها في الخلفية. إذا أُغلق الموقع/التطبيق تمامًا، فالإشعار المضمون يحتاج تثبيت غيمة كتطبيق والسماح بالإشعارات، وقد يختلف حسب الجهاز والمتصفح.", reminderSaved:"تم حفظ التذكير ✓", reminderOff:"التذكير متوقف.", reminderDenied:"لم يُسمح بالإشعارات؛ فعّلها من إعدادات المتصفح/الجهاز ثم حاول مجددًا.", reminderTitle:"غيمة ☁️ وقت سجل المزاج", reminderBody:"كيف تشعر الآن؟ سجّل مزاجك في غيمة.", intensityWord:"الشدة", energyWord:"الطاقة", sleepWord:"النوم", triggerWord:"المحفز", thoughtsWord:"الأفكار", bodyWord:"الجسم", helpedWord:"ما ساعد", gratitudeWord:"امتنان/ملاحظة", feelingsWord:"مشاعر مصاحبة", hoursWord:"ساعة", todayCount:"مشاعر اليوم حتى الآن: {n}" });
+      Object.assign(MOOD_TXT.en, { intensity:"Feeling intensity", energy:"Energy", sleep:"Sleep last night (hours)", trigger:"Trigger or reason", feelings:"Accompanying feelings (choose any)", thoughts:"Thoughts", body:"Body sensations", helped:"What helped?", gratitude:"Gratitude or free note", charts:"Mood charts", timeline:"Last 14 days: entries and average intensity", history:"Full history from your first entry", chartEmpty:"🌱 No entries yet. Save your first mood and percentage charts will appear here.", chartNote:"Percentages use the primary mood plus accompanying feelings recorded.", entriesWord:"entries", avgIntensity:"Average intensity", reminder:"Daily mood-log reminder", reminderEnable:"Enable daily reminder", reminderSave:"Save reminder", reminderHint:"The reminder works while Cloud is open or in the background. If the site/app is fully closed, a guaranteed notification requires installing Cloud and allowing notifications, and may vary by device and browser.", reminderSaved:"Reminder saved ✓", reminderOff:"Reminder is off.", reminderDenied:"Notifications were not allowed; enable them in browser/device settings and try again.", reminderTitle:"Cloud ☁️ Mood log time", reminderBody:"How do you feel now? Log your mood in Cloud.", intensityWord:"Intensity", energyWord:"Energy", sleepWord:"Sleep", triggerWord:"Trigger", thoughtsWord:"Thoughts", bodyWord:"Body", helpedWord:"What helped", gratitudeWord:"Gratitude/note", feelingsWord:"Feelings", hoursWord:"hours", todayCount:"Feelings logged today so far: {n}" });
+      Object.assign(MOOD_TXT.fr, { intensity:"Intensité du ressenti", energy:"Énergie", sleep:"Sommeil de la nuit dernière (heures)", trigger:"Déclencheur ou raison", feelings:"Émotions associées (plusieurs choix)", thoughts:"Pensées", body:"Sensations corporelles", helped:"Qu'est-ce qui a aidé ?", gratitude:"Gratitude ou note libre", charts:"Graphiques d'humeur", timeline:"14 derniers jours : entrées et intensité moyenne", history:"Historique complet depuis la première entrée", chartEmpty:"🌱 Aucune entrée pour le moment. Enregistrez votre première humeur et les graphiques en pourcentages apparaîtront ici.", chartNote:"Les pourcentages utilisent l'humeur principale et les émotions associées.", entriesWord:"entrées", avgIntensity:"Intensité moyenne", reminder:"Rappel quotidien du journal", reminderEnable:"Activer le rappel quotidien", reminderSave:"Enregistrer le rappel", reminderHint:"Le rappel fonctionne lorsque Nuage est ouvert ou en arrière-plan. Si le site/l'application est complètement fermé, une notification garantie nécessite d'installer Nuage et d'autoriser les notifications, selon l'appareil et le navigateur.", reminderSaved:"Rappel enregistré ✓", reminderOff:"Le rappel est désactivé.", reminderDenied:"Les notifications n'ont pas été autorisées ; activez-les dans les réglages puis réessayez.", reminderTitle:"Nuage ☁️ Journal d'humeur", reminderBody:"Comment vous sentez-vous ? Notez votre humeur dans Nuage.", intensityWord:"Intensité", energyWord:"Énergie", sleepWord:"Sommeil", triggerWord:"Déclencheur", thoughtsWord:"Pensées", bodyWord:"Corps", helpedWord:"Ce qui a aidé", gratitudeWord:"Gratitude/note", feelingsWord:"Émotions", hoursWord:"heures", todayCount:"Émotions notées aujourd'hui : {n}" });
       Object.assign(MOOD_TXT.ar, { range:"مدة الرسم", range7:"آخر أسبوع", range30:"آخر شهر", range90:"آخر 3 شهور", rangeAll:"كل الفترة", rangeCustom:"مدة مخصصة", chartMoods:"المزاجات المعروضة", chartMoodsHint:"اتركها دون اختيار لعرض كل المزاجات، أو اختر مزاجًا إلى ثلاثة.", fromDate:"من تاريخ", toDate:"إلى تاريخ", basisAll:"أساس الحساب: كل المزاجات والمشاعر المصاحبة داخل المدة المختارة", basisSelected:"أساس الحساب: المزاجات المختارة فقط داخل المدة المختارة", matchingEntries:"تسجيل مطابق", maxThree:"يمكن اختيار ثلاثة مزاجات كحد أقصى." });
       Object.assign(MOOD_TXT.en, { range:"Chart period", range7:"Last week", range30:"Last month", range90:"Last 3 months", rangeAll:"All time", rangeCustom:"Custom period", chartMoods:"Moods shown", chartMoodsHint:"Leave none selected for all moods, or choose one to three.", fromDate:"From date", toDate:"To date", basisAll:"Basis: all primary moods and accompanying feelings in the selected period", basisSelected:"Basis: selected moods only in the selected period", matchingEntries:"matching entries", maxThree:"Choose up to three moods." });
       Object.assign(MOOD_TXT.fr, { range:"Période du graphique", range7:"Dernière semaine", range30:"Dernier mois", range90:"3 derniers mois", rangeAll:"Toute la période", rangeCustom:"Période personnalisée", chartMoods:"Humeurs affichées", chartMoodsHint:"Ne sélectionnez rien pour toutes les humeurs, ou choisissez-en une à trois.", fromDate:"Date de début", toDate:"Date de fin", basisAll:"Base : toutes les humeurs principales et associées sur la période", basisSelected:"Base : humeurs sélectionnées uniquement sur la période", matchingEntries:"entrées correspondantes", maxThree:"Choisissez trois humeurs maximum." });
@@ -9275,6 +9276,7 @@
         set("moodLogListTitle", mt("logTitle")); set("btnMoodPrint", mt("printAll")); set("btnMoodPrintRange", mt("printRange")); set("moodPrintTitle", mt("printTitle")); set("moodPrintFromLabel", mt("fromDate")); set("moodPrintDocTitleLabel",mt("docTitle")); set("moodPrintNoteLabel",mt("printNote")); set("moodPreviewTitle",mt("preview")); set("btnMoodDoPrint",mt("doPrint")); set("btnMoodClosePreview",mt("closePreview")); set("moodColDetailsLabel",mt("detailsWord")); set("moodColFeelingsLabel",mt("feelingsWord")); set("moodColSleepLabel",mt("sleepWord")); set("moodPrintToLabel", mt("toDate")); set("moodHistoryHint", mt("historyHint")); set("moodMeasureLabel", mt("measure")); set("moodNoteLabel", mt("noteLabel"));
         set("btnMoodClear", moodClearArmed ? mt("confirmClear") : mt("clear")); set("btnMoodClose", mt("close"));
         set("moodPrivacy", mt("privacy"));
+        (function(){var tc=document.getElementById("moodTodayCard");if(!tc)return;var now=new Date(),key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");var todays=loadMoodArr(MOOD_LOG_KEY).filter(function(e){var d=new Date(e.ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")===key;});var loc=currentLang.startsWith("ar")?"ar-EG":currentLang==="fr"?"fr-FR":"en-GB";tc.innerHTML="☁️ <b>"+escHtml(now.toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+"</b><br>"+escHtml(mt("todayCount").replace("{n}",todays.length))+(todays.length?" — "+todays.map(function(e){return escHtml(feelingInfo(e.mood).label);}).join(" · "):"");})();
         set("moodIntensityLabel", mt("intensity")); set("moodEnergyLabel", mt("energy"));
         set("moodSleepLabel", mt("sleep")); set("moodTriggerLabel", mt("trigger"));
         set("moodFeelingsLabel", mt("feelings")); set("moodThoughtsLabel", mt("thoughts"));
@@ -9421,12 +9423,13 @@
         if(box&&page){box.style.display="";page.innerHTML=moodPreviewHtml.replace(/^<!DOCTYPE[^>]*><html[^>]*><head>[\s\S]*?<\/head><body>/,"").replace(/<\/body><\/html>$/,"");box.scrollIntoView({behavior:"smooth"});}
       }
       const MOOD_ACTIONS = {
+        closeMoodPage: function(){document.getElementById("moodLogModal").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});},
         openMoodLog: function () {
           moodClearArmed = 0;
           renderMoodLog();
           const dr = document.getElementById("burgerDrawerBackdrop");
           if (dr) dr.classList.remove("open");
-          document.getElementById("moodLogModal").classList.add("open");
+          document.getElementById("moodLogModal").classList.add("open");document.getElementById("moodLogModal").scrollIntoView({behavior:"smooth"});
         },
         selectLogMood: function (el) {
           moodDraft = moodDraft === el.dataset.mood ? null : el.dataset.mood;
