@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" role="img" aria-label="غيمة">
+  <rect width="140" height="140" rx="32" fill="#0b1120"/>
+  <defs>
+    <radialGradient id="g" cx="34%" cy="24%" r="74%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#e0f2fe"/>
+      <stop offset="82%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </radialGradient>
+  </defs>
+  <path d="M36 98 C20 98 13 84 22 71 C19 54 36 42 52 49 C61 33 88 34 96 51 C113 48 125 63 118 79 C125 91 114 102 98 102 Z" fill="url(#g)"/>
+  <ellipse cx="68" cy="44" rx="18" ry="6" fill="#ffffff" opacity="0.7"/>
+  <circle cx="55" cy="72" r="6" fill="#0f172a"/>
+  <circle cx="53.5" cy="70" r="2.4" fill="#ffffff"/>
+  <circle cx="85" cy="72" r="6" fill="#0f172a"/>
+  <circle cx="83.5" cy="70" r="2.4" fill="#ffffff"/>
+  <ellipse cx="44" cy="81" rx="6" ry="3.5" fill="#fb7185" opacity="0.65"/>
+  <ellipse cx="96" cy="81" rx="6" ry="3.5" fill="#fb7185" opacity="0.65"/>
+  <path d="M62 82 Q70 90 78 82" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
