@@ -6798,12 +6798,7 @@
           updateBubbleFsUI();
           return;
         }
-        const fallback = function () { b.classList.add("pseudo-fullscreen"); updateBubbleFsUI(); };
-        try {
-          if (b.requestFullscreen) { b.requestFullscreen().then(updateBubbleFsUI).catch(fallback); }
-          else if (b.webkitRequestFullscreen) { b.webkitRequestFullscreen(); updateBubbleFsUI(); }
-          else fallback();
-        } catch (e) { fallback(); }
+        b.classList.add("pseudo-fullscreen"); updateBubbleFsUI();
       }
       document.addEventListener("fullscreenchange", updateBubbleFsUI);
       document.addEventListener("keydown", function (ev) {
@@ -6825,12 +6820,7 @@
           updateChatFsUI(false);
           return;
         }
-        const fallback = function () { c.classList.add("pseudo-fullscreen"); updateChatFsUI(true); };
-        try {
-          if (c.requestFullscreen) { c.requestFullscreen().then(function () { updateChatFsUI(true); }).catch(fallback); }
-          else if (c.webkitRequestFullscreen) { c.webkitRequestFullscreen(); updateChatFsUI(true); }
-          else fallback();
-        } catch (e) { fallback(); }
+        c.classList.add("pseudo-fullscreen"); updateChatFsUI(true);
       }
       document.addEventListener("fullscreenchange", function () { updateChatFsUI(chatIsFs()); });
       document.addEventListener("keydown", function (ev) {
