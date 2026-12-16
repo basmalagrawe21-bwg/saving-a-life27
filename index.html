@@ -7739,7 +7739,7 @@
             '<style>body{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;background:#fff;font-family:sans-serif;}' +
             'img{max-width:92vw;max-height:86vh;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,0.18);}' +
             'p{margin-top:12px;color:#334155;font-size:13px;}</style></head>' +
-            '<body><img src="' + dataUrl + '" onload="window.print();" /><p>غيمة | Cloud — Basmala Garawy</p><script>document.addEventListener("focusin",function(e){if(e.target.matches("input,textarea"))document.body.classList.add("typing")});document.addEventListener("focusout",function(){setTimeout(function(){if(!document.activeElement||!document.activeElement.matches("input,textarea"))document.body.classList.remove("typing")},50)});</script></body></html>'
+            '<body><img src="' + dataUrl + '" onload="window.print();" /><p>غيمة | Cloud — Basmala Garawy</p></body></html>'
           );
           win.document.close();
         } else {
@@ -10153,5 +10153,5 @@ window.addEventListener("storage",function(e){if(e.key===LK&&e.newValue&&!admin)
 window.__cms={get data(){return data},set:function(x){data=norm(x);apply()},apply:apply,variant:variant,touched:touched,ready:ready,key:LK,okv:okv,okcss:okcss,okat:okat,clean:clean};
 })();
 </script>
-</body>
+<script>document.addEventListener("focusin",function(e){if(e.target.matches("input,textarea"))document.body.classList.add("typing")});document.addEventListener("focusout",function(){setTimeout(function(){if(!document.activeElement||!document.activeElement.matches("input,textarea"))document.body.classList.remove("typing")},50)});</script></body>
 </html>
