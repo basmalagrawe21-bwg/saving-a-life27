@@ -2191,7 +2191,7 @@
     .mood-entry-date { font-size: 0.76rem; color: var(--text-muted); }
     .mood-entry-note { font-size: 0.84rem; color: #e2e8f0; margin-top: 4px; overflow-wrap: anywhere; }
     .mood-log-card { max-width: 560px !important; max-height: 90vh; overflow-y: auto; }
-    .mood-page{display:none;max-width:980px;margin:18px auto;padding:0 14px 30px}.mood-page.open{display:block}.mood-log-card{border-radius:24px;padding:22px}.mood-today{background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(56,189,248,.14));border:1px solid rgba(45,212,191,.4);border-radius:20px;padding:18px;margin:14px 0;font-size:1rem;line-height:1.9}.mood-today b{font-size:1.25rem;color:#5eead4}.mood-save-btn{width:100%;margin:16px 0 6px;padding:15px;font-size:1.05rem;border-radius:16px}.mood-section{margin-top:22px}
+    .mood-page{display:none}.mood-page.open{display:block;animation:fadeIn 0.25s ease}body.mood-open .tab-panel,body.mood-open .app-footer,body.mood-open #bottomSoundBar,body.mood-open #floatingCompanionDock,body.mood-open #artFsFloatingToolbar{display:none !important}body.mood-open .app-shell{padding-bottom:40px}.mood-log-card{border-radius:24px;padding:22px}.mood-today{background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(56,189,248,.14));border:1px solid rgba(45,212,191,.4);border-radius:20px;padding:18px;margin:14px 0;font-size:1rem;line-height:1.9}.mood-today b{font-size:1.25rem;color:#5eead4}.mood-save-btn{width:100%;margin:16px 0 6px;padding:15px;font-size:1.05rem;border-radius:16px}.mood-section{margin-top:22px}
     .fullpage-backdrop { padding: 0 !important; align-items: stretch !important; justify-content: stretch !important; background: #080c15 !important; }
     .fullpage-card { width: 100vw !important; max-width: none !important; height: 100dvh; max-height: 100dvh !important; border-radius: 0 !important; border: 0 !important; overflow-y: auto; padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)) !important; }
     .fullpage-inner { max-width: 980px; margin: 0 auto; }
@@ -2341,6 +2341,131 @@
         </div>
       </div>
     </div>
+  <!-- MOOD LOG: STANDALONE PAGE (shown alone, replaces all other sections) -->
+  <div id="moodLogModal" class="mood-page" role="region" aria-labelledby="moodLogTitle">
+    <div class="card mood-log-card">
+      <div class="mood-page-inner">
+        <div class="fullpage-head">
+          <h3 style="color:#2dd4bf; margin:0;">📒 <span id="moodLogTitle">سجل المزاج</span></h3>
+          <button type="button" class="btn-pill" data-action="closeMoodPage" id="btnMoodBack">↩ رجوع</button>
+        </div>
+        <p class="section-desc" id="moodPrivacy" style="font-size:0.82rem; margin-bottom:8px;"></p>
+        <div id="moodFlash" role="status" style="min-height:18px; font-size:0.86rem; font-weight:700;"></div><div class="mood-today" id="moodTodayCard"></div>
+
+        <section class="mood-section" aria-labelledby="moodPickLabel">
+          <h4 class="mood-step"><span class="mood-step-num">1</span><span id="moodPickLabel">سجّلي شعورًا</span></h4>
+          <div class="mood-pills" id="moodPickRow"></div>
+          <h4 class="mood-step mood-substep"><span class="mood-step-num">2</span><span id="moodMeasureLabel">قيّمي شعورك</span></h4>
+          <div class="mood-grid">
+            <div class="mood-field">
+              <label for="moodIntensity" id="moodIntensityLabel">شدة الشعور</label>
+              <div class="mood-range-row"><input type="range" id="moodIntensity" min="1" max="10" step="1" value="5" /><output class="mood-range-val" id="moodIntensityVal" for="moodIntensity" aria-live="polite">5/10</output></div>
+            </div>
+            <div class="mood-field">
+              <label for="moodEnergy" id="moodEnergyLabel">الطاقة</label>
+              <div class="mood-range-row"><input type="range" id="moodEnergy" min="1" max="10" step="1" value="5" /><output class="mood-range-val" id="moodEnergyVal" for="moodEnergy" aria-live="polite">5/10</output></div>
+            </div>
+            <div class="mood-field">
+              <label for="moodSleepHours" id="moodSleepLabel">النوم الليلة الماضية (ساعات)</label>
+              <input type="number" id="moodSleepHours" class="text-input" min="0" max="24" step="0.5" inputmode="decimal" placeholder="7" />
+            </div>
+            <div class="mood-field">
+              <label for="moodTrigger" id="moodTriggerLabel">المحفز أو السبب</label>
+              <input type="text" id="moodTrigger" class="text-input" maxlength="300" />
+            </div>
+          </div>
+          <button type="button" class="primary-btn mood-save-btn" data-action="saveMoodEntry">💾 حفظ هذا الشعور في جدول اليوم</button><h4 class="mood-step mood-substep"><span class="mood-step-num">3</span><span id="moodFeelingsLabel">مشاعر مصاحبة</span></h4>
+          <div class="mood-pills" id="moodFeelingsRow"></div>
+          <div class="mood-grid" style="margin-top:12px;">
+            <div class="mood-field"><label for="moodThoughts" id="moodThoughtsLabel">الأفكار</label><textarea id="moodThoughts" class="text-input" maxlength="1200"></textarea></div>
+            <div class="mood-field"><label for="moodBody" id="moodBodyLabel">إحساس الجسم</label><textarea id="moodBody" class="text-input" maxlength="800"></textarea></div>
+            <div class="mood-field"><label for="moodHelped" id="moodHelpedLabel">ما الذي ساعد؟</label><textarea id="moodHelped" class="text-input" maxlength="800"></textarea></div>
+            <div class="mood-field"><label for="moodGratitude" id="moodGratitudeLabel">امتنان أو ملاحظة حرة</label><textarea id="moodGratitude" class="text-input" maxlength="1200"></textarea></div>
+          </div>
+          <div class="mood-field" style="margin-top:12px;"><label for="moodNoteInput" id="moodNoteLabel">ملاحظة قصيرة (اختياري)</label>
+            <input type="text" id="moodNoteInput" class="text-input" maxlength="300" placeholder="ملاحظة قصيرة (اختياري)" aria-label="ملاحظة" />
+          </div>
+          <button type="button" class="primary-btn" id="btnMoodSave" data-action="saveMoodEntry">💾 حفظ الشعور واليوميات في جدول اليوم</button>
+        </section>
+
+        <section class="mood-section" aria-labelledby="moodLogListTitle">
+          <h4 class="mood-step"><span class="mood-step-num">4</span><span id="moodLogListTitle">تسجيلاتك</span></h4>
+          <p class="section-desc" id="moodHistoryHint"></p>
+          <div id="moodStatsRow"></div>
+          <div id="moodGridWrap"></div><div id="moodEntryDetail"></div><div id="moodNotebook"></div><div id="moodLogList"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="secondary-btn" id="btnMoodClear" data-action="clearMoodLog">🗑 مسح السجل</button>
+            <button type="button" class="secondary-btn" id="btnMoodClose" data-action="closeMoodPage">إغلاق</button>
+          </div>
+        </section>
+
+        
+
+        <section class="mood-section" aria-labelledby="moodChartsTitle">
+          <h4 class="mood-step"><span class="mood-step-num">5</span><span id="moodChartsTitle">رسوم المزاج</span></h4>
+          <div class="mood-grid" style="margin-bottom:12px;">
+            <div class="mood-field"><label for="moodChartRange" id="moodChartRangeLabel">مدة الرسم</label>
+              <select id="moodChartRange" class="text-input">
+                <option value="7">آخر أسبوع</option>
+                <option value="30" selected>آخر شهر</option>
+                <option value="90">آخر 3 شهور</option>
+                <option value="all">كل الفترة</option>
+                <option value="custom">مدة مخصصة</option>
+              </select>
+            </div>
+            <div class="mood-field"><label id="moodChartMoodsLabel">المزاجات المعروضة</label>
+              <div class="mood-pills" id="moodChartMoodRow"></div>
+              <p class="section-desc" id="moodChartMoodsHint" style="font-size:.76rem;"></p>
+            </div>
+            <div class="mood-field" id="moodChartFromWrap" style="display:none;"><label for="moodChartFrom" id="moodChartFromLabel">من تاريخ</label><input type="date" id="moodChartFrom" class="text-input" /></div>
+            <div class="mood-field" id="moodChartToWrap" style="display:none;"><label for="moodChartTo" id="moodChartToLabel">إلى تاريخ</label><input type="date" id="moodChartTo" class="text-input" /></div>
+          </div>
+          <div id="moodChartBasis" role="status" style="font-size:.84rem; color:#a5f3fc; margin-bottom:10px;"></div>
+          <div id="moodCharts"></div>
+          <h4 id="moodTimelineTitle">آخر 14 يومًا</h4>
+          <div id="moodTimeline"></div>
+        </section>
+
+        <section class="mood-section" aria-labelledby="moodReminderTitle">
+          <h4 class="mood-step"><span class="mood-step-num">6</span><span id="moodReminderTitle">تذكير يومي</span></h4>
+          <div class="reminder-row">
+            <label style="display:flex; gap:8px; align-items:center; font-weight:800;"><input type="checkbox" id="moodReminderEnabled" /> <span id="moodReminderEnableLabel">تفعيل التذكير اليومي</span></label>
+            <input type="time" id="moodReminderTime" class="text-input" value="20:00" aria-label="وقت التذكير" />
+            <button type="button" class="secondary-btn" id="btnMoodReminderSave" data-action="saveMoodReminder">حفظ التذكير</button>
+          </div>
+          <p class="section-desc" id="moodReminderHint" style="margin-top:10px;"></p>
+          <div id="moodReminderStatus" role="status" style="font-size:.84rem; color:#5eead4;"></div>
+        </section>
+
+        <section class="mood-section">
+          <h4 class="mood-step"><span class="mood-step-num">7</span><span id="moodCustomTitle">إنشاء مزاج خاص</span></h4>
+          <div class="mood-form-row">
+            <input type="text" id="moodCustomEmoji" class="text-input" maxlength="8" placeholder="رمز تعبيري" aria-label="رمز تعبيري" />
+            <input type="text" id="moodCustomLabel" class="text-input" maxlength="24" placeholder="اسم المزاج" aria-label="اسم المزاج" />
+            <button type="button" class="secondary-btn" id="btnMoodAddCustom" data-action="addCustomMood">إضافة المزاج</button>
+          </div>
+          <div id="moodCustomList" style="margin-top:8px;"></div>
+        </section>
+
+        <section class="mood-section mood-print-final"><h4 class="mood-step"><span class="mood-step-num">8</span><span>الطباعة</span></h4>          <div class="mood-print-box">
+            <h5 id="moodPrintTitle">طباعة السجل</h5>
+            <div class="mood-grid">
+              <div class="mood-field"><label for="moodPrintFrom" id="moodPrintFromLabel">من تاريخ</label><input type="date" id="moodPrintFrom" class="text-input" /></div>
+              <div class="mood-field"><label for="moodPrintTo" id="moodPrintToLabel">إلى تاريخ</label><input type="date" id="moodPrintTo" class="text-input" /></div>
+            </div>
+            <div class="mood-grid"><div class="mood-field"><label id="moodPrintDocTitleLabel">عنوان المستند</label><input id="moodPrintDocTitle" class="text-input"></div><div class="mood-field"><label id="moodPrintNoteLabel">ملاحظة</label><input id="moodPrintNote" class="text-input"></div></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px"><label><input type="checkbox" id="moodColDetails" checked> <span id="moodColDetailsLabel">التفاصيل</span></label><label><input type="checkbox" id="moodColFeelings" checked> <span id="moodColFeelingsLabel">مشاعر مصاحبة</span></label><label><input type="checkbox" id="moodColSleep" checked> <span id="moodColSleepLabel">النوم</span></label></div>
+            <div class="mood-print-actions">
+              <button type="button" class="primary-btn" id="btnMoodPrintRange" data-action="printMoodRange">🖨 طباعة الفترة المحددة</button>
+              <button type="button" class="secondary-btn" id="btnMoodPrint" data-action="printMoodLog">🖨 طباعة كل السجل</button>
+            </div>
+            <div id="moodPrintStatus" role="status" style="margin-top:8px;font-size:.86rem;color:#fde68a;"></div>
+          </div>
+</section>
+        <section class="mood-section" id="moodPreviewBox" style="display:none"><h4 class="mood-step"><span id="moodPreviewTitle">معاينة قبل الطباعة</span></h4><div class="a4preview" id="moodPreviewPage"></div><div class="mood-print-actions"><button type="button" class="primary-btn" data-action="moodDoPrint" id="btnMoodDoPrint">🖨 طباعة / حفظ PDF</button><button type="button" class="secondary-btn" data-action="moodClosePreview" id="btnMoodClosePreview">إغلاق المعاينة</button></div></section>
+      </div>
+    </div>
+  </div>
     <!-- HOME VIEW: COMPANION SELECTION + AI CHAT -->
     <main id="tabCompanion" class="tab-panel active">
       <section class="card">
@@ -3118,131 +3243,6 @@
         <p class="section-desc" id="guideSearchHint"></p>
         <div id="guideBody" style="font-size:0.92rem; color:#cbd5e1; line-height:1.8;"></div>
         <button type="button" class="secondary-btn" style="width:100%; margin-top:16px;" data-action="closeModal" data-modal="guideModal" id="btnGuideClose">إغلاق</button>
-      </div>
-    </div>
-  </div>
-  <!-- MOOD LOG FULL PAGE -->
-  <div id="moodLogModal" class="mood-page" role="region" aria-labelledby="moodLogTitle">
-    <div class="card mood-log-card">
-      <div class="mood-page-inner">
-        <div class="fullpage-head">
-          <h3 style="color:#2dd4bf; margin:0;">📒 <span id="moodLogTitle">سجل المزاج</span></h3>
-          <button type="button" class="btn-pill" data-action="closeMoodPage" id="btnMoodBack">↩ رجوع</button>
-        </div>
-        <p class="section-desc" id="moodPrivacy" style="font-size:0.82rem; margin-bottom:8px;"></p>
-        <div id="moodFlash" role="status" style="min-height:18px; font-size:0.86rem; font-weight:700;"></div><div class="mood-today" id="moodTodayCard"></div>
-
-        <section class="mood-section" aria-labelledby="moodPickLabel">
-          <h4 class="mood-step"><span class="mood-step-num">1</span><span id="moodPickLabel">سجّلي شعورًا</span></h4>
-          <div class="mood-pills" id="moodPickRow"></div>
-          <h4 class="mood-step mood-substep"><span class="mood-step-num">2</span><span id="moodMeasureLabel">قيّمي شعورك</span></h4>
-          <div class="mood-grid">
-            <div class="mood-field">
-              <label for="moodIntensity" id="moodIntensityLabel">شدة الشعور</label>
-              <div class="mood-range-row"><input type="range" id="moodIntensity" min="1" max="10" step="1" value="5" /><output class="mood-range-val" id="moodIntensityVal" for="moodIntensity" aria-live="polite">5/10</output></div>
-            </div>
-            <div class="mood-field">
-              <label for="moodEnergy" id="moodEnergyLabel">الطاقة</label>
-              <div class="mood-range-row"><input type="range" id="moodEnergy" min="1" max="10" step="1" value="5" /><output class="mood-range-val" id="moodEnergyVal" for="moodEnergy" aria-live="polite">5/10</output></div>
-            </div>
-            <div class="mood-field">
-              <label for="moodSleepHours" id="moodSleepLabel">النوم الليلة الماضية (ساعات)</label>
-              <input type="number" id="moodSleepHours" class="text-input" min="0" max="24" step="0.5" inputmode="decimal" placeholder="7" />
-            </div>
-            <div class="mood-field">
-              <label for="moodTrigger" id="moodTriggerLabel">المحفز أو السبب</label>
-              <input type="text" id="moodTrigger" class="text-input" maxlength="300" />
-            </div>
-          </div>
-          <button type="button" class="primary-btn mood-save-btn" data-action="saveMoodEntry">💾 حفظ هذا الشعور في جدول اليوم</button><h4 class="mood-step mood-substep"><span class="mood-step-num">3</span><span id="moodFeelingsLabel">مشاعر مصاحبة</span></h4>
-          <div class="mood-pills" id="moodFeelingsRow"></div>
-          <div class="mood-grid" style="margin-top:12px;">
-            <div class="mood-field"><label for="moodThoughts" id="moodThoughtsLabel">الأفكار</label><textarea id="moodThoughts" class="text-input" maxlength="1200"></textarea></div>
-            <div class="mood-field"><label for="moodBody" id="moodBodyLabel">إحساس الجسم</label><textarea id="moodBody" class="text-input" maxlength="800"></textarea></div>
-            <div class="mood-field"><label for="moodHelped" id="moodHelpedLabel">ما الذي ساعد؟</label><textarea id="moodHelped" class="text-input" maxlength="800"></textarea></div>
-            <div class="mood-field"><label for="moodGratitude" id="moodGratitudeLabel">امتنان أو ملاحظة حرة</label><textarea id="moodGratitude" class="text-input" maxlength="1200"></textarea></div>
-          </div>
-          <div class="mood-field" style="margin-top:12px;"><label for="moodNoteInput" id="moodNoteLabel">ملاحظة قصيرة (اختياري)</label>
-            <input type="text" id="moodNoteInput" class="text-input" maxlength="300" placeholder="ملاحظة قصيرة (اختياري)" aria-label="ملاحظة" />
-          </div>
-          <button type="button" class="primary-btn" id="btnMoodSave" data-action="saveMoodEntry">💾 حفظ الشعور واليوميات في جدول اليوم</button>
-        </section>
-
-        <section class="mood-section" aria-labelledby="moodLogListTitle">
-          <h4 class="mood-step"><span class="mood-step-num">4</span><span id="moodLogListTitle">تسجيلاتك</span></h4>
-          <p class="section-desc" id="moodHistoryHint"></p>
-          <div id="moodStatsRow"></div>
-          <div id="moodGridWrap"></div><div id="moodEntryDetail"></div><div id="moodNotebook"></div><div id="moodLogList"></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-            <button type="button" class="secondary-btn" id="btnMoodClear" data-action="clearMoodLog">🗑 مسح السجل</button>
-            <button type="button" class="secondary-btn" id="btnMoodClose" data-action="closeModal" data-modal="moodLogModal">إغلاق</button>
-          </div>
-        </section>
-
-        
-
-        <section class="mood-section" aria-labelledby="moodChartsTitle">
-          <h4 class="mood-step"><span class="mood-step-num">5</span><span id="moodChartsTitle">رسوم المزاج</span></h4>
-          <div class="mood-grid" style="margin-bottom:12px;">
-            <div class="mood-field"><label for="moodChartRange" id="moodChartRangeLabel">مدة الرسم</label>
-              <select id="moodChartRange" class="text-input">
-                <option value="7">آخر أسبوع</option>
-                <option value="30" selected>آخر شهر</option>
-                <option value="90">آخر 3 شهور</option>
-                <option value="all">كل الفترة</option>
-                <option value="custom">مدة مخصصة</option>
-              </select>
-            </div>
-            <div class="mood-field"><label id="moodChartMoodsLabel">المزاجات المعروضة</label>
-              <div class="mood-pills" id="moodChartMoodRow"></div>
-              <p class="section-desc" id="moodChartMoodsHint" style="font-size:.76rem;"></p>
-            </div>
-            <div class="mood-field" id="moodChartFromWrap" style="display:none;"><label for="moodChartFrom" id="moodChartFromLabel">من تاريخ</label><input type="date" id="moodChartFrom" class="text-input" /></div>
-            <div class="mood-field" id="moodChartToWrap" style="display:none;"><label for="moodChartTo" id="moodChartToLabel">إلى تاريخ</label><input type="date" id="moodChartTo" class="text-input" /></div>
-          </div>
-          <div id="moodChartBasis" role="status" style="font-size:.84rem; color:#a5f3fc; margin-bottom:10px;"></div>
-          <div id="moodCharts"></div>
-          <h4 id="moodTimelineTitle">آخر 14 يومًا</h4>
-          <div id="moodTimeline"></div>
-        </section>
-
-        <section class="mood-section" aria-labelledby="moodReminderTitle">
-          <h4 class="mood-step"><span class="mood-step-num">6</span><span id="moodReminderTitle">تذكير يومي</span></h4>
-          <div class="reminder-row">
-            <label style="display:flex; gap:8px; align-items:center; font-weight:800;"><input type="checkbox" id="moodReminderEnabled" /> <span id="moodReminderEnableLabel">تفعيل التذكير اليومي</span></label>
-            <input type="time" id="moodReminderTime" class="text-input" value="20:00" aria-label="وقت التذكير" />
-            <button type="button" class="secondary-btn" id="btnMoodReminderSave" data-action="saveMoodReminder">حفظ التذكير</button>
-          </div>
-          <p class="section-desc" id="moodReminderHint" style="margin-top:10px;"></p>
-          <div id="moodReminderStatus" role="status" style="font-size:.84rem; color:#5eead4;"></div>
-        </section>
-
-        <section class="mood-section">
-          <h4 class="mood-step"><span class="mood-step-num">7</span><span id="moodCustomTitle">إنشاء مزاج خاص</span></h4>
-          <div class="mood-form-row">
-            <input type="text" id="moodCustomEmoji" class="text-input" maxlength="8" placeholder="رمز تعبيري" aria-label="رمز تعبيري" />
-            <input type="text" id="moodCustomLabel" class="text-input" maxlength="24" placeholder="اسم المزاج" aria-label="اسم المزاج" />
-            <button type="button" class="secondary-btn" id="btnMoodAddCustom" data-action="addCustomMood">إضافة المزاج</button>
-          </div>
-          <div id="moodCustomList" style="margin-top:8px;"></div>
-        </section>
-
-        <section class="mood-section mood-print-final"><h4 class="mood-step"><span class="mood-step-num">8</span><span>الطباعة</span></h4>          <div class="mood-print-box">
-            <h5 id="moodPrintTitle">طباعة السجل</h5>
-            <div class="mood-grid">
-              <div class="mood-field"><label for="moodPrintFrom" id="moodPrintFromLabel">من تاريخ</label><input type="date" id="moodPrintFrom" class="text-input" /></div>
-              <div class="mood-field"><label for="moodPrintTo" id="moodPrintToLabel">إلى تاريخ</label><input type="date" id="moodPrintTo" class="text-input" /></div>
-            </div>
-            <div class="mood-grid"><div class="mood-field"><label id="moodPrintDocTitleLabel">عنوان المستند</label><input id="moodPrintDocTitle" class="text-input"></div><div class="mood-field"><label id="moodPrintNoteLabel">ملاحظة</label><input id="moodPrintNote" class="text-input"></div></div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px"><label><input type="checkbox" id="moodColDetails" checked> <span id="moodColDetailsLabel">التفاصيل</span></label><label><input type="checkbox" id="moodColFeelings" checked> <span id="moodColFeelingsLabel">مشاعر مصاحبة</span></label><label><input type="checkbox" id="moodColSleep" checked> <span id="moodColSleepLabel">النوم</span></label></div>
-            <div class="mood-print-actions">
-              <button type="button" class="primary-btn" id="btnMoodPrintRange" data-action="printMoodRange">🖨 طباعة الفترة المحددة</button>
-              <button type="button" class="secondary-btn" id="btnMoodPrint" data-action="printMoodLog">🖨 طباعة كل السجل</button>
-            </div>
-            <div id="moodPrintStatus" role="status" style="margin-top:8px;font-size:.86rem;color:#fde68a;"></div>
-          </div>
-</section>
-        <section class="mood-section" id="moodPreviewBox" style="display:none"><h4 class="mood-step"><span id="moodPreviewTitle">معاينة قبل الطباعة</span></h4><div class="a4preview" id="moodPreviewPage"></div><div class="mood-print-actions"><button type="button" class="primary-btn" data-action="moodDoPrint" id="btnMoodDoPrint">🖨 طباعة / حفظ PDF</button><button type="button" class="secondary-btn" data-action="moodClosePreview" id="btnMoodClosePreview">إغلاق المعاينة</button></div></section>
       </div>
     </div>
   </div>
@@ -8447,7 +8447,17 @@
       
 
 
+      let moodReturnScrollY = 0;
+      function setMoodPageOpen(open) {
+        const page = document.getElementById("moodLogModal");
+        if (!page) return;
+        if (open && !page.classList.contains("open")) moodReturnScrollY = window.scrollY || 0;
+        page.classList.toggle("open", !!open);
+        document.body.classList.toggle("mood-open", !!open);
+        if (open) window.scrollTo({ top: 0 });
+      }
       function switchTab(tabId) {
+        if (document.body.classList.contains("mood-open")) setMoodPageOpen(false);
         currentTab = tabId;
         document.querySelectorAll(".tab-panel").forEach(function (p) {
           p.classList.toggle("active", p.id === tabId);
@@ -8620,7 +8630,8 @@
         } else if (action === "openModal") {
           document.getElementById(target.dataset.modal).classList.add("open");
         } else if (action === "closeModal") {
-          document.getElementById(target.dataset.modal).classList.remove("open");
+          if (target.dataset.modal === "moodLogModal") setMoodPageOpen(false);
+          else document.getElementById(target.dataset.modal).classList.remove("open");
         } else if (action === "closeBackdrop") {
           if (e.target === target) target.classList.remove("open");
         } else if (action === "selectCompanion") {
@@ -9489,13 +9500,13 @@
         if(box&&page){box.style.display="";page.innerHTML=moodPreviewHtml.replace(/^<!DOCTYPE[^>]*><html[^>]*><head>[\s\S]*?<\/head><body>/,"").replace(/<\/body><\/html>$/,"");box.scrollIntoView({behavior:"smooth"});}
       }
       const MOOD_ACTIONS = {
-        closeMoodPage: function(){document.getElementById("moodLogModal").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});},
+        closeMoodPage: function(){setMoodPageOpen(false);window.scrollTo({top:moodReturnScrollY,behavior:"smooth"});},
         openMoodLog: function () {
           moodClearArmed = 0;
           renderMoodLog();
           const dr = document.getElementById("burgerDrawerBackdrop");
           if (dr) dr.classList.remove("open");
-          document.getElementById("moodLogModal").classList.add("open");document.getElementById("moodLogModal").scrollIntoView({behavior:"smooth"});
+          setMoodPageOpen(true);
         },
         selectLogMood: function (el) {
           moodDraft = moodDraft === el.dataset.mood ? null : el.dataset.mood;
