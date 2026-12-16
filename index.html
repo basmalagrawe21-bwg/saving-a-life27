@@ -2301,7 +2301,7 @@
 
     /* Fixed top bar: logo/name + language + gender + hamburger + SOS always visible */
     .app-shell{padding-top:calc(var(--ghayma-header-h) + 26px)}
-    .top-header-wrap{position:fixed !important;top:8px;left:14px;right:14px;margin-inline:auto;max-width:792px;width:auto;transform:none;z-index:900}
+    .top-header-wrap{position:static !important;margin:8px auto 0;max-width:792px;width:calc(100% - 28px);transform:none}
     .top-header-wrap .top-header{position:relative}
     .top-header-wrap .side-menu-btn{position:absolute;top:6px;inset-inline-start:6px;z-index:95}
     .top-header-wrap .header-sos{position:absolute;top:6px;inset-inline-end:6px;z-index:95;margin:0}
@@ -8613,7 +8613,7 @@
 
 
       let moodReturnScrollY = 0;
-      (function(){var w=document.querySelector(".top-header-wrap");if(w&&w.parentElement!==document.body)document.body.appendChild(w);})();
+      (function(){var w=document.querySelector(".top-header-wrap"),a=document.querySelector(".app-shell");if(w&&a&&w.parentElement!==a)a.insertBefore(w,a.firstChild);})();
       function syncStickyHeaderHeights() {
         const wrap = document.querySelector(".top-header-wrap");
         if (wrap) document.documentElement.style.setProperty("--ghayma-header-h", Math.ceil(wrap.getBoundingClientRect().height) + "px");
