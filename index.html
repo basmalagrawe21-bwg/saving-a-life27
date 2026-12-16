@@ -9673,10 +9673,10 @@
         closeMoodPage: function(){setMoodPageOpen(false);window.scrollTo({top:moodReturnScrollY,behavior:"smooth"});},
         openMoodLog: function () {
           moodClearArmed = 0;
-          renderMoodLog();
           const dr = document.getElementById("burgerDrawerBackdrop");
           if (dr) dr.classList.remove("open");
           setMoodPageOpen(true);
+          try { renderMoodLog(); } catch (e) { console.error(e); }
         },
         selectLogMood: function (el) {
           moodDraft = moodDraft === el.dataset.mood ? null : el.dataset.mood;
