@@ -947,6 +947,13 @@
       color: var(--text-muted);
       overflow-wrap: break-word;
     }
+    .comp-name-row { margin-top: 8px; cursor: default; }
+    .comp-name-label { display: block; font-size: 0.72rem; font-weight: 700; color: #5eead4; margin-bottom: 4px; }
+    .comp-name-controls { display: flex; gap: 4px; }
+    .comp-name-input { flex: 1 1 auto; min-width: 0; width: 100%; box-sizing: border-box; background: rgba(15,23,42,0.85); border: 1px solid var(--border-soft); border-radius: 10px; color: #f8fafc; padding: 6px 8px; font: inherit; font-size: 0.78rem; text-align: center; }
+    .comp-name-input:focus { outline: 2px solid rgba(94,234,212,0.6); outline-offset: 1px; }
+    .comp-name-save, .comp-name-clear { flex: 0 0 auto; border: 1px solid rgba(94,234,212,0.45); background: rgba(45,212,191,0.16); color: #99f6e4; border-radius: 10px; padding: 6px 8px; font: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+    .comp-name-clear { border-color: rgba(148,163,184,0.4); background: rgba(30,41,59,0.7); color: #cbd5e1; }
     .tab-panel {
       display: none;
     }
@@ -2582,7 +2589,7 @@
         </div>
         <div class="companion-stage" id="mainCompanionStage">
           <div id="avatar3d" class="avatar-3d-wrap" data-action="toggleCompanionSpeech" role="button" tabindex="0" aria-label="Companion"></div>
-          <div id="companionNameDisplay" style="font-weight:800; font-size:1.08rem; color:#f8fafc;">غيمة النجمة</div>
+          <div id="companionNameDisplay" style="font-weight:800; font-size:1.08rem; color:#f8fafc;">حضن دافئ وحكيم</div>
           <div id="companionQuoteDisplay" style="font-size:0.92rem; color:#e2e8f0; margin:6px auto 12px; max-width:540px; min-height:44px; transition:opacity 0.2s ease;">
             «أَنْتِ بِأَمَانٍ الْآن.. خُذِي نَفَسًا هَادِئًا، وَأَنَا بِجَانِبِكِ خُطْوَةً بِخُطْوَة.»
           </div>
@@ -2595,23 +2602,55 @@
         <div class="companion-grid">
           <div class="comp-card active" data-action="selectCompanion" data-comp="nori">
             <div class="comp-card-thumb" id="thumbNori" aria-hidden="true"></div>
-            <div class="comp-card-name" data-t="compNori">غيمة النجمة</div>
-            <div class="comp-card-role" data-t="compNoriRole">حضن دافئ وحكيم</div>
+            <div class="comp-card-name" data-comp-name="nori">حضن دافئ وحكيم</div>
+            <div class="comp-card-role" data-t="compNoriRole" style="display:none;">حضن دافئ وحكيم</div>
+            <div class="comp-name-row" data-action="compNameRow" data-comp="nori">
+              <label class="comp-name-label" data-comp-name-label="nori" for="compNameInput-nori">سمّي رفيقك</label>
+              <div class="comp-name-controls">
+                <input type="text" class="comp-name-input" id="compNameInput-nori" data-comp-name-input="nori" maxlength="40" placeholder="اكتبي الاسم هنا..." autocomplete="off" />
+                <button type="button" class="comp-name-save" data-action="saveCompName" data-comp="nori">حفظ</button>
+                <button type="button" class="comp-name-clear" data-action="clearCompName" data-comp="nori" style="display:none;" aria-label="مسح الاسم">✕</button>
+              </div>
+            </div>
           </div>
           <div class="comp-card" data-action="selectCompanion" data-comp="mochi">
             <div class="comp-card-thumb" id="thumbMochi" aria-hidden="true"></div>
-            <div class="comp-card-name" data-t="compMochi">أرنب السكينة</div>
-            <div class="comp-card-role" data-t="compMochiRole">رفيق التنفس والهدوء</div>
+            <div class="comp-card-name" data-comp-name="mochi">رفيق التنفس والهدوء</div>
+            <div class="comp-card-role" data-t="compMochiRole" style="display:none;">رفيق التنفس والهدوء</div>
+            <div class="comp-name-row" data-action="compNameRow" data-comp="mochi">
+              <label class="comp-name-label" data-comp-name-label="mochi" for="compNameInput-mochi">سمّي رفيقك</label>
+              <div class="comp-name-controls">
+                <input type="text" class="comp-name-input" id="compNameInput-mochi" data-comp-name-input="mochi" maxlength="40" placeholder="اكتبي الاسم هنا..." autocomplete="off" />
+                <button type="button" class="comp-name-save" data-action="saveCompName" data-comp="mochi">حفظ</button>
+                <button type="button" class="comp-name-clear" data-action="clearCompName" data-comp="mochi" style="display:none;" aria-label="مسح الاسم">✕</button>
+              </div>
+            </div>
           </div>
           <div class="comp-card" data-action="selectCompanion" data-comp="pip">
             <div class="comp-card-thumb" id="thumbPip" aria-hidden="true"></div>
-            <div class="comp-card-name" data-t="compPip">عصفور السكينة</div>
-            <div class="comp-card-role" data-t="compPipRole">رفيق الطمأنينة واللطافة</div>
+            <div class="comp-card-name" data-comp-name="pip">رفيق الطمأنينة واللطافة</div>
+            <div class="comp-card-role" data-t="compPipRole" style="display:none;">رفيق الطمأنينة واللطافة</div>
+            <div class="comp-name-row" data-action="compNameRow" data-comp="pip">
+              <label class="comp-name-label" data-comp-name-label="pip" for="compNameInput-pip">سمّي رفيقك</label>
+              <div class="comp-name-controls">
+                <input type="text" class="comp-name-input" id="compNameInput-pip" data-comp-name-input="pip" maxlength="40" placeholder="اكتبي الاسم هنا..." autocomplete="off" />
+                <button type="button" class="comp-name-save" data-action="saveCompName" data-comp="pip">حفظ</button>
+                <button type="button" class="comp-name-clear" data-action="clearCompName" data-comp="pip" style="display:none;" aria-label="مسح الاسم">✕</button>
+              </div>
+            </div>
           </div>
           <div class="comp-card" data-action="selectCompanion" data-comp="mimi">
             <div class="comp-card-thumb" id="thumbMimi" aria-hidden="true"></div>
-            <div class="comp-card-name" data-t="compMimi">القطة ميمي</div>
-            <div class="comp-card-role" data-t="compMimiRole">روح لطيفة ومبدعة</div>
+            <div class="comp-card-name" data-comp-name="mimi">روح لطيفة ومبدعة</div>
+            <div class="comp-card-role" data-t="compMimiRole" style="display:none;">روح لطيفة ومبدعة</div>
+            <div class="comp-name-row" data-action="compNameRow" data-comp="mimi">
+              <label class="comp-name-label" data-comp-name-label="mimi" for="compNameInput-mimi">سمّي رفيقك</label>
+              <div class="comp-name-controls">
+                <input type="text" class="comp-name-input" id="compNameInput-mimi" data-comp-name-input="mimi" maxlength="40" placeholder="اكتبي الاسم هنا..." autocomplete="off" />
+                <button type="button" class="comp-name-save" data-action="saveCompName" data-comp="mimi">حفظ</button>
+                <button type="button" class="comp-name-clear" data-action="clearCompName" data-comp="mimi" style="display:none;" aria-label="مسح الاسم">✕</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -3219,7 +3258,7 @@
     </div>
     <div id="floatingSpeechBubble" class="floating-speech-bubble">
       <div class="floating-bubble-header">
-        <span id="floatingCompName">غيمة النجمة</span>
+        <span id="floatingCompName">حضن دافئ وحكيم</span>
         <div style="display:flex; align-items:center; gap:4px;">
           <button type="button" class="mini-dock-btn" id="dockMicToggleBtn" data-action="toggleDockMic" title="فتح أو إغلاق المايك للتحدث">🎤 المايك: مغلق</button>
           <button type="button" class="mini-dock-btn" id="btnBubbleFullscreen" data-action="toggleBubbleFullscreen" title="ملء الشاشة / Fullscreen" aria-label="ملء الشاشة / Fullscreen">⛶</button>
@@ -3386,7 +3425,7 @@
           termsHtmlF: "<h4 style=\"color: #c4b5fd;\">شروط الاستخدام وإخلاء المسؤولية</h4>\n          <ul>\n            <li><strong>الغرض من المنصة:</strong> «غيمة» مساحة رقمية داعمة للاسترخاء والتنفس وتنظيم المشاعر، ولا تُعد بديلاً عن التشخيص أو العلاج الطبي والنفسي المتخصص.</li>\n            <li><strong>حالات الطوارئ:</strong> عند التعرض لأزمة نفسية حادة أو خطر فوري، يُرجى استخدام زر <strong>الطوارئ</strong> والاتصال بخدمات الطوارئ والدعم المعتمدة في بلدكِ فوراً.</li>\n            <li><strong>الملكية الفكرية:</strong> التصميم والفكرة والكود البرمجي ملكية فكرية محفوظة لـ <strong>Basmala Garawy</strong>؛ يُسمح بالاستخدام الشخصي غير التجاري ويُمنع النسخ أو إعادة النشر التجاري دون إذن مسبق.</li>\n          </ul>",
           termsHtmlM: "<h4 style=\"color: #c4b5fd;\">شروط الاستخدام وإخلاء المسؤولية</h4>\n          <ul>\n            <li><strong>الغرض من المنصة:</strong> «غيمة» مساحة رقمية داعمة للاسترخاء والتنفس وتنظيم المشاعر، ولا تُعد بديلاً عن التشخيص أو العلاج الطبي والنفسي المتخصص.</li>\n            <li><strong>حالات الطوارئ:</strong> عند التعرض لأزمة نفسية حادة أو خطر فوري، يُرجى استخدام زر <strong>الطوارئ</strong> والاتصال بخدمات الطوارئ والدعم المعتمدة في بلدكَ فوراً.</li>\n            <li><strong>الملكية الفكرية:</strong> التصميم والفكرة والكود البرمجي ملكية فكرية محفوظة لـ <strong>Basmala Garawy</strong>؛ يُسمح بالاستخدام الشخصي غير التجاري ويُمنع النسخ أو إعادة النشر التجاري دون إذن مسبق.</li>\n          </ul>",
           dir: "rtl", speech: "ar-SA",
-          mo: {"b4dtChecklistDesc": "نفّذ الخطوات التالية بالترتيب أثناء التمرين لكسر دائرة الخوف:", "gratDesc": "كل يوم، اكتب ثلاثة أشياء جميلة حدثت لك، مهما كانت صغيرة. الامتنان يذكّر القلب بنعم الله.", "gratPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "gratPh2": "٢. شخص أنا ممتن لوجوده...", "gratEmpty": "دفترك فارغ الآن. ابدأ بأول صفحة اليوم.", "gratNeedOne": "اكتب شيئًا واحدًا على الأقل.", "gratDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "artDesc": "اختر أشكال تلوين متعددة ولون أو مشهد خلفية للرسمة، ثم حوّل الرسمة كلها فوراً لصورة ثلاثية الأبعاد حية قابلة للطباعة والنشر.", "colorMoodBadge": "✨ ألوان متناغمة لمزاجك", "lotusStage2": "تتفتح البتلات الوسطى بنعومة.. تنفسك يمنحها الحياة", "moodCalm": "هادئ", "panicBreathDesc": "اضغط ابدأ وتابع الكرة: شهيق ٤ ثوانٍ من الأنف إلى البطن، ثم زفير بطيء ٦ ثوانٍ بلا حبس للنفس.", "btnPanicBreathStart": "ابدأ التنفّس", "panicBreathReady": "جاهز", "panicGroundIntro": "اضغط لبدء رحلة حسّية قصيرة تعيدك للحظة الحالية خطوة بخطوة.", "btnPanicGroundReset": "ابدأ من جديد", "panicGroundDone": "أَحْسَنْتَ! أَعَدْتَ رَبْطَ نَفْسِكَ بِالْحَاضِرِ خُطْوَةً بِخُطْوَةٍ. 🌿", "panicMuscleReady": "اضغط لتبدأ", "btnPanicMuscleStart": "ابدأ ٣ جولات", "panicMuscleTense": "⚡ اِقْبِضْ قَبْضَتَيْكَ بِقُوَّةٍ...", "panicMuscleRelease": "🌊 أَرْخِ يَدَيْكَ تَمَامًا وَاشْعُرْ بِالْفَرْقِ...", "panicMuscleDoneMsg": "رَائِعٌ، انْتَهَتِ الْجَوْلَاتُ الثَّلَاثُ. لَاحِظِ الْفَرْقَ فِي جِسْمِكَ الْآنَ.", "panicJournalPlaceholder": "دوّن هنا ما الذي أتجنّبه، وما الذي أخشى حدوثه...", "breathDesc": "تنفّس مع الإيقاع الهادئ أو شاهد مشهداً طبيعياً حياً مع إمكانية تفعيل أو إلغاء التعليق الصوتي.", "gratNoSel": "حدد صفحة واحدة على الأقل أولاً.", "wtDesc": "اكتب ما في قلبك بحرية، فالكتابة تفرّغ الأفكار وتمنحك وضوحاً وهدوءاً. اختر سؤالاً يساعدك على البدء أو اكتب ما تشاء.", "wtPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "wtPromptLabel": "اختر سؤالاً للبدء (اختياري):", "wtPh": "اكتب هنا بحرية، لا أحد يقرأ سواك...", "wtEmpty": "لا توجد صفحات بعد. ابدأ بأول صفحة.", "wtNeedText": "اكتب شيئاً أولاً.", "wtDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "wtPrompts": ["ما الذي يثقل قلبك الآن؟ اكتبه كما هو دون ترتيب.", "اكتب رسالة لنفسك قبل عام تطمئنه فيها.", "ما الذي تحتاجه اليوم، وما أصغر خطوة تقدر عليها؟", "صف شعورك كأنه طقس: غائم، ممطر، مشمس؟ ولماذا؟", "اكتب عن شيء تغلبتَ عليه سابقاً وما الذي ساعدك."], "guideHtml": "<p>مرحباً بك في «غيمة». دليل سريع لكل الأدوات:</p><ul>\n<li><strong>الشريط العلوي:</strong> بدّل اللغة (العربية، English، Français) والجنس لتتغير كل النصوص تلقائياً، واضغط على اسم الموقع للعودة إلى الرئيسية، وزر 🔇 يوقف كل الأصوات فوراً، وزر الطوارئ للمساعدة العاجلة.</li>\n<li><strong>غيمة:</strong> اكتب أو تحدّث بالميكروفون، واختر الرفيق وأخبره باسمك ومزاجك. اضغط عليه للطبطبة. وضع «التحدث أثناء التنقل» يُبقي الحوار مستمراً.</li>\n<li><strong>دفتر الامتنان:</strong> اكتب ثلاثة أشياء جميلة يومياً، ثم صدّر صفحاتك بصيغة ملف نصي أو مستند للطباعة أو اطبعها (الكل أو المحدد). كل شيء يُحفظ على جهازك فقط.</li>\n<li><strong>العلاج بالكتابة:</strong> اختر سؤالاً أو اكتب بحرية ثم احفظ الصفحة؛ تبقى على جهازك فقط.</li>\n<li><strong>أصوات الطبيعة:</strong> أصوات بلا موسيقى مع التحكم بالمستوى وملف صوتي خاص؛ لكل صوت زر ⏹ لإيقافه.</li>\n<li><strong>حقيبة الأمان:</strong> عدّاد اللحظة، تهدئة صامتة وسط الناس، رسالة لنفسك، وإفراغ الأفكار المتلاشي.</li>\n<li><strong>التنفس والطبيعة:</strong> تنفس التهدئة والمربع مع عدّ صوتي بالثواني، ومشاهد طبيعة حية مع تعليق صوتي اختياري وتكبير 🔍+ وتصغير 🔍-.</li>\n<li><strong>العلاج بالفن:</strong> ارسم بالفرشاة أو الظلال أو الممحاة، واختر القوالب والخلفيات وألوان المزاج، وحوّل الرسمة إلى مجسّم ثلاثي الأبعاد حي، ثم احفظها أو شاركها أو اطبعها، مع تكبير وتصغير 🔍.</li>\n<li><strong>مهارات التوازن:</strong> التوقّف وتهدئة الجسد والوعي والاحتضان والتأريض بالحواس وإعادة صياغة الأفكار مع توجيه صوتي.</li>\n<li><strong>نوبات الهلع:</strong> أدوات فورية وبرنامج بيرغن للتعرّض مع مؤقت وقائمة خطوات ومتابعة الوقاية اليومية. تمارين التعرّض الجسدي بإشراف مختص.</li>\n<li><strong>النوم والأرق:</strong> تنفس 4-7-8 ومسح الجسد ومطر ليلي مع توجيه صوتي.</li>\n<li><strong>تنبيه:</strong> الموقع داعم وليس بديلاً عن العلاج المتخصص. في الخطر الفوري اضغط زر الطوارئ أو اتصل بالطوارئ 112.</li></ul>"},
+          mo: {"compNameLabel": "سمِّ رفيقك", "compNamePh": "اكتب الاسم هنا...", "b4dtChecklistDesc": "نفّذ الخطوات التالية بالترتيب أثناء التمرين لكسر دائرة الخوف:", "gratDesc": "كل يوم، اكتب ثلاثة أشياء جميلة حدثت لك، مهما كانت صغيرة. الامتنان يذكّر القلب بنعم الله.", "gratPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "gratPh2": "٢. شخص أنا ممتن لوجوده...", "gratEmpty": "دفترك فارغ الآن. ابدأ بأول صفحة اليوم.", "gratNeedOne": "اكتب شيئًا واحدًا على الأقل.", "gratDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "artDesc": "اختر أشكال تلوين متعددة ولون أو مشهد خلفية للرسمة، ثم حوّل الرسمة كلها فوراً لصورة ثلاثية الأبعاد حية قابلة للطباعة والنشر.", "colorMoodBadge": "✨ ألوان متناغمة لمزاجك", "lotusStage2": "تتفتح البتلات الوسطى بنعومة.. تنفسك يمنحها الحياة", "moodCalm": "هادئ", "panicBreathDesc": "اضغط ابدأ وتابع الكرة: شهيق ٤ ثوانٍ من الأنف إلى البطن، ثم زفير بطيء ٦ ثوانٍ بلا حبس للنفس.", "btnPanicBreathStart": "ابدأ التنفّس", "panicBreathReady": "جاهز", "panicGroundIntro": "اضغط لبدء رحلة حسّية قصيرة تعيدك للحظة الحالية خطوة بخطوة.", "btnPanicGroundReset": "ابدأ من جديد", "panicGroundDone": "أَحْسَنْتَ! أَعَدْتَ رَبْطَ نَفْسِكَ بِالْحَاضِرِ خُطْوَةً بِخُطْوَةٍ. 🌿", "panicMuscleReady": "اضغط لتبدأ", "btnPanicMuscleStart": "ابدأ ٣ جولات", "panicMuscleTense": "⚡ اِقْبِضْ قَبْضَتَيْكَ بِقُوَّةٍ...", "panicMuscleRelease": "🌊 أَرْخِ يَدَيْكَ تَمَامًا وَاشْعُرْ بِالْفَرْقِ...", "panicMuscleDoneMsg": "رَائِعٌ، انْتَهَتِ الْجَوْلَاتُ الثَّلَاثُ. لَاحِظِ الْفَرْقَ فِي جِسْمِكَ الْآنَ.", "panicJournalPlaceholder": "دوّن هنا ما الذي أتجنّبه، وما الذي أخشى حدوثه...", "breathDesc": "تنفّس مع الإيقاع الهادئ أو شاهد مشهداً طبيعياً حياً مع إمكانية تفعيل أو إلغاء التعليق الصوتي.", "gratNoSel": "حدد صفحة واحدة على الأقل أولاً.", "wtDesc": "اكتب ما في قلبك بحرية، فالكتابة تفرّغ الأفكار وتمنحك وضوحاً وهدوءاً. اختر سؤالاً يساعدك على البدء أو اكتب ما تشاء.", "wtPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "wtPromptLabel": "اختر سؤالاً للبدء (اختياري):", "wtPh": "اكتب هنا بحرية، لا أحد يقرأ سواك...", "wtEmpty": "لا توجد صفحات بعد. ابدأ بأول صفحة.", "wtNeedText": "اكتب شيئاً أولاً.", "wtDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "wtPrompts": ["ما الذي يثقل قلبك الآن؟ اكتبه كما هو دون ترتيب.", "اكتب رسالة لنفسك قبل عام تطمئنه فيها.", "ما الذي تحتاجه اليوم، وما أصغر خطوة تقدر عليها؟", "صف شعورك كأنه طقس: غائم، ممطر، مشمس؟ ولماذا؟", "اكتب عن شيء تغلبتَ عليه سابقاً وما الذي ساعدك."], "guideHtml": "<p>مرحباً بك في «غيمة». دليل سريع لكل الأدوات:</p><ul>\n<li><strong>الشريط العلوي:</strong> بدّل اللغة (العربية، English، Français) والجنس لتتغير كل النصوص تلقائياً، واضغط على اسم الموقع للعودة إلى الرئيسية، وزر 🔇 يوقف كل الأصوات فوراً، وزر الطوارئ للمساعدة العاجلة.</li>\n<li><strong>غيمة:</strong> اكتب أو تحدّث بالميكروفون، واختر الرفيق وأخبره باسمك ومزاجك. اضغط عليه للطبطبة. وضع «التحدث أثناء التنقل» يُبقي الحوار مستمراً.</li>\n<li><strong>دفتر الامتنان:</strong> اكتب ثلاثة أشياء جميلة يومياً، ثم صدّر صفحاتك بصيغة ملف نصي أو مستند للطباعة أو اطبعها (الكل أو المحدد). كل شيء يُحفظ على جهازك فقط.</li>\n<li><strong>العلاج بالكتابة:</strong> اختر سؤالاً أو اكتب بحرية ثم احفظ الصفحة؛ تبقى على جهازك فقط.</li>\n<li><strong>أصوات الطبيعة:</strong> أصوات بلا موسيقى مع التحكم بالمستوى وملف صوتي خاص؛ لكل صوت زر ⏹ لإيقافه.</li>\n<li><strong>حقيبة الأمان:</strong> عدّاد اللحظة، تهدئة صامتة وسط الناس، رسالة لنفسك، وإفراغ الأفكار المتلاشي.</li>\n<li><strong>التنفس والطبيعة:</strong> تنفس التهدئة والمربع مع عدّ صوتي بالثواني، ومشاهد طبيعة حية مع تعليق صوتي اختياري وتكبير 🔍+ وتصغير 🔍-.</li>\n<li><strong>العلاج بالفن:</strong> ارسم بالفرشاة أو الظلال أو الممحاة، واختر القوالب والخلفيات وألوان المزاج، وحوّل الرسمة إلى مجسّم ثلاثي الأبعاد حي، ثم احفظها أو شاركها أو اطبعها، مع تكبير وتصغير 🔍.</li>\n<li><strong>مهارات التوازن:</strong> التوقّف وتهدئة الجسد والوعي والاحتضان والتأريض بالحواس وإعادة صياغة الأفكار مع توجيه صوتي.</li>\n<li><strong>نوبات الهلع:</strong> أدوات فورية وبرنامج بيرغن للتعرّض مع مؤقت وقائمة خطوات ومتابعة الوقاية اليومية. تمارين التعرّض الجسدي بإشراف مختص.</li>\n<li><strong>النوم والأرق:</strong> تنفس 4-7-8 ومسح الجسد ومطر ليلي مع توجيه صوتي.</li>\n<li><strong>تنبيه:</strong> الموقع داعم وليس بديلاً عن العلاج المتخصص. في الخطر الفوري اضغط زر الطوارئ أو اتصل بالطوارئ 112.</li></ul>"},
           navStopAll: "🔇 إيقاف كل الأصوات",
           gratScopeAll: "كل الصفحات",
           gratScopeSel: "الصفحات المحددة",
@@ -3428,10 +3467,11 @@
           natureDesc: "أصوات طبيعية صافية 100% خالية تماماً من الموسيقى — تستمر في الخلفية عند قفل الشاشة.",
           sndMute: "صامت", sndRain: "مطر هادئ", sndOcean: "أمواج البحر", sndForest: "نسيم الغابة", sndBrown: "ضوضاء دافئة", sndStream: "جدول ماء",
           customAudioLabel: "تشغيل ملف صوتي مخصص من جهازك:", noCustomFile: "لا يوجد ملف محدد", btnPickAudio: "اختيار ملف صوتي", btnPlayCustom: "تشغيل / إيقاف",
-          compNori: "غَيْمَةُ النَّجْمَةِ", compNoriRole: "حِضْنٌ دَافِئٌ وَحَكِيمٌ",
-          compMochi: "أَرْنَبُ السَّكِينَةِ", compMochiRole: "رَفِيقُ التَّنَفُّسِ وَالْهُدُوءِ",
-          compPip: "عُصْفُورُ السَّكِينَةِ", compPipRole: "رَفِيقُ الطُّمَأْنِينَةِ وَاللَّطَافَةِ",
-          compMimi: "الْقِطَّةُ مِيمِي", compMimiRole: "رُوحٌ لَطِيفَةٌ وَمُبْدِعَةٌ",
+          compNoriRole: "حِضْنٌ دَافِئٌ وَحَكِيمٌ",
+          compMochiRole: "رَفِيقُ التَّنَفُّسِ وَالْهُدُوءِ",
+          compPipRole: "رَفِيقُ الطُّمَأْنِينَةِ وَاللَّطَافَةِ",
+          compMimiRole: "رُوحٌ لَطِيفَةٌ وَمُبْدِعَةٌ",
+          compNameLabel: "سمّي رفيقك", compNamePh: "اكتبي الاسم هنا...", compNameSave: "حفظ", compNameClear: "مسح الاسم", compNameSaved: "تم الحفظ ✓",
           tabChat: "الرئيسية: رفيقك الذكي", tabNature: "أصوات الطبيعة", tabSafety: "حقيبة الأمان", tabBreath: "التنفس والطبيعة", tabArt: "العلاج بالفن", tabSkills: "مهارات التوازن", tabSleep: "النوم والأرق",
           tabPanic: "💓 نوبات الهلع",
           b4dtChecklistTitle: "✅ قائمة التنفيذ الفوري (تقنية الانغماس LET)",
@@ -3774,10 +3814,11 @@
           natureDesc: "100% pure music-free nature soundscapes — keeps playing in the background when screen locks.",
           sndMute: "Mute", sndRain: "Gentle Rain", sndOcean: "Ocean Waves", sndForest: "Forest Breeze", sndBrown: "Warm Noise", sndStream: "Flowing Stream",
           customAudioLabel: "Play a custom audio file from your device:", noCustomFile: "No file selected", btnPickAudio: "Choose Audio", btnPlayCustom: "Play / Pause",
-          compNori: "Nori Star-Cloud", compNoriRole: "Warm & Wise Embrace",
-          compMochi: "Mochi Bunny", compMochiRole: "Calm Breathing Buddy",
-          compPip: "Pip Pink-Bird", compPipRole: "Gentle Comfort Companion",
-          compMimi: "Mimi the Kitten", compMimiRole: "Gentle Creative Soul",
+          compNoriRole: "Warm & Wise Embrace",
+          compMochiRole: "Calm Breathing Buddy",
+          compPipRole: "Gentle Comfort Companion",
+          compMimiRole: "Gentle Creative Soul",
+          compNameLabel: "Name your companion", compNamePh: "Type a name...", compNameSave: "Save", compNameClear: "Clear name", compNameSaved: "Saved ✓",
           tabChat: "Home: Artificial Intelligence Companion", tabNature: "Nature Sounds", tabSafety: "Safety Kit", tabBreath: "Breath & Nature", tabArt: "Art Therapy", tabSkills: "Balance Skills", tabSleep: "Sleep & Insomnia",
           tabPanic: "💓 Panic Attacks",
           b4dtChecklistTitle: "✅ Action Checklist (Bergen Leaning-In Technique)",
@@ -4117,10 +4158,11 @@
           natureDesc: "Sons naturels 100% sans musique — continuent en arrière-plan lorsque l'écran est verrouillé.",
           sndMute: "Silence", sndRain: "Pluie Douce", sndOcean: "Vagues Océan", sndForest: "Brise Forêt", sndBrown: "Bruit Chaud", sndStream: "Ruisseau",
           customAudioLabel: "Lire un fichier audio de votre appareil :", noCustomFile: "Aucun fichier sélectionné", btnPickAudio: "Choisir Audio", btnPlayCustom: "Lecture / Pause",
-          compNori: "Nuage Étoile", compNoriRole: "Douceur et Sagesse",
-          compMochi: "Lapin Sérénité", compMochiRole: "Guide de Respiration",
-          compPip: "Oisillon Rose", compPipRole: "Compagnon Doux et Apaisant",
-          compMimi: "Mimi le Chaton", compMimiRole: "Âme Douce et Créative",
+          compNoriRole: "Douceur et Sagesse",
+          compMochiRole: "Guide de Respiration",
+          compPipRole: "Compagnon Doux et Apaisant",
+          compMimiRole: "Âme Douce et Créative",
+          compNameLabel: "Nommez votre compagnon", compNamePh: "Écrivez un nom...", compNameSave: "Enregistrer", compNameClear: "Effacer le nom", compNameSaved: "Enregistré ✓",
           tabChat: "Accueil : Compagnon d’intelligence artificielle", tabNature: "Sons de la Nature", tabSafety: "Trousse Sûre", tabBreath: "Respiration", tabArt: "Art-Thérapie", tabSkills: "Équilibre", tabSleep: "Sommeil",
           tabPanic: "💓 Crises de panique",
           b4dtChecklistTitle: "✅ Liste d'action (Technique Leaning-In de Bergen)",
@@ -4784,12 +4826,62 @@
       }, { passive: true });
 
 
-      function getCompName(comp) {
+      const COMP_NAME_KEY = "ghayma_character_names_v1";
+      const COMP_IDS = ["nori", "mochi", "pip", "mimi"];
+      function loadCharacterNames() {
+        try {
+          const v = JSON.parse(safeStore.get(COMP_NAME_KEY, "{}"));
+          const out = {};
+          if (v && typeof v === "object") COMP_IDS.forEach(function (id) {
+            if (typeof v[id] === "string" && v[id].trim()) out[id] = v[id].trim().slice(0, 40);
+          });
+          return out;
+        } catch (e) { return {}; }
+      }
+      function getCompRole(comp) {
         const t = tr();
-        if (comp === "mochi") return t.compMochi;
-        if (comp === "pip") return t.compPip;
-        if (comp === "mimi") return t.compMimi;
-        return t.compNori;
+        if (comp === "mochi") return t.compMochiRole;
+        if (comp === "pip") return t.compPipRole;
+        if (comp === "mimi") return t.compMimiRole;
+        return t.compNoriRole;
+      }
+      function getCompName(comp) {
+        return loadCharacterNames()[comp] || getCompRole(comp);
+      }
+      function renderCharacterNames() {
+        const names = loadCharacterNames();
+        document.querySelectorAll(".comp-card[data-comp]").forEach(function (card) {
+          const comp = card.dataset.comp;
+          const custom = names[comp] || "";
+          const nameEl = card.querySelector("[data-comp-name]");
+          const roleEl = card.querySelector(".comp-card-role");
+          const labelEl = card.querySelector("[data-comp-name-label]");
+          const input = card.querySelector("[data-comp-name-input]");
+          const saveBtn = card.querySelector(".comp-name-save");
+          const clearBtn = card.querySelector(".comp-name-clear");
+          if (nameEl) nameEl.textContent = custom || getCompRole(comp);
+          if (roleEl) { roleEl.textContent = getCompRole(comp); roleEl.style.display = custom ? "" : "none"; }
+          if (labelEl) labelEl.textContent = tg("compNameLabel");
+          if (input) {
+            input.placeholder = tg("compNamePh");
+            input.setAttribute("aria-label", tg("compNameLabel"));
+            if (document.activeElement !== input) input.value = custom;
+          }
+          if (saveBtn) saveBtn.textContent = tg("compNameSave");
+          if (clearBtn) { clearBtn.style.display = custom ? "" : "none"; clearBtn.setAttribute("aria-label", tg("compNameClear")); clearBtn.title = tg("compNameClear"); }
+        });
+        const mainName = document.getElementById("companionNameDisplay");
+        if (mainName) mainName.textContent = getCompName(currentComp);
+        const floatName = document.getElementById("floatingCompName");
+        if (floatName) floatName.textContent = getCompName(currentComp);
+      }
+      function saveCharacterName(comp, value) {
+        if (COMP_IDS.indexOf(comp) === -1) return;
+        const names = loadCharacterNames();
+        const v = String(value || "").trim().slice(0, 40);
+        if (v) names[comp] = v; else delete names[comp];
+        safeStore.set(COMP_NAME_KEY, JSON.stringify(names));
+        renderCharacterNames();
       }
 
 
@@ -8489,7 +8581,7 @@
         updateFullscreenButtonUI(isFs);
 
 
-        document.getElementById("companionNameDisplay").textContent = getCompName(currentComp);
+        renderCharacterNames();
         document.getElementById("companionQuoteDisplay").textContent = personal(g.quoteDefault);
 
 
@@ -8727,6 +8819,18 @@
           else document.getElementById(target.dataset.modal).classList.remove("open");
         } else if (action === "closeBackdrop") {
           if (e.target === target) target.classList.remove("open");
+        } else if (action === "compNameRow") {
+          /* naming box inside the card: do not select/hug while typing */
+        } else if (action === "saveCompName") {
+          const compId = target.dataset.comp;
+          const inp = document.getElementById("compNameInput-" + compId);
+          saveCharacterName(compId, inp ? inp.value : "");
+          if (inp && inp.value.trim()) {
+            target.textContent = tg("compNameSaved");
+            setTimeout(renderCharacterNames, 1200);
+          }
+        } else if (action === "clearCompName") {
+          saveCharacterName(target.dataset.comp, "");
         } else if (action === "selectCompanion") {
           currentComp = target.dataset.comp;
           document.querySelectorAll(".comp-card").forEach(function (c) {
@@ -8735,7 +8839,7 @@
           const svgMarkup = getAvatarSVG(currentComp);
           document.getElementById("avatar3d").innerHTML = getAvatarSVG(currentComp, "main");
           document.getElementById("floatingAvatarSvg").innerHTML = getAvatarSVG(currentComp, "float");
-          document.getElementById("companionNameDisplay").textContent = getCompName(currentComp);
+          renderCharacterNames();
           updatePupilTracking();
           hugCompanion();
         } else if (action === "hugCompanion") {
@@ -8910,6 +9014,11 @@
       document.getElementById("userNameInput").addEventListener("keydown", function (e) {
         if (e.key === "Enter") setUserName(e.target.value, true);
       });
+      document.querySelectorAll("[data-comp-name-input]").forEach(function (inp) {
+        inp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && !e.isComposing) saveCharacterName(inp.dataset.compNameInput, inp.value);
+        });
+      });
 
 
       (function initStarSky() {
@@ -8992,7 +9101,7 @@
 
       const GUIDE_TXT = {
         ar: { searchPh: "ابحثي: مزاج، صوت، هلع، نوم...", clear: "مسح", close: "إغلاق", hint: "اكتبي سؤالك أو كلمة واحدة وستظهر الأقسام المناسبة فورًا.", none: "لا توجد نتيجة مطابقة. جرّبي كلمة أبسط مثل: مزاج، تنفس، صوت، نوم، طوارئ.", sections: [
-          ["☁️ الرفيق في غيمة", "رفيق محادثة صوت ميكروفون اسم شخصية غيمة النجمة أرنب عصفور ميمي", ["اختاري شخصية الرفيق من البطاقات في الصفحة الرئيسية.", "اكتبي اسمك ومزاجك، ثم اكتبي رسالتك أو استخدمي الميكروفون.", "اضغطي على الرفيق للطبطبة، ويمكنك إيقاف الصوت من الشريط العلوي."]],
+          ["☁️ الرفيق في غيمة", "رفيق محادثة صوت ميكروفون اسم شخصية تسمية رفيق غيمة أرنب عصفور قطة", ["اختاري شخصية الرفيق من البطاقات في الصفحة الرئيسية.", "الشخصيات بلا أسماء جاهزة، وصف فقط: سمّي كل رفيق بالاسم الذي تحبينه من الخانة تحت بطاقته، أو اتركيه بوصفه، ويمكنك تغيير الاسم أو مسحه أي وقت.", "اكتبي اسمك ومزاجك، ثم اكتبي رسالتك أو استخدمي الميكروفون.", "اضغطي على الرفيق للطبطبة، ويمكنك إيقاف الصوت من الشريط العلوي."]],
           ["📒 سجل المزاج واليوميات", "مزاج سجل يوميات journal شدة مشاعر غضب توتر قلق حزن نوم طاقة محفز أفكار جسم امتنان", ["افتحي سجل المزاج من زر السجل أو القائمة، وسيفتح صفحة كاملة.", "اختاري المزاج الأساسي، الشدة، الطاقة، النوم، والمشاعر المصاحبة.", "اكتبي المحفز والأفكار وإحساس الجسم وما ساعدك والامتنان، ثم اضغطي حفظ.", "تسجيلاتك محفوظة على جهازك فقط في نفس السجل القديم."]],
           ["📊 رسوم المزاج والفلاتر", "chart رسم بياني pie donut bar نسب مئوية أسبوع شهر ثلاثة شهور مدة مخصصة مزاج معين", ["في قسم رسوم المزاج اختاري آخر أسبوع أو شهر أو 3 شهور أو كل الفترة أو مدة مخصصة.", "اتركي المزاجات دون اختيار لعرض الكل، أو اختاري مزاجًا إلى ثلاثة.", "تتحدث الدائرة والأعمدة والرسم الزمني والنسب فورًا، ويظهر عدد التسجيلات المطابقة وأساس الحساب."]],
           ["🗂️ سجل المزاج الكامل", "history تاريخ كل الأيام تسجيلات حذف طباعة مسح", ["السجل الكامل أسفل الرسوم مجمع بالأيام من الأحدث، ويشمل أول تسجيل.", "اضغطي ✕ لحذف تسجيل واحد، أو طباعة السجل، أو مسح السجل مع تأكيد ثانٍ."]],
@@ -9009,7 +9118,7 @@
           ["🔒 الخصوصية والطوارئ", "خصوصية بيانات محلي طوارئ 112 151 أزمة خطر", ["بيانات المزاج والامتنان والكتابة محفوظة محليًا على جهازك.", "غيمة مساحة دعم وليست بديلًا عن العلاج المتخصص.", "في الخطر الفوري اضغطي زر الطوارئ أو اتصلي برقم الطوارئ المحلي، وفي الكويت 112 وخط الصحة 151."]]
         ]},
         en: { searchPh: "Search: mood, sound, panic, sleep...", clear: "Clear", close: "Close", hint: "Type a question or one word and matching sections appear instantly.", none: "No matching result. Try a simpler word such as mood, breathing, sound, sleep, or emergency.", sections: [
-          ["☁️ Companion in Cloud", "companion chat voice microphone name character cloud rabbit bird mimi", ["Choose a companion card on the home page.", "Enter your name and mood, then type or use the microphone.", "Tap the companion for a gentle pat; stop sound from the top bar."]],
+          ["☁️ Companion in Cloud", "companion chat voice microphone name naming character cloud rabbit bird cat", ["Choose a companion card on the home page.", "Companions have no ready-made names, only a description: name each one whatever you like in the box under its card, or leave the description; you can change or clear the name anytime.", "Enter your name and mood, then type or use the microphone.", "Tap the companion for a gentle pat; stop sound from the top bar."]],
           ["📒 Mood log and journaling", "mood journal intensity feelings anger stress anxiety sadness sleep energy trigger thoughts body gratitude", ["Open the mood log from its button or menu; it opens as a full page.", "Choose the primary mood, intensity, energy, sleep, and accompanying feelings.", "Write the trigger, thoughts, body sensations, what helped, and gratitude, then save.", "Entries stay on your device in the same existing log."]],
           ["📊 Mood charts and filters", "chart pie donut bar percentages week month three months custom period selected mood", ["Choose last week, month, 3 months, all time, or a custom period.", "Leave moods unselected for all, or choose one to three moods.", "Donut, bars, timeline, percentages, matching count, and calculation basis update instantly."]],
           ["🗂️ Full mood history", "history all days entries delete print clear", ["Full history below the charts is grouped by day, newest first, back to the first entry.", "Use ✕ to delete one entry, print the log, or clear it with a second confirmation."]],
@@ -9026,7 +9135,7 @@
           ["🔒 Privacy and emergency", "privacy local data emergency 112 151 crisis danger", ["Mood, gratitude, and writing data are stored locally on your device.", "Cloud is supportive and not a substitute for professional treatment.", "In immediate danger use Emergency or local emergency number; in Kuwait, 112 and health line 151."]]
         ]},
         fr: { searchPh: "Rechercher : humeur, son, panique, sommeil...", clear: "Effacer", close: "Fermer", hint: "Écrivez une question ou un mot et les sections adaptées apparaissent aussitôt.", none: "Aucun résultat. Essayez un mot simple : humeur, respiration, son, sommeil, urgence.", sections: [
-          ["☁️ Compagnon dans Nuage", "compagnon discussion voix micro prénom personnage nuage lapin oiseau mimi", ["Choisissez une carte de compagnon sur l'accueil.", "Indiquez votre prénom et votre humeur, puis écrivez ou utilisez le micro.", "Touchez le compagnon pour un geste doux ; coupez le son depuis la barre supérieure."]],
+          ["☁️ Compagnon dans Nuage", "compagnon discussion voix micro prénom nommer personnage nuage lapin oiseau chat", ["Choisissez une carte de compagnon sur l'accueil.", "Les compagnons n'ont pas de noms tout faits, seulement une description : nommez chacun comme vous voulez dans la case sous sa carte, ou laissez la description ; vous pouvez changer ou effacer le nom à tout moment.", "Indiquez votre prénom et votre humeur, puis écrivez ou utilisez le micro.", "Touchez le compagnon pour un geste doux ; coupez le son depuis la barre supérieure."]],
           ["📒 Journal d'humeur", "humeur journal intensité émotions colère stress anxiété tristesse sommeil énergie déclencheur pensées corps gratitude", ["Ouvrez le journal depuis son bouton ou le menu ; il s'ouvre en pleine page.", "Choisissez l'humeur principale, l'intensité, l'énergie, le sommeil et les émotions associées.", "Notez le déclencheur, les pensées, le corps, ce qui a aidé et la gratitude, puis enregistrez.", "Les entrées restent sur votre appareil dans le journal existant."]],
           ["📊 Graphiques et filtres", "graphique pie donut barres pourcentages semaine mois trois mois période personnalisée humeur choisie", ["Choisissez la dernière semaine, le mois, 3 mois, toute la période ou une période personnalisée.", "Ne sélectionnez rien pour toutes les humeurs, ou choisissez-en une à trois.", "Donut, barres, chronologie, pourcentages, nombre d'entrées et base de calcul se mettent à jour aussitôt."]],
           ["🗂️ Historique complet", "historique tous les jours entrées supprimer imprimer effacer", ["L'historique sous les graphiques est groupé par jour, du plus récent à la première entrée.", "Utilisez ✕ pour supprimer une entrée, imprimer ou effacer avec confirmation."]],
