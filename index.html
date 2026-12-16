@@ -2282,9 +2282,50 @@
     .mood-form-row { display: flex; gap: 8px; margin-top: 8px; }
     .mood-form-row .text-input { flex: 1 1 auto; min-width: 0; }
     #moodCustomEmoji { flex: 0 0 112px; text-align: center; }
+
+    /* ===== FINAL MOOD PAGE FRAME + STICKY BARS ===== */
+    :root{--ghayma-sticky-top:max(12px,env(safe-area-inset-top,0px));--ghayma-header-h:64px;--ghayma-mood-head-h:104px}
+    html,body{overflow-x:clip}
+    html{scroll-padding-top:calc(var(--ghayma-sticky-top) + var(--ghayma-header-h) + var(--ghayma-mood-head-h) + 28px)}
+    /* Brand header sticks on every page; language + gender only on home */
+    .top-header-wrap{position:sticky;top:var(--ghayma-sticky-top);z-index:70;margin-bottom:14px;padding:0 8px 8px;border:1px solid rgba(148,163,184,.22);border-radius:24px;background:linear-gradient(180deg,rgba(10,16,30,.94),rgba(8,12,21,.9));backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);box-shadow:0 16px 38px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05)}
+    .top-header-wrap .header-sub-bar{display:none}
+    body.home-active:not(.mood-open) .top-header-wrap .header-sub-bar{display:flex}
+    body:not(.home-active) .top-header-wrap,body.mood-open .top-header-wrap{padding-bottom:0}
+    .side-menu-btn,.header-sos{z-index:80;top:calc(var(--ghayma-sticky-top) + 6px)}
+    .top-header-wrap .top-header{margin-top:0;height:auto;min-height:56px;padding:6px 104px;align-items:center}
+    @media (max-width:430px){.top-header-wrap .top-header{padding-inline:100px}}
+    /* Mood page: same frame as the other pages (full shell width, card radius/bg) */
+    .mood-page{width:100%;min-width:0}
+    .mood-page.open{display:block}
+    .mood-log-card{width:100%;max-width:none !important;max-height:none !important;overflow:visible !important;margin:0 0 16px;padding:clamp(14px,3.5vw,22px);border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border-soft);box-shadow:var(--shadow-card)}
+    .mood-page-inner{width:100%;max-width:none;min-width:0}
+    .mood-sticky-head{position:sticky;top:calc(var(--ghayma-sticky-top) + var(--ghayma-header-h) + 10px);z-index:65;margin:0 0 16px;padding:12px 14px 10px;border:1px solid rgba(45,212,191,.38);border-radius:18px;background:linear-gradient(135deg,rgba(13,34,44,.97),rgba(15,23,42,.97));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 32px rgba(0,0,0,.4)}
+    .mood-sticky-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .mood-sticky-row h3{color:#5eead4;margin:0;font-size:1.18rem;line-height:1.35;min-width:0}
+    .mood-sticky-row #btnMoodBack{flex:0 0 auto;min-height:42px;padding-inline:18px}
+    .mood-quicknav{display:flex;gap:7px;margin-top:10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+    .mood-quicknav::-webkit-scrollbar{display:none}
+    .mood-quicknav button{appearance:none;flex:0 0 auto;border:1px solid rgba(148,163,184,.32);background:rgba(30,41,59,.82);color:#e2e8f0;border-radius:999px;padding:7px 13px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;touch-action:manipulation;transition:background .18s ease,border-color .18s ease,color .18s ease}
+    .mood-quicknav button:hover{border-color:var(--accent-teal)}
+    .mood-quicknav button.active{background:linear-gradient(135deg,rgba(45,212,191,.32),rgba(139,92,246,.3));border-color:var(--accent-teal);color:#fff}
+    .mood-progress{height:4px;margin-top:9px;border-radius:999px;background:rgba(148,163,184,.22);overflow:hidden}
+    .mood-progress span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#2dd4bf,#8b5cf6,#fbbf24);transition:width .12s linear}
+    .mood-page .mood-section{scroll-margin-top:calc(var(--ghayma-sticky-top) + var(--ghayma-header-h) + var(--ghayma-mood-head-h) + 28px)}
+    .mood-page .mood-today{margin-top:0}
+    @media (max-width:430px){
+      .top-header-wrap{border-radius:20px;padding-inline:6px}
+      .mood-log-card{padding:14px 12px}
+      .mood-sticky-head{padding:10px 11px 9px;border-radius:16px}
+      .mood-sticky-row h3{font-size:1.05rem}
+      .mood-quicknav button{padding:6px 11px;font-size:.76rem}
+    }
+    .mood-quicknav button:focus-visible,.mood-sticky-row #btnMoodBack:focus-visible{outline:3px solid rgba(251,191,36,.85);outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){.mood-progress span,.mood-quicknav button{transition:none}}
+    @media print{.top-header-wrap,.mood-sticky-head{display:none !important}}
   </style>
 </head>
-<body>
+<body class="home-active">
   <canvas id="starSky"></canvas>
   <h1 id="seoH1" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">غيمة — مساحة أمان وهدوء ودعم نفسي مجاني</h1>
   <noscript>
@@ -2345,14 +2386,24 @@
   <div id="moodLogModal" class="mood-page" role="region" aria-labelledby="moodLogTitle">
     <div class="card mood-log-card">
       <div class="mood-page-inner">
-        <div class="fullpage-head">
-          <h3 style="color:#2dd4bf; margin:0;">📒 <span id="moodLogTitle">سجل المزاج</span></h3>
-          <button type="button" class="btn-pill" data-action="closeMoodPage" id="btnMoodBack">↩ رجوع</button>
+        <div class="mood-sticky-head">
+          <div class="mood-sticky-row">
+            <h3>📒 <span id="moodLogTitle">سجل المزاج</span></h3>
+            <button type="button" class="btn-pill" data-action="closeMoodPage" id="btnMoodBack">↩ <span id="moodBackLabel">رجوع</span></button>
+          </div>
+          <nav class="mood-quicknav" id="moodQuickNav" aria-label="Mood log sections">
+            <button type="button" data-action="moodJump" data-target="moodSecRecord" id="moodNavRecord">✍️ تسجيل</button>
+            <button type="button" data-action="moodJump" data-target="moodSecEntries" id="moodNavEntries">📖 دفتري</button>
+            <button type="button" data-action="moodJump" data-target="moodSecCharts" id="moodNavCharts">📊 الرسوم</button>
+            <button type="button" data-action="moodJump" data-target="moodSecReminder" id="moodNavReminder">⏰ التذكير</button>
+            <button type="button" data-action="moodJump" data-target="moodSecPrint" id="moodNavPrint">🖨 الطباعة</button>
+          </nav>
+          <div class="mood-progress" aria-hidden="true"><span id="moodProgressBar"></span></div>
         </div>
         <p class="section-desc" id="moodPrivacy" style="font-size:0.82rem; margin-bottom:8px;"></p>
         <div id="moodFlash" role="status" style="min-height:18px; font-size:0.86rem; font-weight:700;"></div><div class="mood-today" id="moodTodayCard"></div>
 
-        <section class="mood-section" aria-labelledby="moodPickLabel">
+        <section class="mood-section" id="moodSecRecord" aria-labelledby="moodPickLabel">
           <h4 class="mood-step"><span class="mood-step-num">1</span><span id="moodPickLabel">سجّلي شعورًا</span></h4>
           <div class="mood-pills" id="moodPickRow"></div>
           <h4 class="mood-step mood-substep"><span class="mood-step-num">2</span><span id="moodMeasureLabel">قيّمي شعورك</span></h4>
@@ -2388,7 +2439,7 @@
           <button type="button" class="primary-btn" id="btnMoodSave" data-action="saveMoodEntry">💾 حفظ الشعور واليوميات في جدول اليوم</button>
         </section>
 
-        <section class="mood-section" aria-labelledby="moodLogListTitle">
+        <section class="mood-section" id="moodSecEntries" aria-labelledby="moodLogListTitle">
           <h4 class="mood-step"><span class="mood-step-num">4</span><span id="moodLogListTitle">تسجيلاتك</span></h4>
           <p class="section-desc" id="moodHistoryHint"></p>
           <div id="moodStatsRow"></div>
@@ -2401,7 +2452,7 @@
 
         
 
-        <section class="mood-section" aria-labelledby="moodChartsTitle">
+        <section class="mood-section" id="moodSecCharts" aria-labelledby="moodChartsTitle">
           <h4 class="mood-step"><span class="mood-step-num">5</span><span id="moodChartsTitle">رسوم المزاج</span></h4>
           <div class="mood-grid" style="margin-bottom:12px;">
             <div class="mood-field"><label for="moodChartRange" id="moodChartRangeLabel">مدة الرسم</label>
@@ -2426,7 +2477,7 @@
           <div id="moodTimeline"></div>
         </section>
 
-        <section class="mood-section" aria-labelledby="moodReminderTitle">
+        <section class="mood-section" id="moodSecReminder" aria-labelledby="moodReminderTitle">
           <h4 class="mood-step"><span class="mood-step-num">6</span><span id="moodReminderTitle">تذكير يومي</span></h4>
           <div class="reminder-row">
             <label style="display:flex; gap:8px; align-items:center; font-weight:800;"><input type="checkbox" id="moodReminderEnabled" /> <span id="moodReminderEnableLabel">تفعيل التذكير اليومي</span></label>
@@ -2447,7 +2498,7 @@
           <div id="moodCustomList" style="margin-top:8px;"></div>
         </section>
 
-        <section class="mood-section mood-print-final"><h4 class="mood-step"><span class="mood-step-num">8</span><span>الطباعة</span></h4>          <div class="mood-print-box">
+        <section class="mood-section mood-print-final" id="moodSecPrint"><h4 class="mood-step"><span class="mood-step-num">8</span><span>الطباعة</span></h4>          <div class="mood-print-box">
             <h5 id="moodPrintTitle">طباعة السجل</h5>
             <div class="mood-grid">
               <div class="mood-field"><label for="moodPrintFrom" id="moodPrintFromLabel">من تاريخ</label><input type="date" id="moodPrintFrom" class="text-input" /></div>
@@ -8448,17 +8499,51 @@
 
 
       let moodReturnScrollY = 0;
+      function syncStickyHeaderHeights() {
+        const wrap = document.querySelector(".top-header-wrap");
+        const head = document.querySelector(".mood-sticky-head");
+        if (wrap) document.documentElement.style.setProperty("--ghayma-header-h", Math.ceil(wrap.getBoundingClientRect().height) + "px");
+        if (head && document.body.classList.contains("mood-open")) document.documentElement.style.setProperty("--ghayma-mood-head-h", Math.ceil(head.getBoundingClientRect().height) + "px");
+      }
+      function syncHomeChrome() {
+        document.body.classList.toggle("home-active", currentTab === "tabCompanion" && !document.body.classList.contains("mood-open"));
+        requestAnimationFrame(syncStickyHeaderHeights);
+      }
+      function updateMoodStickyUi() {
+        if (!document.body.classList.contains("mood-open")) return;
+        const bar = document.getElementById("moodProgressBar");
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (bar) bar.style.width = Math.min(100, Math.max(0, (window.scrollY / max) * 100)) + "%";
+        const offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ghayma-header-h")) + parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ghayma-mood-head-h")) + 70;
+        let activeId = "moodSecRecord";
+        ["moodSecRecord","moodSecEntries","moodSecCharts","moodSecReminder","moodSecPrint"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= offset) activeId = id;
+        });
+        document.querySelectorAll("#moodQuickNav button").forEach(function (b) { b.classList.toggle("active", b.dataset.target === activeId); });
+      }
+      window.addEventListener("resize", syncStickyHeaderHeights, { passive: true });
+      window.addEventListener("scroll", function () { requestAnimationFrame(updateMoodStickyUi); }, { passive: true });
+      if (window.ResizeObserver) {
+        const stickyRo = new ResizeObserver(syncStickyHeaderHeights);
+        const wrapEl = document.querySelector(".top-header-wrap");
+        const headEl = document.querySelector(".mood-sticky-head");
+        if (wrapEl) stickyRo.observe(wrapEl);
+        if (headEl) stickyRo.observe(headEl);
+      }
       function setMoodPageOpen(open) {
         const page = document.getElementById("moodLogModal");
         if (!page) return;
         if (open && !page.classList.contains("open")) moodReturnScrollY = window.scrollY || 0;
         page.classList.toggle("open", !!open);
         document.body.classList.toggle("mood-open", !!open);
-        if (open) window.scrollTo({ top: 0 });
+        syncHomeChrome();
+        if (open) { window.scrollTo({ top: 0 }); requestAnimationFrame(function(){ syncStickyHeaderHeights(); updateMoodStickyUi(); }); }
       }
       function switchTab(tabId) {
         if (document.body.classList.contains("mood-open")) setMoodPageOpen(false);
         currentTab = tabId;
+        syncHomeChrome();
         document.querySelectorAll(".tab-panel").forEach(function (p) {
           p.classList.toggle("active", p.id === tabId);
         });
@@ -9059,6 +9144,9 @@
       Object.assign(MOOD_TXT.fr,{gridTitle:"Émotions par jour",notebook:"Carnet d'humeur",page:"Page",prev:"Précédent",next:"Suivant",preview:"Aperçu avant impression",docTitle:"Titre du document",printNote:"Note du document",doPrint:"🖨 Imprimer / PDF",closePreview:"Fermer l'aperçu",feelingsCol:"Émotions"});
       Object.assign(MOOD_TXT.ar,{openBook:"📖 افتح دفتري",closeBook:"إغلاق الدفتر",bookName:"اسم دفتري",defaultBook:"دفتر مشاعري",index:"فهرس الأيام",decorate:"🎨 زخرف دفترك",coverColor:"لون الغلاف",pageStyle:"شكل الصفحة",washi:"شريط واشي",fontLbl:"الخط",sizeLbl:"حجم الخط",stickers:"ملصقات — اضغط لإضافتها ثم حرّكها على الصفحة، واضغط ✕ لحذفها",editEntry:"تعديل",saveEdit:"حفظ التعديل",cancel:"إلغاء",edited:"تم تعديل التسجيل ✓",emptyBook:"دفترك جاهز، أول صفحة تنتظر أول شعور تسجّله."});
       Object.assign(MOOD_TXT.en,{openBook:"📖 Open my notebook",closeBook:"Close notebook",bookName:"My notebook name",defaultBook:"My feelings notebook",index:"Day index",decorate:"🎨 Decorate your notebook",coverColor:"Cover colour",pageStyle:"Page style",washi:"Washi tape",fontLbl:"Font",sizeLbl:"Font size",stickers:"Stickers — tap to add, drag on the page, ✕ to remove",editEntry:"Edit",saveEdit:"Save changes",cancel:"Cancel",edited:"Entry updated ✓",emptyBook:"Your notebook is ready; its first page awaits your first feeling."});
+      Object.assign(MOOD_TXT.ar,{back:"رجوع",navRecord:"✍️ تسجيل",navEntries:"📖 دفتري",navCharts:"📊 الرسوم",navReminder:"⏰ التذكير",navPrint:"🖨 الطباعة"});
+      Object.assign(MOOD_TXT.en,{back:"Back",navRecord:"✍️ Log",navEntries:"📖 Notebook",navCharts:"📊 Charts",navReminder:"⏰ Reminder",navPrint:"🖨 Print"});
+      Object.assign(MOOD_TXT.fr,{back:"Retour",navRecord:"✍️ Noter",navEntries:"📖 Carnet",navCharts:"📊 Graphiques",navReminder:"⏰ Rappel",navPrint:"🖨 Imprimer"});
       Object.assign(MOOD_TXT.fr,{openBook:"📖 Ouvrir mon carnet",closeBook:"Fermer le carnet",bookName:"Nom de mon carnet",defaultBook:"Mon carnet d'émotions",index:"Index des jours",decorate:"🎨 Décorer votre carnet",coverColor:"Couleur de couverture",pageStyle:"Style de page",washi:"Ruban washi",fontLbl:"Police",sizeLbl:"Taille",stickers:"Autocollants — touchez pour ajouter, déplacez, ✕ pour retirer",editEntry:"Modifier",saveEdit:"Enregistrer",cancel:"Annuler",edited:"Entrée modifiée ✓",emptyBook:"Votre carnet est prêt ; sa première page attend votre première émotion."});
       let moodDraft = null; let moodBookIdx=0, moodPreviewHtml="", moodBookOpen=false, moodEditId="";
       let moodFeelingDraft = new Set();
@@ -9329,7 +9417,7 @@
       }
       function renderMoodLog() {
         const set = function (id, v, ph) { const el = document.getElementById(id); if (el) { if (ph) el.placeholder = v; else el.textContent = v; } };
-        set("moodLogTitle", mt("title")); set("moodNavLabel", mt("title")); set("moodPickLabel", mt("pick"));
+        set("moodLogTitle", mt("title")); set("moodNavLabel", mt("title")); set("moodBackLabel", mt("back")); set("moodNavRecord", mt("navRecord")); set("moodNavEntries", mt("navEntries")); set("moodNavCharts", mt("navCharts")); set("moodNavReminder", mt("navReminder")); set("moodNavPrint", mt("navPrint")); set("moodPickLabel", mt("pick"));
         set("moodNoteInput", mt("notePh"), true); set("btnMoodSave", mt("save"));
         set("moodCustomTitle", mt("customTitle")); set("moodCustomEmoji", mt("emojiPh"), true);
         set("moodCustomLabel", mt("labelPh"), true); set("btnMoodAddCustom", mt("add"));
@@ -9500,6 +9588,10 @@
         if(box&&page){box.style.display="";page.innerHTML=moodPreviewHtml.replace(/^<!DOCTYPE[^>]*><html[^>]*><head>[\s\S]*?<\/head><body>/,"").replace(/<\/body><\/html>$/,"");box.scrollIntoView({behavior:"smooth"});}
       }
       const MOOD_ACTIONS = {
+        moodJump: function (el) {
+          const target = document.getElementById(el.dataset.target || "");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        },
         closeMoodPage: function(){setMoodPageOpen(false);window.scrollTo({top:moodReturnScrollY,behavior:"smooth"});},
         openMoodLog: function () {
           moodClearArmed = 0;
