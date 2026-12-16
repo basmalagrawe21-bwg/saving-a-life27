@@ -2291,7 +2291,7 @@
     /* Mood page: same frame as the other pages (full shell width, card radius/bg) */
     .mood-page{display:none;width:100%;min-width:0}
     .mood-page.open{display:block}
-    body.mood-open .tab-panel,body.mood-open footer,body.mood-open .sound-bar,body.mood-open #floatingAvatarBox,body.mood-open .floating-companion{display:none !important}
+    body.mood-open .tab-panel,body.mood-open footer,body.mood-open .bottom-sound-bar,body.mood-open #floatingAvatarBox,body.mood-open .floating-companion{display:none !important}
     .mood-log-card{width:100%;max-width:none !important;max-height:none !important;overflow:visible !important;margin:0 0 16px;padding:clamp(14px,3.5vw,22px);border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border-soft);box-shadow:var(--shadow-card)}
     .mood-page .mood-section{scroll-margin-top:calc(var(--ghayma-sticky-top) + var(--ghayma-header-h) + var(--ghayma-mood-head-h) + 28px)}
     @media (max-width:430px){
@@ -2372,7 +2372,7 @@
     .mood-edit-form{display:grid;gap:8px;margin:8px 0;padding:12px;border:1px solid rgba(45,212,191,.4);border-radius:12px;background:rgba(15,23,42,.6)}
     .mood-edit-form label{font-size:.8rem;font-weight:800;color:#a5f3fc;display:grid;gap:4px}
     @media print{.mood-head,.mood-tabs{display:none !important}}
-  body:has(#chatCard.pseudo-fullscreen) .sound-bar,body:has(#floatingSpeechBubble.pseudo-fullscreen) .sound-bar,body:has(#chatCard.pseudo-fullscreen) #floatingAvatarBox,body:has(#chatCard.pseudo-fullscreen) .floating-companion{display:none !important}body:has(.chat-input:focus) .sound-bar,body:has(.floating-chat-input:focus) .sound-bar,body:has(textarea:focus) .sound-bar,body:has(input[type="text"]:focus) .sound-bar{display:none !important}</style>
+  body:has(#chatCard.pseudo-fullscreen) .bottom-sound-bar,body:has(#floatingSpeechBubble.pseudo-fullscreen) .bottom-sound-bar,body:has(#chatCard.pseudo-fullscreen) #floatingAvatarBox,body:has(#chatCard.pseudo-fullscreen) .floating-companion{display:none !important}body:has(.chat-input:focus) .bottom-sound-bar,body:has(.floating-chat-input:focus) .bottom-sound-bar,body:has(textarea:focus) .bottom-sound-bar,body:has(input[type="text"]:focus) .bottom-sound-bar{display:none !important}</style>
 </head>
 <body class="home-active">
   <canvas id="starSky"></canvas>
