@@ -1,5 +1,5 @@
 // Service worker: network-first, offline fallback. Never touches admin, Supabase or cross-origin requests.
-const CACHE = "ghayma-v16";
+const CACHE = "ghayma-v17";
 const SHELL = ["/", "/manifest.webmanifest", "/logo.svg"];
 
 self.addEventListener("install", (e) => {
