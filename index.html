@@ -3353,6 +3353,7 @@
           <button type="button" class="secondary-btn" id="btnGuideClearSearch" data-action="clearGuideSearch">مسح</button>
         </div>
         <p class="section-desc" id="guideSearchHint"></p>
+        <button type="button" class="primary-btn" style="width:100%; margin:8px 0 4px;" data-action="downloadGuidePdf" id="btnGuidePdf">📄 تنزيل الدليل PDF</button>
         <div id="guideBody" style="font-size:0.92rem; color:#cbd5e1; line-height:1.8;"></div>
         <button type="button" class="secondary-btn" style="width:100%; margin-top:16px;" data-action="closeModal" data-modal="guideModal" id="btnGuideClose">إغلاق</button>
       </div>
@@ -8424,7 +8425,7 @@
         document.title = (t.siteTitle || t.brandTitle) + " | " + t.brandSub;
         try { updateSeoMeta(currentLang); } catch (e) {}
         renderGratitude();
-        renderMoodLog();
+        try { renderMoodLog(); } catch (e) { console.error(e); }
         refreshDurationLabels();
         refreshStaticLabels();
         document.getElementById("uiBrandSub").textContent = t.brandSub;
@@ -8815,6 +8816,7 @@
           document.body.classList.toggle("low-stim");
         } else if (action === "openModal") {
           document.getElementById(target.dataset.modal).classList.add("open");
+          if (target.dataset.modal === "guideModal") { try { renderGuide(); } catch (e) { console.error(e); } }
         } else if (action === "closeModal") {
           if (target.dataset.modal === "moodLogModal") setMoodPageOpen(false);
           else document.getElementById(target.dataset.modal).classList.remove("open");
@@ -9101,7 +9103,7 @@
       }
 
       const GUIDE_TXT = {
-        ar: { searchPh: "ابحثي: مزاج، صوت، هلع، نوم...", clear: "مسح", close: "إغلاق", hint: "اكتبي سؤالك أو كلمة واحدة وستظهر الأقسام المناسبة فورًا.", none: "لا توجد نتيجة مطابقة. جرّبي كلمة أبسط مثل: مزاج، تنفس، صوت، نوم، طوارئ.", sections: [
+        ar: { searchPh: "ابحثي: مزاج، صوت، هلع، نوم...", clear: "مسح", close: "إغلاق", pdf: "📄 تنزيل الدليل PDF", pdfTitle: "غيمة — مساحة أمان ودعم نفسي", pdfSub: "دليل الاستخدام الكامل", hint: "اكتبي سؤالك أو كلمة واحدة وستظهر الأقسام المناسبة فورًا.", none: "لا توجد نتيجة مطابقة. جرّبي كلمة أبسط مثل: مزاج، تنفس، صوت، نوم، طوارئ.", sections: [
           ["☁️ الرفيق في غيمة", "رفيق محادثة صوت ميكروفون اسم شخصية تسمية رفيق غيمة أرنب عصفور قطة", ["اختاري شخصية الرفيق من البطاقات في الصفحة الرئيسية.", "الشخصيات بلا أسماء جاهزة، وصف فقط: سمّي كل رفيق بالاسم الذي تحبينه من الخانة تحت بطاقته، أو اتركيه بوصفه، ويمكنك تغيير الاسم أو مسحه أي وقت.", "اكتبي اسمك ومزاجك، ثم اكتبي رسالتك أو استخدمي الميكروفون.", "اضغطي على الرفيق للطبطبة، ويمكنك إيقاف الصوت من الشريط العلوي."]],
           ["📒 سجل المزاج واليوميات", "مزاج سجل يوميات journal شدة مشاعر غضب توتر قلق حزن نوم طاقة محفز أفكار جسم امتنان", ["افتحي سجل المزاج من زر السجل أو القائمة، وسيفتح صفحة كاملة.", "اختاري المزاج الأساسي، الشدة، الطاقة، النوم، والمشاعر المصاحبة.", "اكتبي المحفز والأفكار وإحساس الجسم وما ساعدك والامتنان، ثم اضغطي حفظ.", "تسجيلاتك محفوظة على جهازك فقط في نفس السجل القديم."]],
           ["📊 رسوم المزاج والفلاتر", "chart رسم بياني pie donut bar نسب مئوية أسبوع شهر ثلاثة شهور مدة مخصصة مزاج معين", ["في قسم رسوم المزاج اختاري آخر أسبوع أو شهر أو 3 شهور أو كل الفترة أو مدة مخصصة.", "اتركي المزاجات دون اختيار لعرض الكل، أو اختاري مزاجًا إلى ثلاثة.", "تتحدث الدائرة والأعمدة والرسم الزمني والنسب فورًا، ويظهر عدد التسجيلات المطابقة وأساس الحساب."]],
@@ -9116,9 +9118,13 @@
           ["🌙 النوم والأرق", "نوم أرق 4-7-8 مسح جسم مطر ليلي", ["جرّبي تنفس 4-7-8، مسح الجسم، والمطر الليلي مع توجيه صوتي.", "يمكن إيقاف الصوت أو التمرين في أي وقت."]],
           ["✍️ الامتنان والعلاج بالكتابة", "امتنان كتابة دفتر تصدير طباعة", ["اكتبي ثلاثة أشياء جميلة يوميًا في دفتر الامتنان واحفظيها على جهازك.", "في العلاج بالكتابة اختاري محفزًا أو اكتبي بحرية ثم احفظي أو صدّري أو اطبعي."]],
           ["🌐 اللغة والتثبيت", "لغة عربي english français تثبيت تطبيق هاتف pwa", ["بدّلي العربية أو English أو Français من الشريط العلوي، وتتغير النصوص والاتجاه.", "للتثبيت: من Safari اختاري إضافة إلى الشاشة الرئيسية، ومن Chrome اختاري تثبيت التطبيق."]],
+          ["📑 تبويبات سجل المزاج الأربعة", "تبويبات تسجيل بطاقة المتابعة الرسوم المزيد سجل مزاج", ["تسجيل: اختاري الشعور وقيّميه واحفظي، ثم أضيفي التفاصيل واحفظي مرة أخرى.", "بطاقة المتابعة: جدول يومي وتقويم وملخص أسبوعي، واضغطي أي يوم أو خانة لعرض تسجيلاته وتعديلها أو حذفها.", "الرسوم: نسب مئوية ورسوم بيانية بفلاتر المدة والمشاعر.", "المزيد: التذكير اليومي، شعور مخصص، تصدير CSV، المسح، والطباعة في النهاية."]],
+          ["🗓️ بطاقة المتابعة والطباعة", "بطاقة متابعة جدول تقويم ملخص أسبوعي طباعة pdf معاينة تكبير", ["بطاقة المتابعة تعرض كل يوم ومشاعره مرتبة، مع بحث وتقويم وملخص أسبوعي.", "للطباعة: من تبويب المزيد اختاري من تاريخ إلى تاريخ أو كل السجل، عدّلي العنوان والملاحظة والأعمدة الظاهرة في المعاينة، كبّري المعاينة أو صغّريها، ثم اطبعي أو احفظي PDF."]],
+          ["🆘 زر الطوارئ SOS", "طوارئ sos مساعدة عاجلة خطر أزمة اتصال 112 151", ["زر الطوارئ الأحمر في أعلى الصفحة يفتح أرقام وخطوات المساعدة العاجلة.", "في الخطر الفوري اتصلي برقم الطوارئ المحلي، وفي الكويت 112 وخط الصحة 151.", "غيمة دعم ورفقة، وليست بديلًا عن المساعدة العاجلة أو العلاج المتخصص."]],
+          ["👩👨 اللغة والنوع", "لغة نوع أنثى ذكر عربي انجليزي فرنسي ترجمة", ["شريطا اللغة والنوع في الصفحة الرئيسية فقط، واختيارك يغيّر كل نصوص الموقع وصيغة المخاطبة فورًا.", "اللغات: العربية وEnglish وFrançais."]],
           ["🔒 الخصوصية والطوارئ", "خصوصية بيانات محلي طوارئ 112 151 أزمة خطر", ["بيانات المزاج والامتنان والكتابة محفوظة محليًا على جهازك.", "غيمة مساحة دعم وليست بديلًا عن العلاج المتخصص.", "في الخطر الفوري اضغطي زر الطوارئ أو اتصلي برقم الطوارئ المحلي، وفي الكويت 112 وخط الصحة 151."]]
         ]},
-        en: { searchPh: "Search: mood, sound, panic, sleep...", clear: "Clear", close: "Close", hint: "Type a question or one word and matching sections appear instantly.", none: "No matching result. Try a simpler word such as mood, breathing, sound, sleep, or emergency.", sections: [
+        en: { searchPh: "Search: mood, sound, panic, sleep...", clear: "Clear", close: "Close", pdf: "📄 Download guide PDF", pdfTitle: "Cloud — A space of safety and emotional support", pdfSub: "Complete user guide", hint: "Type a question or one word and matching sections appear instantly.", none: "No matching result. Try a simpler word such as mood, breathing, sound, sleep, or emergency.", sections: [
           ["☁️ Companion in Cloud", "companion chat voice microphone name naming character cloud rabbit bird cat", ["Choose a companion card on the home page.", "Companions have no ready-made names, only a description: name each one whatever you like in the box under its card, or leave the description; you can change or clear the name anytime.", "Enter your name and mood, then type or use the microphone.", "Tap the companion for a gentle pat; stop sound from the top bar."]],
           ["📒 Mood log and journaling", "mood journal intensity feelings anger stress anxiety sadness sleep energy trigger thoughts body gratitude", ["Open the mood log from its button or menu; it opens as a full page.", "Choose the primary mood, intensity, energy, sleep, and accompanying feelings.", "Write the trigger, thoughts, body sensations, what helped, and gratitude, then save.", "Entries stay on your device in the same existing log."]],
           ["📊 Mood charts and filters", "chart pie donut bar percentages week month three months custom period selected mood", ["Choose last week, month, 3 months, all time, or a custom period.", "Leave moods unselected for all, or choose one to three moods.", "Donut, bars, timeline, percentages, matching count, and calculation basis update instantly."]],
@@ -9133,9 +9139,13 @@
           ["🌙 Sleep and insomnia", "sleep insomnia 4-7-8 body scan night rain", ["Try 4-7-8 breathing, body scan, and night rain with voice guidance.", "Stop sound or exercise at any time."]],
           ["✍️ Gratitude and writing therapy", "gratitude writing journal export print", ["Write three good things daily; they stay on your device.", "Choose a writing prompt or write freely, then save, export, or print."]],
           ["🌐 Language and install", "language arabic english french install app phone pwa", ["Switch Arabic, English, or Français in the top bar; text and direction update.", "Install from Safari via Add to Home Screen or Chrome via Install App."]],
+          ["📑 The four mood-log tabs", "tabs record tracking card charts more mood log", ["Record: choose and rate a feeling and save, then add details and save again.", "Tracking card: daily table, calendar and weekly summary; tap a day or cell to view, edit or delete entries.", "Charts: percentages and charts with period and feeling filters.", "More: daily reminder, custom feeling, CSV export, clearing, and printing last."]],
+          ["🗓️ Tracking card and printing", "tracking card table calendar weekly summary print pdf preview zoom", ["The tracking card shows each day and its feelings in order, with search, calendar and weekly summary.", "To print: in More, choose a from-to range or the whole log, edit title, note and visible columns in the preview, zoom it, then print or save as PDF."]],
+          ["🆘 Emergency SOS button", "emergency sos urgent help danger crisis call 112 151", ["The red Emergency button at the top opens urgent-help numbers and steps.", "In immediate danger call your local emergency number; in Kuwait, 112 and health line 151.", "Cloud is support and companionship, not a substitute for urgent help or professional care."]],
+          ["👩👨 Language and gender", "language gender female male arabic english french", ["Language and gender bars are on the home page only; your choice updates all site text and forms of address instantly.", "Languages: العربية, English and Français."]],
           ["🔒 Privacy and emergency", "privacy local data emergency 112 151 crisis danger", ["Mood, gratitude, and writing data are stored locally on your device.", "Cloud is supportive and not a substitute for professional treatment.", "In immediate danger use Emergency or local emergency number; in Kuwait, 112 and health line 151."]]
         ]},
-        fr: { searchPh: "Rechercher : humeur, son, panique, sommeil...", clear: "Effacer", close: "Fermer", hint: "Écrivez une question ou un mot et les sections adaptées apparaissent aussitôt.", none: "Aucun résultat. Essayez un mot simple : humeur, respiration, son, sommeil, urgence.", sections: [
+        fr: { searchPh: "Rechercher : humeur, son, panique, sommeil...", clear: "Effacer", close: "Fermer", pdf: "📄 Télécharger le guide PDF", pdfTitle: "Nuage — Un espace de sécurité et de soutien psychologique", pdfSub: "Guide d'utilisation complet", hint: "Écrivez une question ou un mot et les sections adaptées apparaissent aussitôt.", none: "Aucun résultat. Essayez un mot simple : humeur, respiration, son, sommeil, urgence.", sections: [
           ["☁️ Compagnon dans Nuage", "compagnon discussion voix micro prénom nommer personnage nuage lapin oiseau chat", ["Choisissez une carte de compagnon sur l'accueil.", "Les compagnons n'ont pas de noms tout faits, seulement une description : nommez chacun comme vous voulez dans la case sous sa carte, ou laissez la description ; vous pouvez changer ou effacer le nom à tout moment.", "Indiquez votre prénom et votre humeur, puis écrivez ou utilisez le micro.", "Touchez le compagnon pour un geste doux ; coupez le son depuis la barre supérieure."]],
           ["📒 Journal d'humeur", "humeur journal intensité émotions colère stress anxiété tristesse sommeil énergie déclencheur pensées corps gratitude", ["Ouvrez le journal depuis son bouton ou le menu ; il s'ouvre en pleine page.", "Choisissez l'humeur principale, l'intensité, l'énergie, le sommeil et les émotions associées.", "Notez le déclencheur, les pensées, le corps, ce qui a aidé et la gratitude, puis enregistrez.", "Les entrées restent sur votre appareil dans le journal existant."]],
           ["📊 Graphiques et filtres", "graphique pie donut barres pourcentages semaine mois trois mois période personnalisée humeur choisie", ["Choisissez la dernière semaine, le mois, 3 mois, toute la période ou une période personnalisée.", "Ne sélectionnez rien pour toutes les humeurs, ou choisissez-en une à trois.", "Donut, barres, chronologie, pourcentages, nombre d'entrées et base de calcul se mettent à jour aussitôt."]],
@@ -9150,12 +9160,16 @@
           ["🌙 Sommeil et insomnie", "sommeil insomnie 4-7-8 scan corporel pluie nocturne", ["Essayez la respiration 4-7-8, le scan corporel et la pluie nocturne guidée.", "Arrêtez le son ou l'exercice à tout moment."]],
           ["✍️ Gratitude et écriture", "gratitude écriture journal exporter imprimer", ["Notez trois belles choses chaque jour ; elles restent sur votre appareil.", "Choisissez une amorce ou écrivez librement, puis enregistrez, exportez ou imprimez."]],
           ["🌐 Langue et installation", "langue arabe english français installer application téléphone pwa", ["Changez العربية, English ou Français dans la barre supérieure.", "Installez depuis Safari via Ajouter à l'écran d'accueil ou Chrome via Installer l'application."]],
+          ["📑 Les quatre onglets du journal", "onglets enregistrer carte suivi graphiques plus humeur", ["Enregistrer : choisissez et évaluez une émotion, enregistrez, puis ajoutez les détails.", "Carte de suivi : tableau quotidien, calendrier et résumé hebdomadaire ; touchez un jour pour voir, modifier ou supprimer.", "Graphiques : pourcentages avec filtres de période et d'émotions.", "Plus : rappel quotidien, émotion personnalisée, export CSV, effacement, et impression en dernier."]],
+          ["🗓️ Carte de suivi et impression", "carte suivi tableau calendrier résumé impression pdf aperçu zoom", ["La carte de suivi montre chaque jour et ses émotions, avec recherche, calendrier et résumé hebdomadaire.", "Pour imprimer : dans Plus, choisissez une période ou tout le journal, modifiez titre, note et colonnes dans l'aperçu, zoomez, puis imprimez ou enregistrez en PDF."]],
+          ["🆘 Bouton Urgence SOS", "urgence sos aide danger crise appeler 112 151", ["Le bouton rouge Urgence en haut ouvre les numéros et étapes d'aide urgente.", "En danger immédiat, appelez le numéro d'urgence local ; au Koweït, 112 et ligne santé 151.", "Nuage est un soutien, pas un substitut à l'aide urgente ou aux soins professionnels."]],
+          ["👩👨 Langue et genre", "langue genre femme homme arabe anglais français", ["Les barres langue et genre sont sur l'accueil uniquement ; votre choix met à jour tous les textes aussitôt.", "Langues : العربية, English et Français."]],
           ["🔒 Confidentialité et urgence", "confidentialité données locales urgence 112 151 crise danger", ["Humeur, gratitude et écriture sont stockées localement sur votre appareil.", "Nuage soutient sans remplacer un traitement professionnel.", "En danger immédiat, utilisez Urgence ou le numéro local ; au Koweït, 112 et ligne santé 151."]]
         ]}
       };
       function guideLang() { return currentLang.startsWith("ar") ? "ar" : (currentLang === "fr" ? "fr" : "en"); }
       function normalizeGuideText(v) {
-        return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+        return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[؟?!.,،؛:()«»]/g, " ");
       }
       function renderGuide() {
         const lang = guideLang(), g = GUIDE_TXT[lang];
@@ -9165,17 +9179,28 @@
         if (input) { input.placeholder = g.searchPh; input.setAttribute("aria-label", g.searchPh); }
         const clearBtn = document.getElementById("btnGuideClearSearch");
         if (clearBtn) clearBtn.textContent = g.clear;
+        const pdfBtn = document.getElementById("btnGuidePdf");
+        if (pdfBtn && g.pdf) pdfBtn.textContent = g.pdf;
         const closeBtn = document.getElementById("btnGuideClose");
         if (closeBtn) closeBtn.textContent = g.close;
         const hint = document.getElementById("guideSearchHint");
         if (hint) hint.textContent = g.hint;
+        const SYN = {"ازاي":"كيف","إزاي":"كيف","عايز":"","عايزه":"","عايزة":"","ابغى":"","ابي":"","بدي":"","مشاعر":"مزاج","شعور":"مزاج","احساس":"مزاج","إحساس":"مزاج","صوتيات":"صوت","اصوات":"صوت","أصوات":"صوت","موسيقى":"صوت","ارق":"نوم","أرق":"نوم","قلقان":"قلق","خايف":"خوف","خايفه":"خوف","طباعه":"طباعة","اطبع":"طباعة","برنت":"طباعة","تنزيل":"تصدير","تحميل":"تصدير","منبه":"تذكير","اشعار":"إشعار","شخصيات":"رفيق","شخصيه":"رفيق","اسماء":"تسمية","رسم":"فن","تلوين":"فن","كتابة":"كتابة","دفتر":"امتنان","طوارئ":"طوارئ","خطر":"طوارئ","لغه":"لغة","انجليزي":"english","فرنساوي":"français","فرنسي":"français"};
+        const STOP = {"كيف":1,"ما":1,"هو":1,"هي":1,"في":1,"من":1,"الى":1,"إلى":1,"على":1,"عن":1,"ان":1,"أن":1,"اعمل":1,"أعمل":1,"استخدم":1,"أستخدم":1,"يستخدم":1,"طريقة":1,"طريقه":1,"ايه":1,"إيه":1,"ليه":1,"فين":1,"امتى":1,"متى":1,"هل":1,"the":1,"how":1,"what":1,"to":1,"use":1,"using":1,"do":1,"i":1,"comment":1,"utiliser":1};
         const q = normalizeGuideText(input ? input.value : "").trim();
-        const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-        const shown = g.sections.filter(function (sec) {
-          if (!terms.length) return true;
-          const hay = normalizeGuideText(sec[0] + " " + sec[1] + " " + sec[2].join(" "));
-          return terms.every(function (term) { return hay.indexOf(term) !== -1; });
-        });
+        let terms = q ? q.split(/\s+/).filter(Boolean).map(function(w){ return SYN[w] !== undefined ? SYN[w] : w; }).filter(function(w){ return w && !STOP[w]; }) : [];
+        if (q && !terms.length) terms = q.split(/\s+/).filter(Boolean);
+        let shown = g.sections;
+        if (terms.length) {
+          const scored = g.sections.map(function (sec) {
+            const hay = normalizeGuideText(sec[0] + " " + sec[1] + " " + sec[2].join(" "));
+            let score = 0;
+            terms.forEach(function (term) { if (hay.indexOf(term) !== -1) score++; });
+            return { sec: sec, score: score };
+          }).filter(function (x) { return x.score > 0; });
+          const maxScore = scored.reduce(function (m, x) { return Math.max(m, x.score); }, 0);
+          shown = scored.filter(function (x) { return x.score >= Math.max(1, maxScore - 1); }).sort(function(a,b){return b.score-a.score;}).map(function (x) { return x.sec; });
+        }
         body.innerHTML = shown.length ? shown.map(function (sec) {
           return '<section class="guide-section"><h4>' + escHtml(sec[0]) + "</h4><ol>" + sec[2].map(function (step) { return "<li>" + escHtml(step) + "</li>"; }).join("") + "</ol></section>";
         }).join("") : '<p class="section-desc">' + escHtml(g.none) + "</p>";
@@ -9185,6 +9210,24 @@
         }
       }
 
+      function downloadGuidePdf() {
+        const lang = guideLang(), g = GUIDE_TXT[lang];
+        const dir = lang === "ar" ? "rtl" : "ltr";
+        const secs = g.sections.map(function (sec) {
+          return "<section><h2>" + escHtml(sec[0]) + "</h2><ol>" + sec[2].map(function (step) { return "<li>" + escHtml(step) + "</li>"; }).join("") + "</ol></section>";
+        }).join("");
+        const html = "<!DOCTYPE html><html lang=\"" + lang + "\" dir=\"" + dir + "\"><head><meta charset=\"UTF-8\"><title>" + escHtml(g.pdfTitle || "Guide") + "</title>" +
+          "<style>@page{size:A4;margin:16mm}body{font-family:Tahoma,Arial,sans-serif;color:#111;line-height:1.8;margin:0}header{text-align:center;border-bottom:3px solid #14b8a6;padding-bottom:12px;margin-bottom:18px}h1{margin:0;font-size:26px;color:#0f766e}.sub{color:#444;font-size:15px}section{page-break-inside:avoid;margin:0 0 16px;border:1px solid #ccfbf1;border-radius:12px;padding:12px 16px}h2{margin:0 0 6px;font-size:18px;color:#0f766e}ol{margin:0;padding-inline-start:22px}footer{text-align:center;color:#666;font-size:13px;margin-top:20px}</style></head><body>" +
+          "<header><h1>☁️ " + escHtml(g.pdfTitle || "") + "</h1><div class=\"sub\">" + escHtml(g.pdfSub || "") + " — saving-a-life.space</div></header>" + secs +
+          "<footer>© Basmala Garawy 2026</footer><script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script></body></html>";
+        const w = window.open("", "_blank");
+        if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "ghayma-guide.html";
+        document.body.appendChild(a); a.click(); a.remove();
+      }
       /* ===== MOOD LOG (journal, custom moods, printing) ===== */
       const MOOD_LOG_KEY = "saving_mood_log_v1";
       const MOOD_CUSTOM_KEY = "saving_mood_custom_v1";
@@ -9799,6 +9842,7 @@
           moodDraft = moodDraft === el.dataset.mood ? null : el.dataset.mood;
           renderMoodLog();
         },
+        downloadGuidePdf: function () { downloadGuidePdf(); },
         clearGuideSearch: function () {
           const input = document.getElementById("guideSearchInput");
           if (input) { input.value = ""; input.focus(); }
