@@ -2282,8 +2282,9 @@
     .top-header-wrap .top-header{margin-top:0;height:auto;min-height:56px;padding:6px 104px;align-items:center}
     @media (max-width:430px){.top-header-wrap .top-header{padding-inline:100px}}
     /* Mood page: same frame as the other pages (full shell width, card radius/bg) */
-    .mood-page{width:100%;min-width:0}
+    .mood-page{display:none;width:100%;min-width:0}
     .mood-page.open{display:block}
+    body.mood-open .tab-panel,body.mood-open footer,body.mood-open .sound-bar,body.mood-open #floatingAvatarBox,body.mood-open .floating-companion{display:none !important}
     .mood-log-card{width:100%;max-width:none !important;max-height:none !important;overflow:visible !important;margin:0 0 16px;padding:clamp(14px,3.5vw,22px);border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border-soft);box-shadow:var(--shadow-card)}
     .mood-page .mood-section{scroll-margin-top:calc(var(--ghayma-sticky-top) + var(--ghayma-header-h) + var(--ghayma-mood-head-h) + 28px)}
     @media (max-width:430px){
