@@ -9,10 +9,18 @@
   "orientation": "portrait",
   "lang": "ar",
   "dir": "rtl",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
-  "categories": ["health", "lifestyle"],
+  "background_color": "#7dd3fc",
+  "theme_color": "#38bdf8",
+  "categories": [
+    "health",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
