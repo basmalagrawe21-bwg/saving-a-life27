@@ -2291,6 +2291,13 @@
       .top-header-wrap{border-radius:20px;padding-inline:6px}
       .mood-log-card{padding:14px 12px}
     }
+
+    /* Fixed top bar: logo/name + language + gender + hamburger + SOS always visible */
+    .app-shell{padding-top:calc(var(--ghayma-header-h) + 26px)}
+    .top-header-wrap{position:fixed;top:var(--ghayma-sticky-top);left:50%;transform:translateX(-50%);width:min(792px,calc(100% - 28px));z-index:90}
+    .top-header-wrap .top-header{position:relative}
+    .top-header-wrap .side-menu-btn{position:absolute;top:6px;inset-inline-start:6px;z-index:95}
+    .top-header-wrap .header-sos{position:absolute;top:6px;inset-inline-end:6px;z-index:95;margin:0}
     /* ===== NOTION-STYLE DAILY TRACKING CARD + ZOOM ===== */
     .mood-zoom{display:flex;align-items:center;gap:4px;flex:0 0 auto}
     .mood-zoom button{appearance:none;border:1px solid rgba(148,163,184,.4);background:rgba(30,41,59,.85);color:#e2e8f0;border-radius:10px;min-width:38px;height:38px;font:inherit;font-weight:900;cursor:pointer;touch-action:manipulation}
