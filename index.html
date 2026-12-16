@@ -8613,6 +8613,7 @@
 
 
       let moodReturnScrollY = 0;
+      (function(){var w=document.querySelector(".top-header-wrap");if(w&&w.parentElement!==document.body)document.body.appendChild(w);})();
       function syncStickyHeaderHeights() {
         const wrap = document.querySelector(".top-header-wrap");
         if (wrap) document.documentElement.style.setProperty("--ghayma-header-h", Math.ceil(wrap.getBoundingClientRect().height) + "px");
