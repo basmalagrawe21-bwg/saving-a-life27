@@ -5040,7 +5040,6 @@
         }
         if (currentSoundType !== "none" && !isAudioPaused) {
           try { natureAudioEl.pause(); } catch (e) {}
-          if (audioCtx) audioCtx.suspend().catch(function () {});
           isAudioPaused = true;
           updateAudioStatusUI("⏸️ " + currentMediaTitle, false);
           setMediaSession(currentMediaTitle, "paused");
@@ -5057,8 +5056,6 @@
           return;
         }
         if (currentSoundType !== "none" && isAudioPaused) {
-          const ctx = ensureAudioContext();
-          if (ctx) ctx.resume().catch(function () {});
           natureAudioEl.play().catch(function () {});
           isAudioPaused = false;
           updateAudioStatusUI("🎧 " + currentMediaTitle, true);
@@ -5177,7 +5174,64 @@
       }
 
 
-      function playNatureSound(type) {
+      const natureLoopCache = {};
+      function encodeWav(buffer) {
+        const samples = buffer.getChannelData(0);
+        const bytes = 44 + samples.length * 2;
+        const ab = new ArrayBuffer(bytes);
+        const v = new DataView(ab);
+        function wstr(off, str) { for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); }
+        wstr(0, "RIFF"); v.setUint32(4, bytes - 8, true); wstr(8, "WAVEfmt ");
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, buffer.sampleRate, true); v.setUint32(28, buffer.sampleRate * 2, true);
+        v.setUint16(32, 2, true); v.setUint16(34, 16, true); wstr(36, "data");
+        v.setUint32(40, samples.length * 2, true);
+        for (let i = 0; i < samples.length; i++) {
+          const x = Math.max(-1, Math.min(1, samples[i]));
+          v.setInt16(44 + i * 2, x < 0 ? x * 32768 : x * 32767, true);
+        }
+        return new Blob([ab], { type: "audio/wav" });
+      }
+      async function renderNatureLoop(type) {
+        if (natureLoopCache[type]) return natureLoopCache[type];
+        const rate = 22050;
+        const seconds = 16;
+        const off = new OfflineAudioContext(1, rate * seconds, rate);
+        const src = off.createBufferSource();
+        src.loop = true;
+        const filter = off.createBiquadFilter();
+        const nodeGain = off.createGain();
+        if (type === "rain") {
+          src.buffer = createNoiseBuffer(off, "pink");
+          filter.type = "bandpass"; filter.frequency.value = 950; filter.Q.value = 0.65; nodeGain.gain.value = 0.95;
+        } else if (type === "ocean") {
+          src.buffer = createNoiseBuffer(off, "brown");
+          filter.type = "lowpass"; filter.frequency.value = 420; nodeGain.gain.value = 0.75;
+          const lfo = off.createOscillator(); const lg = off.createGain();
+          lfo.frequency.value = 0.125; lg.gain.value = 0.35;
+          lfo.connect(lg); lg.connect(nodeGain.gain); lfo.start();
+        } else if (type === "forest") {
+          src.buffer = createNoiseBuffer(off, "pink");
+          filter.type = "bandpass"; filter.frequency.value = 540; filter.Q.value = 1.1; nodeGain.gain.value = 0.85;
+          const lfo = off.createOscillator(); const lg = off.createGain();
+          lfo.frequency.value = 0.1875; lg.gain.value = 190;
+          lfo.connect(lg); lg.connect(filter.frequency); lfo.start();
+        } else if (type === "brown") {
+          src.buffer = createNoiseBuffer(off, "brown");
+          filter.type = "lowpass"; filter.frequency.value = 320; nodeGain.gain.value = 1.0;
+        } else {
+          src.buffer = createNoiseBuffer(off, "white");
+          filter.type = "bandpass"; filter.frequency.value = 1350; filter.Q.value = 1.35; nodeGain.gain.value = 0.55;
+        }
+        const out = off.createGain(); out.gain.value = 0.9;
+        src.connect(filter); filter.connect(nodeGain); nodeGain.connect(out); out.connect(off.destination);
+        src.start();
+        const rendered = await off.startRendering();
+        const url = URL.createObjectURL(encodeWav(rendered));
+        natureLoopCache[type] = url;
+        return url;
+      }
+      async function playNatureSound(type) {
         currentSoundType = type;
         isAudioPaused = false;
         document.querySelectorAll(".sound-btn").forEach(function (b) {
@@ -5194,49 +5248,25 @@
           if (!isCustomPlaying) setMediaSession(currentMediaTitle, "none");
           return;
         }
-        const ctx = ensureAudioContext();
-        if (!ctx) return;
-        const src = ctx.createBufferSource();
-        src.loop = true;
-        const filter = ctx.createBiquadFilter();
-        const nodeGain = ctx.createGain();
-        if (type === "rain") {
-          src.buffer = createNoiseBuffer(ctx, "pink");
-          filter.type = "bandpass"; filter.frequency.value = 950; filter.Q.value = 0.65; nodeGain.gain.value = 0.95;
-        } else if (type === "ocean") {
-          src.buffer = createNoiseBuffer(ctx, "brown");
-          filter.type = "lowpass"; filter.frequency.value = 420; nodeGain.gain.value = 0.75;
-          const lfo = ctx.createOscillator();
-          const lfoGain = ctx.createGain();
-          lfo.frequency.value = 0.11; lfoGain.gain.value = 0.35;
-          lfo.connect(lfoGain); lfoGain.connect(nodeGain.gain); lfo.start();
-          activeSoundNodes.push(lfo, lfoGain);
-        } else if (type === "forest") {
-          src.buffer = createNoiseBuffer(ctx, "pink");
-          filter.type = "bandpass"; filter.frequency.value = 540; filter.Q.value = 1.1; nodeGain.gain.value = 0.85;
-          const lfo = ctx.createOscillator();
-          const lfoGain = ctx.createGain();
-          lfo.frequency.value = 0.16; lfoGain.gain.value = 190;
-          lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
-          activeSoundNodes.push(lfo, lfoGain);
-        } else if (type === "brown") {
-          src.buffer = createNoiseBuffer(ctx, "brown");
-          filter.type = "lowpass"; filter.frequency.value = 320; nodeGain.gain.value = 1.0;
-        } else if (type === "stream") {
-          src.buffer = createNoiseBuffer(ctx, "white");
-          filter.type = "bandpass"; filter.frequency.value = 1350; filter.Q.value = 1.35; nodeGain.gain.value = 0.55;
-        }
-        src.connect(filter);
-        filter.connect(nodeGain);
-        nodeGain.connect(masterGain);
-        src.start();
-        activeSoundNodes.push(src, filter, nodeGain);
         const t = tr();
         const names = { rain: t.sndRain, ocean: t.sndOcean, forest: t.sndForest, brown: t.sndBrown, stream: t.sndStream };
         const soundName = names[type] || type;
-        natureAudioEl.play().catch(function () {});
+        try {
+          const url = await renderNatureLoop(type);
+          if (currentSoundType !== type) return;
+          natureAudioEl.srcObject = null;
+          if (natureAudioEl.src !== url) natureAudioEl.src = url;
+          natureAudioEl.loop = true;
+          natureAudioEl.volume = (parseInt(document.getElementById("volumeSlider").value, 10) || 55) / 100;
+          await natureAudioEl.play();
+        } catch (e) {}
         updateAudioStatusUI("🎧 " + soundName, true);
         setMediaSession(soundName, "playing");
+        try {
+          if ("mediaSession" in navigator && navigator.mediaSession.setPositionState) {
+            navigator.mediaSession.setPositionState({ duration: 16, playbackRate: 1, position: natureAudioEl.currentTime || 0 });
+          }
+        } catch (e) {}
       }
 
 
@@ -5277,6 +5307,7 @@
         const val = parseInt(e.target.value, 10) || 0;
         document.getElementById("volumeVal").textContent = val + "%";
         customAudioEl.volume = val / 100;
+        natureAudioEl.volume = val / 100;
         if (masterGain && audioCtx) {
           masterGain.gain.setValueAtTime((val / 100) * 0.45, audioCtx.currentTime);
         }
