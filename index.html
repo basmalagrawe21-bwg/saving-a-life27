@@ -2945,7 +2945,6 @@
           <div class="interactive-step-box" id="stopStepDisplay">التوقّف — توقّفي تماماً عن الحركة أو الرد لمدة 3 ثوانٍ.</div>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
             <button type="button" class="primary-btn" data-action="nextStopStep">⏭️ <span data-t="btnNextStep">الخطوة التالية</span></button>
-            <button type="button" class="secondary-btn" data-action="guideSkill" data-skill="stop">🔊 <span data-t="btnGuide">توجيه صوتي</span></button>
           </div>
         </div>
         <!-- TIPP SKILL -->
@@ -2955,7 +2954,6 @@
           <div class="interactive-step-box" id="tippStepDisplay">الحرارة — اغسلي وجهكِ بماء بارد 15 ثانية لتفعيل منعكس الغوص وتهدئة النبض.</div>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
             <button type="button" class="primary-btn" data-action="nextTippStep">⏭️ <span data-t="btnNextStep">الخطوة التالية</span></button>
-            <button type="button" class="secondary-btn" data-action="guideSkill" data-skill="tipp">🔊 <span data-t="btnGuide">توجيه صوتي</span></button>
           </div>
         </div>
         <!-- AWARE TECHNIQUE -->
@@ -2965,26 +2963,22 @@
           <div class="interactive-step-box" id="awareStepDisplay">A — لاحظي القلق وتقبّلي وجوده كموجة عابرة دون مقاومته.</div>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
             <button type="button" class="primary-btn" data-action="nextAwareStep">⏭️ <span data-t="btnNextStep">الخطوة التالية</span></button>
-            <button type="button" class="secondary-btn" data-action="guideSkill" data-skill="aware">🔊 <span data-t="btnGuide">توجيه صوتي</span></button>
           </div>
         </div>
         <!-- BUTTERFLY HUG -->
         <div class="skill-box">
           <h4>🦋 <span data-t="skButterfly">الاحتضان المتبادل</span></h4>
           <p id="uiSkButterflyDesc">ضعي يديكِ بشكل متقاطع على كتفيكِ وربّتي بلطف وببطء يميناً ويساراً مع تنفس عميق.</p>
-          <button type="button" class="primary-btn" data-action="guideSkill" data-skill="butterfly">🔊 <span data-t="btnGuide">توجيه صوتي</span></button>
         </div>
         <!-- 5-4-3-2-1 -->
         <div class="skill-box">
           <h4>🖐️ <span data-t="sk54321">تأريض الحواس الخمس (5-4-3-2-1)</span></h4>
           <p id="uiSk54321Desc">سمّي 5 أشياء ترينها، 4 تلمسينها، 3 تسمعينها، 2 تشمينها، وشيئاً واحداً تشعرين بالامتنان له.</p>
-          <button type="button" class="primary-btn" data-action="guideSkill" data-skill="ground5">🔊 <span data-t="btnGuide">توجيه صوتي</span></button>
         </div>
         <!-- REFRAME -->
         <div class="skill-box">
           <h4>🌱 <span data-t="skReframe">إعادة صياغة الفكرة بلطف</span></h4>
           <p id="uiSkReframeDesc">بدلاً من «يجب أن أنجز كل شيء الآن»، قولي: «أستطيع البدء بخطوة صغيرة واحدة فقط اليوم».</p>
-          <button type="button" class="primary-btn" data-action="guideSkill" data-skill="reframe">🔊 <span data-t="btnGuide">توجيه صوتي</span></button>
         </div>
       </div>
     </section>
@@ -3084,7 +3078,6 @@
             </button>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="secondary-btn" data-action="guideB4dtChecklist">🔊 <span data-t="btnGuide">توجيه صوتي</span></button>
             <button type="button" class="secondary-btn" data-action="resetB4dtChecklist">🔄 <span data-t="btnPanicGroundReset">ابدئي من جديد</span></button>
           </div>
         </div>
@@ -7921,9 +7914,7 @@
       function stopBtn(attrs) { return '<button type="button" class="secondary-btn ind-stop" title="Stop" ' + attrs + '>⏹</button>'; }
       function addIndividualStopButtons() {
         const map = [
-          ['[data-action="guideSkill"]', 'data-action="stopSpeech"'],
           ['[data-action="readCalmLetter"]', 'data-action="stopSpeech"'],
-          ['[data-action="guideB4dtChecklist"]', 'data-action="stopSpeech"'],
           ['[data-action="nextSilentGrounding"]', 'data-action="stopSpeech"'],
           ['[data-action="nextStopStep"]', 'data-action="stopSpeech"'],
           ['[data-action="nextTippStep"]', 'data-action="stopSpeech"'],
