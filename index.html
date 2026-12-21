@@ -8312,8 +8312,8 @@
       const WT_STICKERS = ["☁️","⭐","💗","🌸","🌙","🦋","🌿","🌈","🐱","📖","☀️","🍓","🕊️","🌷","✨","🧸","🍋","🐰","💜","🌻"];
       const WT_SEPS = { flourish: "✦ ❦ ✦", sepHearts: "💗 ✦ 💗 ✦ 💗", sepFlowers: "🌸 ✦ 🌷 ✦ 🌸", sepClouds: "☁️ ✦ ☁️ ✦ ☁️", sepStars: "⭐ ✦ 🌙 ✦ ⭐" };
       function wtSepHtml(o) {
-        const g = WT_SEPS[o.deco]; if (!g) return '<div style="height:' + (o.fs * (o.lh || 1.9)) + 'pt"></div>';
-        return '<div class="wt-sep" style="height:' + (o.fs * (o.lh || 1.9)) + 'pt;line-height:' + (o.fs * (o.lh || 1.9)) + 'pt;color:' + o.accent + '"><span class="wt-sep-line"></span><span class="wt-sep-glyph">' + g + '</span><span class="wt-sep-line"></span></div>';
+        const g = WT_SEPS[o.deco]; if (!g) return "";
+        return '<div class="wt-sep" style="height:0;line-height:1;color:' + o.accent + '"><span class="wt-sep-line"></span><span class="wt-sep-glyph" style="font-size:11pt;background:' + o.paper + ';padding:0 2mm">' + g + '</span><span class="wt-sep-line"></span></div>';
       }
       function wtFont(o) {
         if (o.font === "serif") return "Georgia,'Times New Roman','Amiri',serif";
@@ -9471,6 +9471,9 @@
       Object.assign(MOOD_TXT.ar,{tabRecord:"✍️ تسجيل",tabCard:"📅 بطاقة المتابعة",tabCharts:"📊 الرسوم",tabMore:"⚙️ المزيد",dateLbl:"التاريخ",timeLbl:"الوقت",saveFirst:"💾 حفظ هذا الشعور",saveSecond:"💾 حفظ الشعور والتفاصيل",exportTitle:"تصدير",csv:"⬇️ تصدير CSV",delEntryShort:"حذف"});
       Object.assign(MOOD_TXT.en,{tabRecord:"✍️ Log",tabCard:"📅 Tracking card",tabCharts:"📊 Charts",tabMore:"⚙️ More",dateLbl:"Date",timeLbl:"Time",saveFirst:"💾 Save this feeling",saveSecond:"💾 Save feeling & details",exportTitle:"Export",csv:"⬇️ Export CSV",delEntryShort:"Delete"});
       Object.assign(MOOD_TXT.fr,{tabRecord:"✍️ Noter",tabCard:"📅 Carte de suivi",tabCharts:"📊 Graphiques",tabMore:"⚙️ Plus",dateLbl:"Date",timeLbl:"Heure",saveFirst:"💾 Enregistrer cette émotion",saveSecond:"💾 Enregistrer émotion et détails",exportTitle:"Export",csv:"⬇️ Exporter CSV",delEntryShort:"Supprimer"});
+      Object.assign(MOOD_TXT.ar,{decorate:"🎨 تزيين الدفتر",coverColor:"لون الغلاف",pageStyle:"شكل الصفحة",washi:"شريط الزخرفة",fontLbl:"الخط",sizeLbl:"حجم الخط",stickers:"الملصقات"});
+      Object.assign(MOOD_TXT.en,{decorate:"🎨 Decorate the journal",coverColor:"Cover colour",pageStyle:"Page style",washi:"Washi tape",fontLbl:"Font",sizeLbl:"Font size",stickers:"Stickers"});
+      Object.assign(MOOD_TXT.fr,{decorate:"🎨 Décorer le journal",coverColor:"Couleur de couverture",pageStyle:"Style de page",washi:"Ruban décoratif",fontLbl:"Police",sizeLbl:"Taille de police",stickers:"Autocollants"});
       let moodTab="record";
       let notionView="table", notionQuery="", notionMonth=null, notionDetailKey="";
       const MOOD_ZOOM_KEY="ghayma_mood_zoom_v1";
@@ -9600,7 +9603,7 @@
       let moodFlashTimer = 0;
       let moodHighlightId = "";
       function mlang() { return currentLang.startsWith("ar") ? "ar" : (currentLang === "fr" ? "fr" : "en"); }
-      function mt(k) { return MOOD_TXT[mlang()][k]; }
+      function mt(k) { return MOOD_TXT[mlang()][k] || MOOD_TXT.ar[k] || k; }
       function loadMoodArr(key) {
         try { const a = JSON.parse(safeStore.get(key, "[]")); return Array.isArray(a) ? a : []; } catch (e) { return []; }
       }
