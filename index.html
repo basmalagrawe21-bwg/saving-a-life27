@@ -8179,10 +8179,40 @@
         renderWriting();
         flashWt(tg("wtSaved"), "#34d399");
       }
+      function ghaymaConfirm(message, onYes) {
+        var old = document.getElementById("ghaymaConfirmBox");
+        if (old) old.remove();
+        var L = currentLang === "en" ? { yes: "Yes, delete", no: "Cancel" } : currentLang === "fr" ? { yes: "Oui, supprimer", no: "Annuler" } : { yes: "نعم، احذفي", no: "إلغاء" };
+        var box = document.createElement("div");
+        box.id = "ghaymaConfirmBox";
+        box.setAttribute("role", "alertdialog");
+        box.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.72);padding:20px;";
+        var card = document.createElement("div");
+        card.style.cssText = "background:#0f172a;color:#f8fafc;border:1px solid #2dd4bf;border-radius:16px;padding:22px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);";
+        var msg = document.createElement("p");
+        msg.textContent = message;
+        msg.style.cssText = "margin:0 0 18px;font-size:1.05rem;line-height:1.7;";
+        var row = document.createElement("div");
+        row.style.cssText = "display:flex;gap:10px;justify-content:center;flex-wrap:wrap;";
+        var yes = document.createElement("button");
+        yes.type = "button"; yes.textContent = "🗑 " + L.yes;
+        yes.style.cssText = "background:#dc2626;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;cursor:pointer;";
+        var no = document.createElement("button");
+        no.type = "button"; no.textContent = L.no;
+        no.style.cssText = "background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:999px;padding:11px 22px;cursor:pointer;";
+        yes.addEventListener("click", function () { box.remove(); onYes(); });
+        no.addEventListener("click", function () { box.remove(); });
+        box.addEventListener("click", function (e) { if (e.target === box) box.remove(); });
+        row.appendChild(yes); row.appendChild(no);
+        card.appendChild(msg); card.appendChild(row); box.appendChild(card);
+        document.body.appendChild(box);
+        yes.focus();
+      }
       function deleteWriting(id) {
-        if (!window.confirm(tg("wtDeleteConfirm") || "?")) return;
-        safeStore.set(WT_KEY, JSON.stringify(loadWriting().filter(function (e) { return e.id !== id; })));
-        renderWriting();
+        ghaymaConfirm(tg("wtDeleteConfirm") || "?", function () {
+          safeStore.set(WT_KEY, JSON.stringify(loadWriting().filter(function (e) { return String(e.id) !== String(id); })));
+          renderWriting();
+        });
       }
       /* ===== WRITING THERAPY: inline edit, select / group / delete, print studio ===== */
       const WT_PK = "saving_wt_print_v1";
@@ -8267,9 +8297,11 @@
       function wtDelSel() {
         const ids = wtSelIds();
         if (!ids.length) { flashWt(WT("needSel"), "#fca5a5"); return; }
-        if (!window.confirm(WT("delAsk"))) return;
-        ids.forEach(function (i) { wtSel.delete(i); });
-        wtSaveEntries(loadWriting().filter(function (e) { return ids.indexOf(e.id) === -1; }));
+        ghaymaConfirm(WT("delAsk"), function () {
+          ids.forEach(function (i) { wtSel.delete(i); });
+          var idStrs = ids.map(String);
+          wtSaveEntries(loadWriting().filter(function (e) { return idStrs.indexOf(String(e.id)) === -1; }));
+        });
       }
       /* ---- print studio ---- */
       function wtOpts() {
