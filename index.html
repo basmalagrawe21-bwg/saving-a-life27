@@ -8138,7 +8138,7 @@
           bg: "الخلفية", deco: "الزخرفة", paper: "لون الورق", accent: "لون الزخرفة", fs: "حجم الخط", cover: "عنوان الغلاف",
           bgs: { none: "سادة", lines: "أسطر", dots: "نقاط", grid: "مربعات", gradient: "تدرّج ناعم", waves: "أمواج", stars: "نجوم وهلال", bokeh: "دوائر ضوئية" },
           dcs: { none: "بدون", border: "إطار", double: "إطار مزدوج", dashed: "إطار منقّط", corners: "زوايا مزخرفة", flourish: "فاصل زخرفي" },
-          doPrint: "🖨 طباعة", close: "إغلاق", pages: "عدد الصفحات", empty: "لا توجد صفحات للطباعة.",
+          doPrint: "🖨 طباعة", close: "إغلاق", full: "⛶ ملء الشاشة", decor: "🎨 تزيين", pages: "عدد الصفحات", empty: "لا توجد صفحات للطباعة.",
           hint: "للطباعة على الوجهين: اختاري الطباعة على الوجهين مع القلب على الحافة القصيرة، ثم اطوي الأوراق معاً." },
         en: { selAll: "☑ Select all", group: "📁 Group selected", ungroup: "📂 Ungroup", delSel: "🗑 Delete selected", print: "📖 Booklet / Print",
           edit: "Edit", save: "Save edit", needSel: "Select at least one page.", groupAsk: "Group name:", delAsk: "Delete the selected pages?",
@@ -8147,7 +8147,7 @@
           bg: "Background", deco: "Decoration", paper: "Paper color", accent: "Accent color", fs: "Font size", cover: "Cover title",
           bgs: { none: "Plain", lines: "Lines", dots: "Dots", grid: "Grid", gradient: "Soft gradient", waves: "Waves", stars: "Stars & moon", bokeh: "Soft circles" },
           dcs: { none: "None", border: "Frame", double: "Double frame", dashed: "Dashed frame", corners: "Ornate corners", flourish: "Flourish divider" },
-          doPrint: "🖨 Print", close: "Close", pages: "Pages", empty: "No pages to print.",
+          doPrint: "🖨 Print", close: "Close", full: "⛶ Full screen", decor: "🎨 Decorate", pages: "Pages", empty: "No pages to print.",
           hint: "For double-sided printing: choose two-sided with flip on the short edge, then fold the sheets together." },
         fr: { selAll: "☑ Tout sélectionner", group: "📁 Grouper la sélection", ungroup: "📂 Dégrouper", delSel: "🗑 Supprimer la sélection", print: "📖 Livret / Imprimer",
           edit: "Modifier", save: "Enregistrer", needSel: "Sélectionnez au moins une page.", groupAsk: "Nom du groupe :", delAsk: "Supprimer les pages sélectionnées ?",
@@ -8156,7 +8156,7 @@
           bg: "Arrière-plan", deco: "Décoration", paper: "Couleur du papier", accent: "Couleur d'accent", fs: "Taille du texte", cover: "Titre de couverture",
           bgs: { none: "Uni", lines: "Lignes", dots: "Points", grid: "Quadrillage", gradient: "Dégradé doux", waves: "Vagues", stars: "Étoiles et lune", bokeh: "Cercles doux" },
           dcs: { none: "Aucune", border: "Cadre", double: "Double cadre", dashed: "Cadre pointillé", corners: "Coins ornés", flourish: "Séparateur orné" },
-          doPrint: "🖨 Imprimer", close: "Fermer", pages: "Pages", empty: "Aucune page à imprimer.",
+          doPrint: "🖨 Imprimer", close: "Fermer", full: "⛶ Plein écran", decor: "🎨 Décorer", pages: "Pages", empty: "Aucune page à imprimer.",
           hint: "Pour l'impression recto verso : choisissez recto verso avec retournement sur le bord court, puis pliez les feuilles ensemble." }
       };
       function WT(k) { const c = currentLang === "en" ? "en" : currentLang === "fr" ? "fr" : "ar"; return WTX[c][k]; }
@@ -8253,7 +8253,10 @@
       function wtDateShort(e) { try { return new Date(e.date).toLocaleDateString(tr().speech, { day: "numeric", month: "long", year: "numeric" }); } catch (x) { return e.date; } }
       function wtHead(e, o, first) {
         if (!first) return "";
-        return '<div style="font-size:.78em;color:' + o.accent + ';margin-bottom:3mm;line-height:1.5"><div>' + escHtml(fmtEntryDate(e)) + (e.group ? " · 📁 " + escHtml(e.group) : "") + '</div>' + (e.prompt ? '<div style="opacity:.85">' + escHtml(e.prompt) + '</div>' : "") + '</div>';
+        return '<div class="wt-entry-head" style="font-size:.78em;color:' + o.accent + ';line-height:2.436"><div>' + escHtml(fmtEntryDate(e)) + (e.group ? " · 📁 " + escHtml(e.group) : "") + '</div>' + (e.prompt ? '<div style="opacity:.85">' + escHtml(e.prompt) + '</div>' : "") + '</div>';
+      }
+      function wtBlockHtml(b, o, sep) {
+        return (sep ? '<div style="height:' + (o.fs * 1.9) + 'pt"></div>' : "") + wtHead(b.e, o, b.first) + '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + escHtml(b.txt) + '</div>';
       }
       function wtPrintEntries(o) {
         const all = loadWriting().slice().reverse();
@@ -8268,29 +8271,40 @@
         box.appendChild(inner);
         document.body.appendChild(box);
         const pages = [{ t: "c" }];
+        let blocks = [];
+        const fits = function (cand) {
+          inner.innerHTML = cand.map(function (b, i) { return wtBlockHtml(b, o, i > 0 && b.first); }).join("");
+          return inner.offsetHeight <= box.clientHeight;
+        };
         try {
           entries.forEach(function (e) {
             let rest = String(e.text || "").replace(/\r/g, "");
             let first = true;
-            const fits = function (txt) {
-              inner.innerHTML = wtHead(e, o, first) + '<div style="white-space:pre-wrap;overflow-wrap:anywhere"></div>';
-              inner.lastChild.textContent = txt;
-              return inner.offsetHeight <= box.clientHeight;
-            };
+            if (!rest.trim()) rest = "";
             do {
-              let n = rest.length;
-              if (!fits(rest)) {
-                let lo = 0, hi = rest.length;
-                while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (fits(rest.slice(0, mid))) lo = mid; else hi = mid - 1; }
-                n = Math.max(1, lo);
+              const cand = blocks.concat([{ e: e, txt: rest, first: first }]);
+              if (fits(cand)) { blocks = cand; rest = ""; break; }
+              let lo = 0, hi = rest.length;
+              while (lo < hi) {
+                const mid = Math.ceil((lo + hi) / 2);
+                if (fits(blocks.concat([{ e: e, txt: rest.slice(0, mid), first: first }]))) lo = mid; else hi = mid - 1;
+              }
+              let n = lo;
+              if (n <= 0) {
+                if (blocks.length) { pages.push({ t: "f", blocks: blocks }); blocks = []; continue; }
+                n = Math.max(1, rest.indexOf("\n") > 0 ? rest.indexOf("\n") : rest.length);
+              }
+              if (n < rest.length) {
                 const cut = Math.max(rest.lastIndexOf("\n", n), rest.lastIndexOf(" ", n));
                 if (cut > n * 0.6) n = cut;
               }
-              pages.push({ t: "e", e: e, txt: rest.slice(0, n).replace(/\s+$/, ""), first: first });
+              blocks = blocks.concat([{ e: e, txt: rest.slice(0, n).replace(/\s+$/, ""), first: first }]);
+              pages.push({ t: "f", blocks: blocks }); blocks = [];
               rest = rest.slice(n).replace(/^\s+/, "");
               first = false;
-            } while (rest.length);
+            } while (rest.length || first);
           });
+          if (blocks.length) pages.push({ t: "f", blocks: blocks });
         } finally { document.body.removeChild(box); }
         return pages;
       }
@@ -8299,6 +8313,8 @@
         let c = "";
         if (p.t === "c") {
           c = '<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6mm"><div style="width:34mm;height:34mm">' + wtLogo("c" + i) + '</div><div style="font-size:' + (o.fs * 2.1) + 'pt;font-weight:700;color:' + a + ';line-height:1.3">' + escHtml(o.title || tg("wtTitle") || "") + '</div><div style="font-size:' + (o.fs * 0.85) + 'pt;opacity:.7">' + escHtml(o.range || "") + '</div></div>';
+        } else if (p.t === "f") {
+          c = p.blocks.map(function (b, j) { return wtBlockHtml(b, o, j > 0 && b.first); }).join("");
         } else if (p.t === "e") {
           c = wtHead(p.e, o, p.first) + '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + escHtml(p.txt) + '</div>';
         }
@@ -8320,8 +8336,8 @@
         const cs = "stroke=\"" + a + "\"";
         const corner = wtSvgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><path d="M2 28V8Q2 2 8 2H28" fill="none" ' + cs + ' stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="8" r="1.8" fill="' + a + '"/></svg>');
         const css = "@page{size:" + (bk ? "A4 landscape" : "148.5mm 210mm") + ";margin:0}*{box-sizing:border-box;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
-          "body{font-family:" + ff + ";color:#1f2937;background:#334155}.w{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}" +
-          ".pg{width:148.5mm;height:210mm;position:relative;overflow:hidden;direction:" + dir + ";" + wtBgCss(o) + "}.sheet{display:flex;direction:ltr;width:297mm;height:210mm;overflow:hidden}" +
+          "body{font-family:" + ff + ";color:#1f2937;background:#1e293b}.w{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 0 14px}" +
+          ".pg{width:148.5mm;height:210mm;position:relative;overflow:hidden;border-radius:3mm 6mm 6mm 3mm;direction:" + dir + ";" + wtBgCss(o) + "}.pg::before{content:'';position:absolute;top:0;bottom:0;inset-inline-start:0;width:9mm;background:linear-gradient(to " + (dir === "rtl" ? "left" : "right") + ",rgba(0,0,0,.18),rgba(0,0,0,0));pointer-events:none;z-index:2}.sheet{display:flex;direction:ltr;width:297mm;height:210mm;overflow:hidden}" +
           ".bd{position:absolute;left:14mm;right:14mm;top:20mm;height:172mm;overflow:hidden;font-size:" + o.fs + "pt;line-height:1.9}" +
           ".hdr{position:absolute;top:9mm;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:2mm;font-size:8pt;font-weight:700;color:" + a + "}.lg{display:inline-block;width:7mm;height:7mm}.lg svg{display:block}" +
           ".ft{position:absolute;bottom:8.5mm;left:0;right:0;text-align:center;font-size:8pt;color:" + a + "}" +
@@ -8331,7 +8347,7 @@
           "@media screen{.w{zoom:var(--z,1)}.pg{box-shadow:0 4px 18px #0008}.sheet .pg{box-shadow:none}.sheet{box-shadow:0 4px 18px #0008}}" +
           "@media print{body{background:none}.w{display:block;padding:0}.pg,.sheet{break-after:page;page-break-after:always}.w>:last-child{break-after:auto;page-break-after:auto}}";
         const need = bk ? 1123 : 562;
-        return '<!DOCTYPE html><html lang="' + document.documentElement.lang + '" dir="' + dir + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escHtml(o.title || tg("wtTitle") || "") + '</title><style>' + css + '</style></head><body><div class="w">' + body + '</div><script>function z(){document.documentElement.style.setProperty("--z",Math.min(1,(innerWidth-24)/' + need + '))}onload=z;onresize=z;<\/script></body></html>';
+        return '<!DOCTYPE html><html lang="' + document.documentElement.lang + '" dir="' + dir + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escHtml(o.title || tg("wtTitle") || "") + '</title><style>' + css + '</style></head><body><div class="w">' + body + '</div><script>function z(){document.documentElement.style.setProperty("--z",Math.min(1,innerWidth/' + need + '))}onload=z;onresize=z;<\/script></body></html>';
       }
       function wtRefresh() {
         const m = document.getElementById("wtPrintModal");
@@ -8365,7 +8381,7 @@
         if (!document.getElementById("wtPrintCss")) {
           const st = document.createElement("style");
           st.id = "wtPrintCss";
-          st.textContent = "#wtPrintModal{position:fixed;inset:0;z-index:2147483000;background:#080c15;color:#f1f5f9;display:flex;flex-direction:column}#wtPrintModal .wtp-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #2dd4bf55;background:#0f172a}#wtPrintModal .wtp-bar b{flex:1}#wtPrintModal .wtp-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:8px 10px;max-height:24vh;overflow:auto;background:#0b1120}#wtPrintModal label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:#94a3b8}#wtPrintModal select,#wtPrintModal input{padding:7px 8px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font:inherit}#wtPrintModal input[type=color]{padding:2px;height:36px}#wtPrintModal iframe{flex:1;width:100%;border:0;background:#334155}#wtPrintModal .wtp-note{padding:4px 10px;font-size:.78rem;color:#5eead4}";
+          st.textContent = "#wtPrintModal{position:fixed;inset:0;z-index:2147483000;background:#080c15;color:#f1f5f9;display:flex;flex-direction:column}#wtPrintModal .wtp-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #2dd4bf55;background:#0f172a}#wtPrintModal .wtp-bar b{flex:1}#wtPrintModal .wtp-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:8px 10px;max-height:24vh;overflow:auto;background:#0b1120}#wtPrintModal label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:#94a3b8}#wtPrintModal select,#wtPrintModal input{padding:7px 8px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font:inherit}#wtPrintModal input[type=color]{padding:2px;height:36px}#wtPrintModal iframe{flex:1;width:100%;border:0;background:#1e293b}#wtPrintModal.wtp-hide-ctl .wtp-ctl,#wtPrintModal.wtp-hide-ctl .wtp-note{display:none}#wtPrintModal:fullscreen{width:100%;height:100%}#wtPrintModal .wtp-bar button{white-space:nowrap;padding:8px 10px}#wtPrintModal .wtp-note{padding:4px 10px;font-size:.78rem;color:#5eead4}";
           document.head.appendChild(st);
         }
         const o = wtOpts(), entries = loadWriting();
@@ -8393,6 +8409,8 @@
         m.addEventListener("change", wtSched);
         m.addEventListener("click", function (e) {
           if (e.target.closest("#wtpPrint")) wtPrintGo();
+          else if (e.target.closest("#wtpDecor")) m.classList.toggle("wtp-hide-ctl");
+          else if (e.target.closest("#wtpFull")) { if (document.fullscreenElement) document.exitFullscreen(); else if (m.requestFullscreen) m.requestFullscreen(); }
           else if (e.target.closest("#wtpClose")) wtPrintClose();
         });
         wtRefresh();
