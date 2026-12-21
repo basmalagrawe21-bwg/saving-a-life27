@@ -3158,6 +3158,17 @@
       <div class="chip-row" id="wtPromptRow"></div>
       <div class="grat-form">
         <textarea id="wtInput" class="textarea-input" rows="6" maxlength="5000" data-t-ph="wtPh"></textarea>
+        <div id="wtPenPanel" style="margin-top:8px;border:1px solid #2dd4bf55;border-radius:14px;padding:8px;background:#0b1120">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
+            <b style="color:#5eead4;font-size:.85rem">🖊️ الكتابة بالقلم</b>
+            <input type="color" id="wtPenColor" value="#0f766e" title="لون القلم" style="width:42px;height:34px;padding:2px;border-radius:8px">
+            <label style="font-size:.75rem;color:#94a3b8">سمك القلم <input type="range" id="wtPenSize" min="1" max="14" step="1" value="3" style="vertical-align:middle"></label>
+            <button type="button" class="secondary-btn" id="wtPenEraser">🧽 ممحاة</button>
+            <button type="button" class="secondary-btn" id="wtPenUndo">↩ تراجع</button>
+            <button type="button" class="secondary-btn" id="wtPenClear">🗑 مسح الكل</button>
+          </div>
+          <canvas id="wtPenCanvas" width="1000" height="560" style="width:100%;height:260px;display:block;background:#fffdf7;border-radius:10px;touch-action:none;cursor:crosshair"></canvas>
+        </div>
         <div class="grat-actions">
           <button type="button" class="primary-btn" data-action="saveWriting" data-t="wtSave"></button>
           <span id="wtSavedMsg" role="status" class="grat-saved"></span>
@@ -8027,7 +8038,7 @@
       function renderWriting() {
         const list = document.getElementById("wtList");
         if (!list) return;
-        wtToolsRender(); renderWtNotebook();
+        wtToolsRender(); renderWtNotebook(); wtPenInit();
         list.replaceChildren();
         const entries = loadWriting();
         if (!entries.length) {
@@ -8090,12 +8101,13 @@
           tx.className = "wt-tx";
           tx.textContent = entry.text;
           li.appendChild(tx);
+          if (entry.drawing) { const im = document.createElement("img"); im.src = entry.drawing; im.alt = ""; im.style.cssText = "display:block;width:100%;max-height:320px;object-fit:contain;background:#fff;border-radius:10px;margin-top:6px;"; li.appendChild(im); }
           list.appendChild(li);
         });
       }
       function renderWtNotebook(){const w=document.getElementById("wtNotebook");if(!w)return;const es=loadWriting();if(!es.length){w.innerHTML="";return;}wtBookIdx=Math.max(0,Math.min(wtBookIdx,es.length-1));const e=es[wtBookIdx];const d=journalDecor();const L=currentLang==="en"?{b:"Writing notebook",p:"Page",pr:"Previous",n:"Next",e:"Edit",d:"Delete",v:"Preview / Print",ix:"Page index"}:currentLang==="fr"?{b:"Carnet d'écriture",p:"Page",pr:"Précédent",n:"Suivant",e:"Modifier",d:"Supprimer",v:"Aperçu / Imprimer",ix:"Index des pages"}:{b:"دفتر العلاج الكتابي",p:"صفحة",pr:"السابق",n:"التالي",e:"تعديل",d:"حذف",v:"معاينة / طباعة",ix:"فهرس الصفحات"};
         const idx=es.map(function(x,i){return '<button type="button" class="secondary-btn" data-action="wtBookGo" data-idx="'+i+'"'+(i===wtBookIdx?' style="outline:2px solid #2dd4bf"':'')+'>'+(i+1)+'</button>'}).join("");
-        w.innerHTML='<h6 style="color:#fde68a;margin:8px 0 0">🗂️ '+escHtml(L.ix)+'</h6><div class="journal-index">'+idx+'</div><div class="journal-page" style="background:'+jPageBg(d)+';font-family:'+escHtml(d.font)+';font-size:'+d.size+'px"><div class="journal-rings"></div><div class="journal-washi" style="background:'+escHtml(d.washi)+'"></div>'+jStickersHtml(d.wtPages[String(e.id)],"wt")+'<h5 style="margin:0 0 8px;color:#0f766e;position:relative;z-index:1">📖 '+escHtml(L.b)+" — "+escHtml(fmtEntryDate(e))+"</h5>"+(e.prompt?'<div style="color:#0d9488;font-size:.85rem;position:relative;z-index:1">'+escHtml(e.prompt)+"</div>":"")+'<div style="white-space:pre-wrap;position:relative;z-index:1">'+escHtml(e.text)+'</div><div class="notebook-nav" style="position:relative;z-index:1"><button type="button" class="secondary-btn" data-action="wtBookPrev">‹ '+escHtml(L.pr)+'</button><span>'+escHtml(L.p)+" "+(wtBookIdx+1)+" / "+es.length+'</span><button type="button" class="secondary-btn" data-action="wtBookNext">'+escHtml(L.n)+' ›</button></div><div class="notebook-nav" style="position:relative;z-index:1"><button type="button" class="secondary-btn" data-action="wtBookEdit">✏️ '+escHtml(L.e)+'</button><button type="button" class="secondary-btn" data-action="wtBookDelete">🗑 '+escHtml(L.d)+'</button><button type="button" class="primary-btn" data-action="wtPrintOpen">'+escHtml(L.v)+"</button></div></div>"+journalToolsHtml(d,"wt");
+        w.innerHTML='<h6 style="color:#fde68a;margin:8px 0 0">🗂️ '+escHtml(L.ix)+'</h6><div class="journal-index">'+idx+'</div><div class="journal-page" style="background:'+jPageBg(d)+';font-family:'+escHtml(d.font)+';font-size:'+d.size+'px"><div class="journal-rings"></div><div class="journal-washi" style="background:'+escHtml(d.washi)+'"></div>'+jStickersHtml(d.wtPages[String(e.id)],"wt")+'<h5 style="margin:0 0 8px;color:#0f766e;position:relative;z-index:1">📖 '+escHtml(L.b)+" — "+escHtml(fmtEntryDate(e))+"</h5>"+(e.prompt?'<div style="color:#0d9488;font-size:.85rem;position:relative;z-index:1">'+escHtml(e.prompt)+"</div>":"")+'<div style="white-space:pre-wrap;position:relative;z-index:1">'+escHtml(e.text)+'</div>'+(e.drawing?'<img src="'+e.drawing+'" alt="" style="display:block;width:100%;max-height:340px;object-fit:contain;background:#fff;border-radius:10px;margin-top:8px;position:relative;z-index:1">':"")+'<div class="notebook-nav" style="position:relative;z-index:1"><button type="button" class="secondary-btn" data-action="wtBookPrev">‹ '+escHtml(L.pr)+'</button><span>'+escHtml(L.p)+" "+(wtBookIdx+1)+" / "+es.length+'</span><button type="button" class="secondary-btn" data-action="wtBookNext">'+escHtml(L.n)+' ›</button></div><div class="notebook-nav" style="position:relative;z-index:1"><button type="button" class="secondary-btn" data-action="wtBookEdit">✏️ '+escHtml(L.e)+'</button><button type="button" class="secondary-btn" data-action="wtBookDelete">🗑 '+escHtml(L.d)+'</button><button type="button" class="primary-btn" data-action="wtPrintOpen">'+escHtml(L.v)+"</button></div></div>"+journalToolsHtml(d,"wt");
         bindJournalTools(w,function(){renderWriting();});bindJournalStickers(w,"wt",String(e.id));}
       function flashWt(text, color) {
         const msg = document.getElementById("wtSavedMsg");
@@ -8106,15 +8118,62 @@
         clearTimeout(flashWt._t);
         flashWt._t = setTimeout(function () { msg.style.opacity = "0"; }, 2200);
       }
+      let wtPenDirty = false, wtPenErase = false, wtPenUndoStack = [];
+      function wtPenInit() {
+        const cv = document.getElementById("wtPenCanvas");
+        if (!cv || cv.dataset.init) return;
+        cv.dataset.init = "1";
+        const ctx = cv.getContext("2d");
+        ctx.fillStyle = "#fffdf7"; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        let drawing = false, last = null;
+        const pos = function (e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * cv.width, y: (e.clientY - r.top) / r.height * cv.height }; };
+        cv.addEventListener("pointerdown", function (e) {
+          e.preventDefault(); cv.setPointerCapture(e.pointerId);
+          try { wtPenUndoStack.push(cv.toDataURL("image/jpeg", 0.7)); if (wtPenUndoStack.length > 12) wtPenUndoStack.shift(); } catch (x) {}
+          drawing = true; last = pos(e);
+          ctx.strokeStyle = wtPenErase ? "#fffdf7" : document.getElementById("wtPenColor").value;
+          ctx.lineWidth = (parseInt(document.getElementById("wtPenSize").value, 10) || 3) * (wtPenErase ? 5 : 1.6);
+          ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(last.x + 0.1, last.y + 0.1); ctx.stroke();
+          wtPenDirty = true;
+        });
+        cv.addEventListener("pointermove", function (e) {
+          if (!drawing) return;
+          const q = pos(e);
+          ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          last = q;
+        });
+        const stop = function () { drawing = false; };
+        cv.addEventListener("pointerup", stop); cv.addEventListener("pointercancel", stop);
+        document.getElementById("wtPenEraser").addEventListener("click", function () { wtPenErase = !wtPenErase; this.style.outline = wtPenErase ? "2px solid #2dd4bf" : ""; });
+        document.getElementById("wtPenClear").addEventListener("click", function () { ctx.fillStyle = "#fffdf7"; ctx.fillRect(0, 0, cv.width, cv.height); wtPenDirty = false; wtPenUndoStack = []; });
+        document.getElementById("wtPenUndo").addEventListener("click", function () {
+          const prev = wtPenUndoStack.pop(); if (!prev) return;
+          const img = new Image(); img.onload = function () { ctx.drawImage(img, 0, 0, cv.width, cv.height); }; img.src = prev;
+          if (!wtPenUndoStack.length) wtPenDirty = false;
+        });
+      }
+      function wtPenData() {
+        const cv = document.getElementById("wtPenCanvas");
+        if (!cv || !wtPenDirty) return "";
+        try { return cv.toDataURL("image/jpeg", 0.82); } catch (e) { return ""; }
+      }
+      function wtPenReset() {
+        const cv = document.getElementById("wtPenCanvas");
+        if (cv) { const ctx = cv.getContext("2d"); ctx.fillStyle = "#fffdf7"; ctx.fillRect(0, 0, cv.width, cv.height); }
+        wtPenDirty = false; wtPenUndoStack = [];
+      }
       function saveWriting() {
         const inp = document.getElementById("wtInput");
         const text = inp ? inp.value.trim().slice(0, 5000) : "";
-        if (!text) { flashWt(tg("wtNeedText"), "#fca5a5"); return; }
+        const drawing = wtPenData();
+        if (!text && !drawing) { flashWt(tg("wtNeedText"), "#fca5a5"); return; }
         const prompts = tg("wtPrompts") || [];
         const entries = loadWriting();
-        entries.unshift({ id: String(Date.now()), date: new Date().toISOString(), prompt: wtPromptIdx >= 0 ? prompts[wtPromptIdx] : "", text: text });
+        entries.unshift({ id: String(Date.now()), date: new Date().toISOString(), prompt: wtPromptIdx >= 0 ? prompts[wtPromptIdx] : "", text: text, drawing: drawing || undefined });
         safeStore.set(WT_KEY, JSON.stringify(entries.slice(0, 365)));
         inp.value = "";
+        wtPenReset();
         wtPromptIdx = -1;
         renderWritingPrompts();
         renderWriting();
@@ -8136,28 +8195,28 @@
           title: "معاينة وطباعة", scope: "المحتوى", all: "كل الصفحات", sel: "الصفحات المحددة", grp: "مجموعة: ", layout: "التخطيط",
           journal: "دفتر يوميات (صفحة A5 لكل ورقة)", booklet: "كتيب مطوي (ورق A4 يُطوى إلى A5)",
           bg: "الخلفية", deco: "الزخرفة", paper: "لون الورق", accent: "لون الزخرفة", fs: "حجم الخط", cover: "عنوان الغلاف",
-          bgs: { none: "سادة", lines: "أسطر", dots: "نقاط", grid: "مربعات", gradient: "تدرّج ناعم", waves: "أمواج", stars: "نجوم وهلال", bokeh: "دوائر ضوئية" },
-          dcs: { none: "بدون", border: "إطار", double: "إطار مزدوج", dashed: "إطار منقّط", corners: "زوايا مزخرفة", flourish: "فاصل زخرفي" },
+          bgs: { none: "سادة", lines: "أسطر", dots: "نقاط", grid: "مربعات", gradient: "تدرّج ناعم", waves: "أمواج", stars: "نجوم وهلال", bokeh: "دوائر ضوئية", hearts: "قلوب", clouds: "غيوم", leaves: "أوراق شجر" },
+          dcs: { none: "بدون", border: "إطار", double: "إطار مزدوج", dashed: "إطار منقّط", corners: "زوايا مزخرفة", flourish: "فاصل زخرفي ✦", sepHearts: "فاصل قلوب 💗", sepFlowers: "فاصل ورود 🌸", sepClouds: "فاصل غيوم ☁️", sepStars: "فاصل نجوم ⭐", thick: "إطار سميك", dotted: "إطار بنقاط كبيرة", groove: "إطار محفور" },
           doPrint: "🖨 طباعة", close: "إغلاق", full: "⛶ ملء الشاشة", decor: "🎨 تزيين", pages: "عدد الصفحات", empty: "لا توجد صفحات للطباعة.",
-          hint: "للطباعة على الوجهين: اختاري الطباعة على الوجهين مع القلب على الحافة القصيرة، ثم اطوي الأوراق معاً." },
+          stickers: "الملصقات (اختاري ما يعجبك)", stAll: "اختيار الكل", stClear: "إزالة الملصقات", stSize: "حجم الملصق", stPlace: "مكان الملصقات", stCount: "عدد الملصقات في الصفحة", stPages: "الملصقات على", lh: "تباعد الأسطر", font: "الخط", ink: "لون الحبر", margin: "الهامش", coverDeco: "زخرفة الغلاف", showPrompt: "إظهار السؤال", showBrand: "إظهار اسم غيمة", pageNum: "أرقام الصفحات", yes: "نعم", no: "لا", stPlaces: { scattered: "مبعثرة", top: "أعلى الصفحة", bottom: "أسفل الصفحة", title: "بجانب العنوان", sides: "على الجانبين", corners: "الأركان" }, stPageOpts: { all: "كل الصفحات", cover: "الغلاف فقط", content: "صفحات الكتابة فقط" }, fonts: { def: "الافتراضي", serif: "كلاسيكي", round: "مستدير لطيف", mono: "آلة كاتبة" }, coverDecos: { none: "بدون", row: "صف ملصقات", ring: "إطار ملصقات", big: "ملصق كبير" }, margins: { "10": "ضيق", "14": "متوسط", "18": "واسع" }, hint: "للطباعة على الوجهين: اختاري الطباعة على الوجهين مع القلب على الحافة القصيرة، ثم اطوي الأوراق معاً." },
         en: { selAll: "☑ Select all", group: "📁 Group selected", ungroup: "📂 Ungroup", delSel: "🗑 Delete selected", print: "📖 Booklet / Print",
           edit: "Edit", save: "Save edit", needSel: "Select at least one page.", groupAsk: "Group name:", delAsk: "Delete the selected pages?",
           title: "Preview & Print", scope: "Content", all: "All pages", sel: "Selected pages", grp: "Group: ", layout: "Layout",
           journal: "Journal (one A5 page per sheet)", booklet: "Folded booklet (A4 sheets folded to A5)",
           bg: "Background", deco: "Decoration", paper: "Paper color", accent: "Accent color", fs: "Font size", cover: "Cover title",
-          bgs: { none: "Plain", lines: "Lines", dots: "Dots", grid: "Grid", gradient: "Soft gradient", waves: "Waves", stars: "Stars & moon", bokeh: "Soft circles" },
-          dcs: { none: "None", border: "Frame", double: "Double frame", dashed: "Dashed frame", corners: "Ornate corners", flourish: "Flourish divider" },
+          bgs: { none: "Plain", lines: "Lines", dots: "Dots", grid: "Grid", gradient: "Soft gradient", waves: "Waves", stars: "Stars & moon", bokeh: "Soft circles", hearts: "Hearts", clouds: "Clouds", leaves: "Leaves" },
+          dcs: { none: "None", border: "Frame", double: "Double frame", dashed: "Dashed frame", corners: "Ornate corners", flourish: "Flourish divider ✦", sepHearts: "Hearts divider 💗", sepFlowers: "Flowers divider 🌸", sepClouds: "Clouds divider ☁️", sepStars: "Stars divider ⭐", thick: "Thick frame", dotted: "Dotted frame", groove: "Grooved frame" },
           doPrint: "🖨 Print", close: "Close", full: "⛶ Full screen", decor: "🎨 Decorate", pages: "Pages", empty: "No pages to print.",
-          hint: "For double-sided printing: choose two-sided with flip on the short edge, then fold the sheets together." },
+          stickers: "Stickers (pick your favourites)", stAll: "Select all", stClear: "Remove stickers", stSize: "Sticker size", stPlace: "Sticker placement", stCount: "Stickers per page", stPages: "Stickers on", lh: "Line spacing", font: "Font", ink: "Ink color", margin: "Margin", coverDeco: "Cover decoration", showPrompt: "Show prompt", showBrand: "Show brand", pageNum: "Page numbers", yes: "Yes", no: "No", stPlaces: { scattered: "Scattered", top: "Top of page", bottom: "Bottom of page", title: "Beside title", sides: "Along sides", corners: "Corners" }, stPageOpts: { all: "All pages", cover: "Cover only", content: "Writing pages only" }, fonts: { def: "Default", serif: "Classic serif", round: "Soft rounded", mono: "Typewriter" }, coverDecos: { none: "None", row: "Sticker row", ring: "Sticker frame", big: "Big sticker" }, margins: { "10": "Narrow", "14": "Medium", "18": "Wide" }, hint: "For double-sided printing: choose two-sided with flip on the short edge, then fold the sheets together." },
         fr: { selAll: "☑ Tout sélectionner", group: "📁 Grouper la sélection", ungroup: "📂 Dégrouper", delSel: "🗑 Supprimer la sélection", print: "📖 Livret / Imprimer",
           edit: "Modifier", save: "Enregistrer", needSel: "Sélectionnez au moins une page.", groupAsk: "Nom du groupe :", delAsk: "Supprimer les pages sélectionnées ?",
           title: "Aperçu et impression", scope: "Contenu", all: "Toutes les pages", sel: "Pages sélectionnées", grp: "Groupe : ", layout: "Mise en page",
           journal: "Journal (une page A5 par feuille)", booklet: "Livret plié (feuilles A4 pliées en A5)",
           bg: "Arrière-plan", deco: "Décoration", paper: "Couleur du papier", accent: "Couleur d'accent", fs: "Taille du texte", cover: "Titre de couverture",
-          bgs: { none: "Uni", lines: "Lignes", dots: "Points", grid: "Quadrillage", gradient: "Dégradé doux", waves: "Vagues", stars: "Étoiles et lune", bokeh: "Cercles doux" },
-          dcs: { none: "Aucune", border: "Cadre", double: "Double cadre", dashed: "Cadre pointillé", corners: "Coins ornés", flourish: "Séparateur orné" },
+          bgs: { none: "Uni", lines: "Lignes", dots: "Points", grid: "Quadrillage", gradient: "Dégradé doux", waves: "Vagues", stars: "Étoiles et lune", bokeh: "Cercles doux", hearts: "Cœurs", clouds: "Nuages", leaves: "Feuilles" },
+          dcs: { none: "Aucune", border: "Cadre", double: "Double cadre", dashed: "Cadre pointillé", corners: "Coins ornés", flourish: "Séparateur orné ✦", sepHearts: "Séparateur cœurs 💗", sepFlowers: "Séparateur fleurs 🌸", sepClouds: "Séparateur nuages ☁️", sepStars: "Séparateur étoiles ⭐", thick: "Cadre épais", dotted: "Cadre à gros points", groove: "Cadre gravé" },
           doPrint: "🖨 Imprimer", close: "Fermer", full: "⛶ Plein écran", decor: "🎨 Décorer", pages: "Pages", empty: "Aucune page à imprimer.",
-          hint: "Pour l'impression recto verso : choisissez recto verso avec retournement sur le bord court, puis pliez les feuilles ensemble." }
+          stickers: "Autocollants (choisissez)", stAll: "Tout choisir", stClear: "Retirer les autocollants", stSize: "Taille des autocollants", stPlace: "Placement", stCount: "Autocollants par page", stPages: "Autocollants sur", lh: "Interligne", font: "Police", ink: "Couleur d'encre", margin: "Marge", coverDeco: "Décoration de couverture", showPrompt: "Afficher la question", showBrand: "Afficher la marque", pageNum: "Numéros de page", yes: "Oui", no: "Non", stPlaces: { scattered: "Dispersés", top: "Haut de page", bottom: "Bas de page", title: "Près du titre", sides: "Sur les côtés", corners: "Coins" }, stPageOpts: { all: "Toutes les pages", cover: "Couverture seulement", content: "Pages d'écriture" }, fonts: { def: "Par défaut", serif: "Classique", round: "Ronde douce", mono: "Machine à écrire" }, coverDecos: { none: "Aucune", row: "Rangée d'autocollants", ring: "Cadre d'autocollants", big: "Grand autocollant" }, margins: { "10": "Étroite", "14": "Moyenne", "18": "Large" }, hint: "Pour l'impression recto verso : choisissez recto verso avec retournement sur le bord court, puis pliez les feuilles ensemble." }
       };
       function WT(k) { const c = currentLang === "en" ? "en" : currentLang === "fr" ? "fr" : "ar"; return WTX[c][k]; }
       function wtToolsRender() {
@@ -8216,7 +8275,7 @@
       function wtOpts() {
         let o = {};
         try { o = JSON.parse(safeStore.get(WT_PK, "{}")) || {}; } catch (e) {}
-        return Object.assign({ layout: "journal", bg: "lines", deco: "border", paper: "#fffdf7", accent: "#0d9488", fs: 12, title: "", scope: "all" }, o);
+        return Object.assign({ layout: "journal", bg: "lines", deco: "border", paper: "#fffdf7", accent: "#0d9488", fs: 12, title: "", scope: "all", stickers: [], stSize: 20, stPlace: "scattered", stCount: 4, stPages: "all", lh: 1.9, font: "def", ink: "#1f2937", margin: 14, coverDeco: "none", showPrompt: "1", showBrand: "1", pageNum: "1" }, o);
       }
       function wtLogo(n) {
         const s = document.querySelector(".brand-logo img"); if (s) return '<img src="/cloud.svg" alt="" style="width:100%;height:100%;object-fit:contain;display:block" />';
@@ -8225,7 +8284,7 @@
       }
       function wtSvgUrl(svg) { return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")'; }
       function wtBgCss(o) {
-        const a = o.accent, p = o.paper, pitch = (o.fs * 1.9 * 0.3528).toFixed(2);
+        const a = o.accent, p = o.paper, pitch = (o.fs * (o.lh || 1.9) * 0.3528).toFixed(2);
         let c = "background-color:" + p + ";";
         if (o.bg === "lines") c += "background-image:linear-gradient(transparent " + (pitch - 0.2) + "mm," + a + "66 " + (pitch - 0.2) + "mm);background-size:100% " + pitch + "mm;background-position:0 20mm;";
         else if (o.bg === "dots") c += "background-image:radial-gradient(" + a + "88 0.35mm,transparent 0.45mm);background-size:7mm 7mm;";
@@ -8243,7 +8302,51 @@
           const b = function (x, y, r) { return "radial-gradient(circle at " + x + "% " + y + "%," + a + "30 0," + a + "30 " + r + "mm,transparent " + (r + 0.1) + "mm)"; };
           c += "background-image:" + [b(12, 14, 11), b(88, 22, 7), b(78, 78, 13), b(18, 86, 8), b(50, 50, 5)].join(",") + ";";
         }
+        else if (o.bg === "hearts" || o.bg === "clouds" || o.bg === "leaves") {
+          const shape = o.bg === "hearts" ? '<path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 5.5-8 11-8 11z"/>' : o.bg === "clouds" ? '<ellipse cx="10" cy="15" rx="7" ry="4.5"/><ellipse cx="16" cy="12" rx="5.5" ry="4.5"/>' : '<path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/>';
+          let g = ""; [[8,30],[118,55],[20,150],[122,175],[65,105]].forEach(function(q){ g += '<g transform="translate(' + q[0] + ',' + q[1] + ')">' + shape + '</g>'; });
+          c += "background-image:" + wtSvgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 210" preserveAspectRatio="none"><g fill="' + a + '" fill-opacity=".20">' + g + '</g></svg>') + ";background-size:100% 100%;background-repeat:no-repeat;";
+        }
         return c;
+      }
+      const WT_STICKERS = ["☁️","⭐","💗","🌸","🌙","🦋","🌿","🌈","🐱","📖","☀️","🍓","🕊️","🌷","✨","🧸","🍋","🐰","💜","🌻"];
+      const WT_SEPS = { flourish: "✦ ❦ ✦", sepHearts: "💗 ✦ 💗 ✦ 💗", sepFlowers: "🌸 ✦ 🌷 ✦ 🌸", sepClouds: "☁️ ✦ ☁️ ✦ ☁️", sepStars: "⭐ ✦ 🌙 ✦ ⭐" };
+      function wtSepHtml(o) {
+        const g = WT_SEPS[o.deco]; if (!g) return '<div style="height:' + (o.fs * (o.lh || 1.9)) + 'pt"></div>';
+        return '<div class="wt-sep" style="height:' + (o.fs * (o.lh || 1.9)) + 'pt;line-height:' + (o.fs * (o.lh || 1.9)) + 'pt;color:' + o.accent + '"><span class="wt-sep-line"></span><span class="wt-sep-glyph">' + g + '</span><span class="wt-sep-line"></span></div>';
+      }
+      function wtFont(o) {
+        if (o.font === "serif") return "Georgia,'Times New Roman','Amiri',serif";
+        if (o.font === "round") return "'Comic Sans MS','Trebuchet MS',sans-serif";
+        if (o.font === "mono") return "'Courier New',monospace";
+        return getComputedStyle(document.body).fontFamily;
+      }
+      function wtStickerHtml(o, i, isCover) {
+        const sel = (o.stickers && o.stickers.length) ? o.stickers : [];
+        let out = "";
+        if (isCover && o.coverDeco && o.coverDeco !== "none") {
+          const pool = sel.length ? sel : ["☁️","⭐","💗","🌸"];
+          if (o.coverDeco === "big") out += '<span class="stk" style="left:50%;top:12%;transform:translateX(-50%);font-size:' + (o.stSize * 2.6) + 'pt">' + pool[0] + '</span>';
+          else if (o.coverDeco === "row") pool.slice(0, 6).forEach(function (s, k, arr) { out += '<span class="stk" style="left:' + (50 + (k - (arr.length - 1) / 2) * 13) + '%;top:86%;transform:translateX(-50%);font-size:' + o.stSize + 'pt">' + s + '</span>'; });
+          else { const ring = [[6,4],[30,3],[55,3],[80,3],[93,10],[93,45],[93,80],[80,93],[55,94],[30,94],[6,93],[5,55]]; ring.forEach(function (q, k) { out += '<span class="stk" style="left:' + q[0] + '%;top:' + q[1] + '%;font-size:' + o.stSize + 'pt">' + pool[k % pool.length] + '</span>'; }); }
+        }
+        if (!sel.length) return out;
+        if (o.stPages === "cover" && !isCover) return out;
+        if (o.stPages === "content" && isCover) return out;
+        const spots = {
+          scattered: [[4,6],[88,10],[6,42],[90,48],[8,78],[86,84],[45,4],[50,92]],
+          top: [[6,3],[24,2],[44,3],[64,2],[84,3],[14,9],[74,9],[50,9]],
+          bottom: [[6,90],[24,92],[44,90],[64,92],[84,90],[14,84],[74,84],[50,84]],
+          title: isCover ? [[18,34],[76,34],[24,58],[72,58],[46,28],[46,64],[12,46],[84,46]] : [[4,3],[88,3],[14,3],[78,3],[4,10],[88,10],[24,2],[68,2]],
+          sides: [[2,14],[92,24],[2,38],[92,50],[2,62],[92,74],[2,86],[92,90]],
+          corners: [[3,3],[89,3],[3,89],[89,89],[12,3],[80,3],[12,89],[80,89]]
+        }[o.stPlace] || [];
+        const n = Math.max(0, Math.min(8, parseInt(o.stCount, 10) || 0));
+        for (let k = 0; k < n; k++) {
+          const q = spots[(k + i) % spots.length];
+          out += '<span class="stk" style="left:' + q[0] + '%;top:' + q[1] + '%;font-size:' + o.stSize + 'pt;transform:rotate(' + ((k % 3 - 1) * 10) + 'deg)">' + sel[(k + i) % sel.length] + '</span>';
+        }
+        return out;
       }
       function wtDeco(o) {
         if (o.deco === "none") return "";
@@ -8253,10 +8356,10 @@
       function wtDateShort(e) { try { return new Date(e.date).toLocaleDateString(tr().speech, { day: "numeric", month: "long", year: "numeric" }); } catch (x) { return e.date; } }
       function wtHead(e, o, first) {
         if (!first) return "";
-        return '<div class="wt-entry-head" style="font-size:.78em;color:' + o.accent + ';line-height:2.436"><div>' + escHtml(fmtEntryDate(e)) + (e.group ? " · 📁 " + escHtml(e.group) : "") + '</div>' + (e.prompt ? '<div style="opacity:.85">' + escHtml(e.prompt) + '</div>' : "") + '</div>';
+        return '<div class="wt-entry-head" style="font-size:.78em;color:' + o.accent + ';line-height:' + ((o.lh || 1.9) / 0.78).toFixed(3) + '"><div>' + escHtml(fmtEntryDate(e)) + (e.group ? " · 📁 " + escHtml(e.group) : "") + '</div>' + (e.prompt && o.showPrompt !== "0" ? '<div style="opacity:.85">' + escHtml(e.prompt) + '</div>' : "") + '</div>';
       }
       function wtBlockHtml(b, o, sep) {
-        return (sep ? '<div style="height:' + (o.fs * 1.9) + 'pt"></div>' : "") + wtHead(b.e, o, b.first) + '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + escHtml(b.txt) + '</div>';
+        return (sep ? wtSepHtml(o) : "") + wtHead(b.e, o, b.first) + '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + escHtml(b.txt) + '</div>' + (b.first && b.e.drawing ? '<img class="wt-draw" src="' + b.e.drawing + '" alt="">' : "");
       }
       function wtPrintEntries(o) {
         const all = loadWriting().slice().reverse();
@@ -8266,7 +8369,7 @@
       }
       function wtPaginate(entries, o, ff) {
         const box = document.createElement("div");
-        box.style.cssText = "position:fixed;left:-99999px;top:0;visibility:hidden;width:120.5mm;height:172mm;overflow:hidden;font-family:" + ff + ";font-size:" + o.fs + "pt;line-height:1.9;";
+        box.style.cssText = "position:fixed;left:-99999px;top:0;visibility:hidden;width:" + (148.5 - 2 * (o.margin || 14)) + "mm;height:172mm;overflow:hidden;font-family:" + ff + ";font-size:" + o.fs + "pt;line-height:" + (o.lh || 1.9) + ";";
         const inner = document.createElement("div");
         box.appendChild(inner);
         document.body.appendChild(box);
@@ -8318,7 +8421,7 @@
         } else if (p.t === "e") {
           c = wtHead(p.e, o, p.first) + '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + escHtml(p.txt) + '</div>';
         }
-        return '<div class="pg">' + wtDeco(o) + '<div class="hdr"><span class="lg">' + wtLogo("h" + i) + '</span><span>' + escHtml(brand) + '</span></div><div class="bd">' + c + '</div><div class="ft">' + (p.t === "e" ? i : "") + '</div></div>';
+        return '<div class="pg">' + wtDeco(o) + wtStickerHtml(o, i, p.t === "c") + (o.showBrand === "0" ? "" : '<div class="hdr"><span class="lg">' + wtLogo("h" + i) + '</span><span>' + escHtml(brand) + '</span></div>') + '<div class="bd">' + c + '</div><div class="ft">' + (o.pageNum !== "0" && p.t !== "c" ? i : "") + '</div></div>';
       }
       function wtDoc(pages, o, ff) {
         const dir = document.documentElement.dir === "rtl" ? "rtl" : "ltr", a = o.accent, bk = o.layout === "booklet";
@@ -8336,13 +8439,13 @@
         const cs = "stroke=\"" + a + "\"";
         const corner = wtSvgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><path d="M2 28V8Q2 2 8 2H28" fill="none" ' + cs + ' stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="8" r="1.8" fill="' + a + '"/></svg>');
         const css = "@page{size:" + (bk ? "A4 landscape" : "148.5mm 210mm") + ";margin:0}*{box-sizing:border-box;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
-          "body{font-family:" + ff + ";color:#1f2937;background:#1e293b}.w{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 0 14px}" +
+          "body{font-family:" + ff + ";color:" + (o.ink || "#1f2937") + ";background:#1e293b}.w{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 0 14px}" +
           ".pg{width:148.5mm;height:210mm;position:relative;overflow:hidden;border-radius:3mm 6mm 6mm 3mm;direction:" + dir + ";" + wtBgCss(o) + "}.pg::before{content:'';position:absolute;top:0;bottom:0;inset-inline-start:0;width:9mm;background:linear-gradient(to " + (dir === "rtl" ? "left" : "right") + ",rgba(0,0,0,.18),rgba(0,0,0,0));pointer-events:none;z-index:2}.sheet{display:flex;direction:ltr;width:297mm;height:210mm;overflow:hidden}" +
-          ".bd{position:absolute;left:14mm;right:14mm;top:20mm;height:172mm;overflow:hidden;font-size:" + o.fs + "pt;line-height:1.9}" +
+          ".bd{position:absolute;left:" + (o.margin || 14) + "mm;right:" + (o.margin || 14) + "mm;top:20mm;height:172mm;overflow:hidden;font-size:" + o.fs + "pt;line-height:" + (o.lh || 1.9) + "}.stk{position:absolute;z-index:3;pointer-events:none;line-height:1;background:rgba(255,255,255,.88);border-radius:50%;padding:.18em;box-shadow:0 1px 4px rgba(0,0,0,.18)}.wt-sep{display:flex;align-items:center;gap:4mm;text-align:center}.wt-sep-line{flex:1;border-top:.45mm solid " + a + ";opacity:.75}.wt-sep-glyph{font-size:15pt;letter-spacing:1mm;white-space:nowrap}.wt-draw{display:block;width:100%;height:52mm;object-fit:contain;background:#fff;border-radius:3mm;margin-top:2mm}" +
           ".hdr{position:absolute;top:9mm;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:2mm;font-size:8pt;font-weight:700;color:" + a + "}.lg{display:inline-block;width:7mm;height:7mm}.lg svg{display:block}" +
           ".ft{position:absolute;bottom:8.5mm;left:0;right:0;text-align:center;font-size:8pt;color:" + a + "}" +
           ".dc{position:absolute;inset:6mm;pointer-events:none}.dc-border{border:.6mm solid " + a + ";border-radius:2mm}.dc-double{border:1.4mm double " + a + ";border-radius:2mm}.dc-dashed{border:.5mm dashed " + a + ";border-radius:6mm}" +
-          ".dc-flourish::after{content:'\\2726  \\2756  \\2726';position:absolute;bottom:6.5mm;left:0;right:0;text-align:center;color:" + a + ";font-size:10pt}" +
+          ".dc-thick{border:1.6mm solid " + a + ";border-radius:3mm}.dc-dotted{border:1.2mm dotted " + a + ";border-radius:4mm}.dc-groove{border:1.6mm groove " + a + ";border-radius:3mm}.dc-flourish::after,.dc-sepHearts::after,.dc-sepFlowers::after,.dc-sepClouds::after,.dc-sepStars::after{position:absolute;bottom:5mm;left:0;right:0;text-align:center;color:" + a + ";font-size:16pt;letter-spacing:2mm}.dc-flourish::after{content:'\\2726 \\2756 \\2726'}.dc-sepHearts::after{content:'\\1F497 \\2726 \\1F497'}.dc-sepFlowers::after{content:'\\1F338 \\2726 \\1F337'}.dc-sepClouds::after{content:'\\2601\\FE0F \\2726 \\2601\\FE0F'}.dc-sepStars::after{content:'\\2B50 \\2726 \\1F319'}" +
           ".dco i{position:absolute;width:16mm;height:16mm;background:" + corner + " no-repeat center/contain}.dco i:nth-child(1){top:0;left:0}.dco i:nth-child(2){top:0;right:0;transform:scaleX(-1)}.dco i:nth-child(3){bottom:0;left:0;transform:scaleY(-1)}.dco i:nth-child(4){bottom:0;right:0;transform:scale(-1)}" +
           "@media screen{.w{zoom:var(--z,1)}.pg{box-shadow:0 4px 18px #0008}.sheet .pg{box-shadow:none}.sheet{box-shadow:0 4px 18px #0008}}" +
           "@media print{body{background:none}.w{display:block;padding:0}.pg,.sheet{break-after:page;page-break-after:always}.w>:last-child{break-after:auto;page-break-after:auto}}";
@@ -8353,14 +8456,14 @@
         const m = document.getElementById("wtPrintModal");
         if (!m) return;
         const g = function (id) { return m.querySelector("#" + id); };
-        const o = { scope: g("wtpScope").value, layout: g("wtpLayout").value, bg: g("wtpBg").value, deco: g("wtpDeco").value, paper: g("wtpPaper").value, accent: g("wtpAccent").value, fs: parseInt(g("wtpFs").value, 10) || 12, title: g("wtpTitle").value.trim().slice(0, 80) };
+        const o = { scope: g("wtpScope").value, layout: g("wtpLayout").value, bg: g("wtpBg").value, deco: g("wtpDeco").value, paper: g("wtpPaper").value, accent: g("wtpAccent").value, fs: parseInt(g("wtpFs").value, 10) || 12, title: g("wtpTitle").value.trim().slice(0, 80), stickers: Array.prototype.map.call(m.querySelectorAll(".wtp-stk:checked"), function (x) { return x.value; }), stSize: parseInt(g("wtpStSize").value, 10) || 20, stPlace: g("wtpStPlace").value, stCount: parseInt(g("wtpStCount").value, 10) || 0, stPages: g("wtpStPages").value, lh: parseFloat(g("wtpLh").value) || 1.9, font: g("wtpFont").value, ink: g("wtpInk").value, margin: parseInt(g("wtpMargin").value, 10) || 14, coverDeco: g("wtpCoverDeco").value, showPrompt: g("wtpShowPrompt").value, showBrand: g("wtpShowBrand").value, pageNum: g("wtpPageNum").value };
         safeStore.set(WT_PK, JSON.stringify(o));
         const fr = g("wtpFrame"), cnt = g("wtpCount"), hint = g("wtpHint");
         hint.style.display = o.layout === "booklet" ? "block" : "none";
         const entries = wtPrintEntries(o);
         if (!entries.length) { wtLast = ""; fr.srcdoc = '<body style="font-family:sans-serif;padding:24px;color:#555">' + escHtml(WT("empty")) + '</body>'; cnt.textContent = ""; return; }
         o.range = entries.length > 1 && wtDateShort(entries[0]) !== wtDateShort(entries[entries.length - 1]) ? wtDateShort(entries[0]) + " — " + wtDateShort(entries[entries.length - 1]) : wtDateShort(entries[0]);
-        const ff = getComputedStyle(document.body).fontFamily;
+        const ff = wtFont(o);
         const pages = wtPaginate(entries, o, ff);
         wtLast = wtDoc(pages, o, ff);
         fr.srcdoc = wtLast;
@@ -8381,7 +8484,7 @@
         if (!document.getElementById("wtPrintCss")) {
           const st = document.createElement("style");
           st.id = "wtPrintCss";
-          st.textContent = "#wtPrintModal{position:fixed;inset:0;z-index:2147483000;background:#080c15;color:#f1f5f9;display:flex;flex-direction:column}#wtPrintModal .wtp-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #2dd4bf55;background:#0f172a}#wtPrintModal .wtp-bar b{flex:1}#wtPrintModal .wtp-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:8px 10px;max-height:24vh;overflow:auto;background:#0b1120}#wtPrintModal label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:#94a3b8}#wtPrintModal select,#wtPrintModal input{padding:7px 8px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font:inherit}#wtPrintModal input[type=color]{padding:2px;height:36px}#wtPrintModal iframe{flex:1;width:100%;border:0;background:#1e293b}#wtPrintModal.wtp-hide-ctl .wtp-ctl,#wtPrintModal.wtp-hide-ctl .wtp-note{display:none}#wtPrintModal:fullscreen{width:100%;height:100%}#wtPrintModal .wtp-bar button{white-space:nowrap;padding:8px 10px}#wtPrintModal .wtp-note{padding:4px 10px;font-size:.78rem;color:#5eead4}";
+          st.textContent = "#wtPrintModal{position:fixed;inset:0;z-index:2147483000;background:#080c15;color:#f1f5f9;display:flex;flex-direction:column}#wtPrintModal .wtp-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #2dd4bf55;background:#0f172a}#wtPrintModal .wtp-bar b{flex:1}#wtPrintModal .wtp-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:8px 10px;max-height:42vh;overflow:auto;background:#0b1120}#wtPrintModal label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:#94a3b8}#wtPrintModal select,#wtPrintModal input{padding:7px 8px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font:inherit}#wtPrintModal input[type=color]{padding:2px;height:36px}#wtPrintModal iframe{flex:1;width:100%;border:0;background:#1e293b}#wtPrintModal.wtp-hide-ctl .wtp-ctl,#wtPrintModal.wtp-hide-ctl .wtp-note{display:none}#wtPrintModal:fullscreen{width:100%;height:100%}#wtPrintModal .wtp-bar button{white-space:nowrap;padding:8px 10px}#wtPrintModal .wtp-note{padding:4px 10px;font-size:.78rem;color:#5eead4}#wtPrintModal .wtp-stickers{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}#wtPrintModal .wtp-stickers b{width:100%;font-size:.8rem;color:#5eead4}#wtPrintModal .wtp-chip{display:inline-flex;flex-direction:row;align-items:center;gap:2px;padding:5px 8px;border:1px solid #334155;border-radius:999px;background:#0f172a;cursor:pointer;font-size:1.15rem}#wtPrintModal .wtp-chip:has(:checked){border-color:#2dd4bf;background:#134e4a}#wtPrintModal .wtp-chip input{accent-color:#2dd4bf}";
           document.head.appendChild(st);
         }
         const o = wtOpts(), entries = loadWriting();
@@ -8394,7 +8497,7 @@
         const m = document.createElement("div");
         m.id = "wtPrintModal";
         m.setAttribute("role", "dialog");
-        m.innerHTML = '<div class="wtp-bar"><b>' + escHtml(WT("title")) + '</b><span id="wtpCount" style="font-size:.8rem;color:#94a3b8"></span><button type="button" class="primary-btn" id="wtpPrint">' + escHtml(WT("doPrint")) + '</button><button type="button" class="secondary-btn" id="wtpClose">' + escHtml(WT("close")) + '</button></div>' +
+        m.innerHTML = '<div class="wtp-bar"><b>' + escHtml(WT("title")) + '</b><span id="wtpCount" style="font-size:.8rem;color:#94a3b8"></span><button type="button" class="secondary-btn" id="wtpDecor">' + escHtml(WT("decor")) + '</button><button type="button" class="secondary-btn" id="wtpFull">' + escHtml(WT("full")) + '</button><button type="button" class="primary-btn" id="wtpPrint">' + escHtml(WT("doPrint")) + '</button><button type="button" class="secondary-btn" id="wtpClose">' + escHtml(WT("close")) + '</button></div>' +
           '<div class="wtp-ctl">' + sel("wtpScope", WT("scope"), sc, o.scope) +
           sel("wtpLayout", WT("layout"), [["journal", WT("journal")], ["booklet", WT("booklet")]], o.layout) +
           sel("wtpBg", WT("bg"), Object.keys(WT("bgs")).map(function (k) { return [k, WT("bgs")[k]]; }), o.bg) +
@@ -8402,13 +8505,30 @@
           '<label>' + escHtml(WT("paper")) + '<input type="color" id="wtpPaper" value="' + o.paper + '"></label>' +
           '<label>' + escHtml(WT("accent")) + '<input type="color" id="wtpAccent" value="' + o.accent + '"></label>' +
           '<label>' + escHtml(WT("fs")) + '<input type="range" id="wtpFs" min="10" max="16" step="1" value="' + o.fs + '"></label>' +
-          '<label>' + escHtml(WT("cover")) + '<input type="text" id="wtpTitle" maxlength="80" value="' + escHtml(o.title) + '"></label></div>' +
+          '<label>' + escHtml(WT("cover")) + '<input type="text" id="wtpTitle" maxlength="80" value="' + escHtml(o.title) + '"></label>' +
+          sel("wtpFont", WT("font"), Object.keys(WT("fonts")).map(function (k) { return [k, WT("fonts")[k]]; }), o.font) +
+          '<label>' + escHtml(WT("ink")) + '<input type="color" id="wtpInk" value="' + o.ink + '"></label>' +
+          '<label>' + escHtml(WT("lh")) + '<input type="range" id="wtpLh" min="1.5" max="2.4" step="0.1" value="' + o.lh + '"></label>' +
+          sel("wtpMargin", WT("margin"), Object.keys(WT("margins")).map(function (k) { return [k, WT("margins")[k]]; }), String(o.margin)) +
+          sel("wtpCoverDeco", WT("coverDeco"), Object.keys(WT("coverDecos")).map(function (k) { return [k, WT("coverDecos")[k]]; }), o.coverDeco) +
+          sel("wtpShowPrompt", WT("showPrompt"), [["1", WT("yes")], ["0", WT("no")]], o.showPrompt) +
+          sel("wtpShowBrand", WT("showBrand"), [["1", WT("yes")], ["0", WT("no")]], o.showBrand) +
+          sel("wtpPageNum", WT("pageNum"), [["1", WT("yes")], ["0", WT("no")]], o.pageNum) +
+          '<div class="wtp-stickers"><b>' + escHtml(WT("stickers")) + '</b>' + WT_STICKERS.map(function (s) { return '<label class="wtp-chip"><input type="checkbox" class="wtp-stk" value="' + s + '"' + ((o.stickers || []).indexOf(s) !== -1 ? " checked" : "") + '>' + s + '</label>'; }).join("") +
+          '<button type="button" class="secondary-btn" id="wtpStAll">' + escHtml(WT("stAll")) + '</button><button type="button" class="secondary-btn" id="wtpStClear">' + escHtml(WT("stClear")) + '</button></div>' +
+          '<label>' + escHtml(WT("stSize")) + '<input type="range" id="wtpStSize" min="12" max="38" step="2" value="' + o.stSize + '"></label>' +
+          sel("wtpStPlace", WT("stPlace"), Object.keys(WT("stPlaces")).map(function (k) { return [k, WT("stPlaces")[k]]; }), o.stPlace) +
+          '<label>' + escHtml(WT("stCount")) + '<input type="range" id="wtpStCount" min="0" max="8" step="1" value="' + o.stCount + '"></label>' +
+          sel("wtpStPages", WT("stPages"), Object.keys(WT("stPageOpts")).map(function (k) { return [k, WT("stPageOpts")[k]]; }), o.stPages) +
+          '</div>' +
           '<div class="wtp-note" id="wtpHint" style="display:none">' + escHtml(WT("hint")) + '</div><iframe id="wtpFrame" title="preview"></iframe>';
         document.body.appendChild(m);
         m.addEventListener("input", wtSched);
         m.addEventListener("change", wtSched);
         m.addEventListener("click", function (e) {
-          if (e.target.closest("#wtpPrint")) wtPrintGo();
+          if (e.target.closest("#wtpStAll")) { m.querySelectorAll(".wtp-stk").forEach(function (x) { x.checked = true; }); wtSched(); }
+          else if (e.target.closest("#wtpStClear")) { m.querySelectorAll(".wtp-stk").forEach(function (x) { x.checked = false; }); wtSched(); }
+          else if (e.target.closest("#wtpPrint")) wtPrintGo();
           else if (e.target.closest("#wtpDecor")) m.classList.toggle("wtp-hide-ctl");
           else if (e.target.closest("#wtpFull")) { if (document.fullscreenElement) document.exitFullscreen(); else if (m.requestFullscreen) m.requestFullscreen(); }
           else if (e.target.closest("#wtpClose")) wtPrintClose();
