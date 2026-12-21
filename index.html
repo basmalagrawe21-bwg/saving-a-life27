@@ -3199,10 +3199,8 @@
         </div>
       </div>
       <h4 class="grat-list-title" data-t="wtListTitle"></h4>
-      <div class="chip-row" id="wtTools" style="margin-bottom:8px;">
-        <button type="button" class="secondary-btn" data-action="wtPrintOpen" data-wt="print"></button>
-      </div>
-      <div id="wtNotebook"></div><ul class="grat-list" id="wtList"></ul>
+      <ul class="grat-list" id="wtList"></ul>
+      <div id="wtNotebook"></div>
       <div class="grat-sub" id="gratitudeSection" role="region" aria-labelledby="gratitudeTitle">
         <div class="section-title"><span aria-hidden="true">🌻</span><span id="gratitudeTitle" data-t="gratTitle">دفتر الامتنان</span></div>
         <p class="section-desc" data-t="gratDesc">كل يوم، اكتبي ثلاثة أشياء جميلة حدثت لكِ، مهما كانت صغيرة. الامتنان يذكّر القلب بنعم الله.</p>
@@ -8120,7 +8118,7 @@
       }
       function renderWtNotebook(){const w=document.getElementById("wtNotebook");if(!w)return;const es=loadWriting();if(!es.length){w.innerHTML="";return;}wtBookIdx=Math.max(0,Math.min(wtBookIdx,es.length-1));const e=es[wtBookIdx];const d=journalDecor();const L=currentLang==="en"?{b:"Writing notebook",p:"Page",pr:"Previous",n:"Next",e:"Edit",d:"Delete",v:"Preview / Print",ix:"Page index"}:currentLang==="fr"?{b:"Carnet d'écriture",p:"Page",pr:"Précédent",n:"Suivant",e:"Modifier",d:"Supprimer",v:"Aperçu / Imprimer",ix:"Index des pages"}:{b:"دفتر العلاج الكتابي",p:"صفحة",pr:"السابق",n:"التالي",e:"تعديل",d:"حذف",v:"معاينة / طباعة",ix:"فهرس الصفحات"};
         const idx=es.map(function(x,i){return '<button type="button" class="secondary-btn" data-action="wtBookGo" data-idx="'+i+'"'+(i===wtBookIdx?' style="outline:2px solid #2dd4bf"':'')+'>'+(i+1)+'</button>'}).join("");
-        w.innerHTML='<h6 style="color:#fde68a;margin:8px 0 0">🗂️ '+escHtml(L.ix)+'</h6><div class="journal-index">'+idx+'</div><div class="journal-page" style="background:'+jPageBg(d)+';font-family:'+escHtml(d.font)+';font-size:'+d.size+'px'+(e.drawing?';min-height:440px':'')+'"><div class="journal-rings"></div><div class="journal-washi" style="background:'+escHtml(d.washi)+'"></div>'+jStickersHtml((d.wtPages[String(e.id)]&&d.wtPages[String(e.id)].length)?d.wtPages[String(e.id)]:(e.stickers||[]),"wt")+'<h5 style="margin:0 0 8px;color:#0f766e;position:relative;z-index:1">📖 '+escHtml(L.b)+" — "+escHtml(fmtEntryDate(e))+"</h5>"+(e.prompt?'<div style="color:#0d9488;font-size:.85rem;position:relative;z-index:1">'+escHtml(e.prompt)+"</div>":"")+'<div style="white-space:pre-wrap;position:relative;z-index:1">'+escHtml(e.text)+'</div>'+(e.drawing?'<img src="'+e.drawing+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2;pointer-events:none">':"")+'<div class="notebook-nav" style="position:relative;z-index:3"><button type="button" class="secondary-btn" data-action="wtBookPrev">‹</button><span>'+escHtml(L.p)+" "+(wtBookIdx+1)+" / "+es.length+'</span><button type="button" class="secondary-btn" data-action="wtBookNext">›</button><button type="button" class="secondary-btn" data-action="wtBookEdit">✏️</button><button type="button" class="secondary-btn" data-action="wtBookDelete">🗑</button><button type="button" class="secondary-btn" id="wtDecorToggle">🎨</button></div></div><div id="wtDecorBox" class="wt-hidden">'+journalToolsHtml(d,"wt")+"</div>";
+        w.innerHTML='<h6 style="color:#fde68a;margin:8px 0 0">🗂️ '+escHtml(L.ix)+'</h6><div class="journal-index">'+idx+'</div><div class="journal-page" style="background:'+jPageBg(d)+';font-family:'+escHtml(d.font)+';font-size:'+d.size+'px'+(e.drawing?';min-height:440px':'')+'"><div class="journal-rings"></div><div class="journal-washi" style="background:'+escHtml(d.washi)+'"></div>'+jStickersHtml((d.wtPages[String(e.id)]&&d.wtPages[String(e.id)].length)?d.wtPages[String(e.id)]:(e.stickers||[]),"wt")+'<h5 style="margin:0 0 8px;color:#0f766e;position:relative;z-index:1">📖 '+escHtml(L.b)+" — "+escHtml(fmtEntryDate(e))+"</h5>"+(e.prompt?'<div style="color:#0d9488;font-size:.85rem;position:relative;z-index:1">'+escHtml(e.prompt)+"</div>":"")+'<div style="white-space:pre-wrap;position:relative;z-index:1">'+escHtml(e.text)+'</div>'+(e.drawing?'<img src="'+e.drawing+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2;pointer-events:none">':"")+'<div class="notebook-nav" style="position:relative;z-index:3"><button type="button" class="secondary-btn" data-action="wtBookPrev">‹</button><span>'+escHtml(L.p)+" "+(wtBookIdx+1)+" / "+es.length+'</span><button type="button" class="secondary-btn" data-action="wtBookNext">›</button><button type="button" class="secondary-btn" data-action="wtBookEdit">✏️</button><button type="button" class="secondary-btn" data-action="wtBookDelete">🗑</button><button type="button" class="secondary-btn" id="wtDecorToggle">🎨</button><button type="button" class="primary-btn" data-action="wtPrintOpen">📖 '+escHtml(L.v)+'</button></div></div><div id="wtDecorBox" class="wt-hidden">'+journalToolsHtml(d,"wt")+"</div>";
         bindJournalTools(w,function(){renderWriting();});bindJournalStickers(w,"wt",String(e.id));
         const dtg=w.querySelector("#wtDecorToggle");if(dtg)dtg.addEventListener("click",function(){const bx=w.querySelector("#wtDecorBox");if(bx)bx.classList.toggle("wt-hidden");});}
       function flashWt(text, color) {
@@ -8297,7 +8295,7 @@
       const WTX = {
         ar: { selAll: "☑ تحديد الكل", group: "📁 تجميع المحدد", ungroup: "📂 فك التجميع", delSel: "🗑 حذف المحدد", print: "📖 كتيب / طباعة",
           edit: "تعديل", save: "حفظ التعديل", needSel: "يلزم تحديد صفحة واحدة على الأقل.", groupAsk: "اسم المجموعة:", delAsk: "حذف الصفحات المحددة؟",
-          title: "معاينة وطباعة", scope: "المحتوى", all: "كل الصفحات", sel: "الصفحات المحددة", grp: "مجموعة: ", layout: "التخطيط",
+          title: "معاينة وطباعة", scope: "المحتوى", all: "كل الصفحات", one: "صفحة واحدة: ", sel: "الصفحات المحددة", grp: "مجموعة: ", layout: "التخطيط",
           journal: "دفتر يوميات (صفحة A5 لكل ورقة)", booklet: "كتيب مطوي (ورق A4 يُطوى إلى A5)",
           bg: "الخلفية", deco: "الزخرفة", paper: "لون الورق", accent: "لون الزخرفة", fs: "حجم الخط", cover: "عنوان الغلاف",
           bgs: { none: "سادة", lines: "أسطر", dots: "نقاط", grid: "مربعات", gradient: "تدرّج ناعم", waves: "أمواج", stars: "نجوم وهلال", bokeh: "دوائر ضوئية", hearts: "قلوب", clouds: "غيوم", leaves: "أوراق شجر" },
@@ -8306,7 +8304,7 @@
           stickers: "الملصقات (اختاري ما يعجبك)", stAll: "اختيار الكل", stClear: "إزالة الملصقات", stSize: "حجم الملصق", stPlace: "مكان الملصقات", stCount: "عدد الملصقات في الصفحة", stPages: "الملصقات على", lh: "تباعد الأسطر", font: "الخط", ink: "لون الحبر", margin: "الهامش", coverDeco: "زخرفة الغلاف", showPrompt: "إظهار السؤال", showBrand: "إظهار اسم غيمة", pageNum: "أرقام الصفحات", yes: "نعم", no: "لا", stPlaces: { scattered: "مبعثرة", top: "أعلى الصفحة", bottom: "أسفل الصفحة", title: "بجانب العنوان", sides: "على الجانبين", corners: "الأركان" }, stPageOpts: { all: "كل الصفحات", cover: "الغلاف فقط", content: "صفحات الكتابة فقط" }, fonts: { def: "الافتراضي", serif: "كلاسيكي", round: "مستدير لطيف", mono: "آلة كاتبة" }, coverDecos: { none: "بدون", row: "صف ملصقات", ring: "إطار ملصقات", big: "ملصق كبير" }, margins: { "10": "ضيق", "14": "متوسط", "18": "واسع" }, hint: "للطباعة على الوجهين: اختاري الطباعة على الوجهين مع القلب على الحافة القصيرة، ثم اطوي الأوراق معاً." },
         en: { selAll: "☑ Select all", group: "📁 Group selected", ungroup: "📂 Ungroup", delSel: "🗑 Delete selected", print: "📖 Booklet / Print",
           edit: "Edit", save: "Save edit", needSel: "Select at least one page.", groupAsk: "Group name:", delAsk: "Delete the selected pages?",
-          title: "Preview & Print", scope: "Content", all: "All pages", sel: "Selected pages", grp: "Group: ", layout: "Layout",
+          title: "Preview & Print", scope: "Content", all: "All pages", one: "One page: ", sel: "Selected pages", grp: "Group: ", layout: "Layout",
           journal: "Journal (one A5 page per sheet)", booklet: "Folded booklet (A4 sheets folded to A5)",
           bg: "Background", deco: "Decoration", paper: "Paper color", accent: "Accent color", fs: "Font size", cover: "Cover title",
           bgs: { none: "Plain", lines: "Lines", dots: "Dots", grid: "Grid", gradient: "Soft gradient", waves: "Waves", stars: "Stars & moon", bokeh: "Soft circles", hearts: "Hearts", clouds: "Clouds", leaves: "Leaves" },
@@ -8315,7 +8313,7 @@
           stickers: "Stickers (pick your favourites)", stAll: "Select all", stClear: "Remove stickers", stSize: "Sticker size", stPlace: "Sticker placement", stCount: "Stickers per page", stPages: "Stickers on", lh: "Line spacing", font: "Font", ink: "Ink color", margin: "Margin", coverDeco: "Cover decoration", showPrompt: "Show prompt", showBrand: "Show brand", pageNum: "Page numbers", yes: "Yes", no: "No", stPlaces: { scattered: "Scattered", top: "Top of page", bottom: "Bottom of page", title: "Beside title", sides: "Along sides", corners: "Corners" }, stPageOpts: { all: "All pages", cover: "Cover only", content: "Writing pages only" }, fonts: { def: "Default", serif: "Classic serif", round: "Soft rounded", mono: "Typewriter" }, coverDecos: { none: "None", row: "Sticker row", ring: "Sticker frame", big: "Big sticker" }, margins: { "10": "Narrow", "14": "Medium", "18": "Wide" }, hint: "For double-sided printing: choose two-sided with flip on the short edge, then fold the sheets together." },
         fr: { selAll: "☑ Tout sélectionner", group: "📁 Grouper la sélection", ungroup: "📂 Dégrouper", delSel: "🗑 Supprimer la sélection", print: "📖 Livret / Imprimer",
           edit: "Modifier", save: "Enregistrer", needSel: "Sélectionnez au moins une page.", groupAsk: "Nom du groupe :", delAsk: "Supprimer les pages sélectionnées ?",
-          title: "Aperçu et impression", scope: "Contenu", all: "Toutes les pages", sel: "Pages sélectionnées", grp: "Groupe : ", layout: "Mise en page",
+          title: "Aperçu et impression", scope: "Contenu", all: "Toutes les pages", one: "Une page : ", sel: "Pages sélectionnées", grp: "Groupe : ", layout: "Mise en page",
           journal: "Journal (une page A5 par feuille)", booklet: "Livret plié (feuilles A4 pliées en A5)",
           bg: "Arrière-plan", deco: "Décoration", paper: "Couleur du papier", accent: "Couleur d'accent", fs: "Taille du texte", cover: "Titre de couverture",
           bgs: { none: "Uni", lines: "Lignes", dots: "Points", grid: "Quadrillage", gradient: "Dégradé doux", waves: "Vagues", stars: "Étoiles et lune", bokeh: "Cercles doux", hearts: "Cœurs", clouds: "Nuages", leaves: "Feuilles" },
@@ -8472,6 +8470,7 @@
         const all = loadWriting().slice().reverse();
         if (o.scope === "sel") return all.filter(function (e) { return wtSel.has(e.id); });
         if (o.scope.indexOf("g:") === 0) { const g = o.scope.slice(2); return all.filter(function (e) { return e.group === g; }); }
+        if (o.scope.indexOf("one:") === 0) { const id = o.scope.slice(4); return all.filter(function (e) { return String(e.id) === id; }); }
         return all;
       }
       function wtPaginate(entries, o, ff) {
@@ -8597,9 +8596,10 @@
         const o = wtOpts(), entries = loadWriting();
         const groups = Array.from(new Set(entries.map(function (e) { return e.group; }).filter(Boolean)));
         const sc = [["all", WT("all")]];
-        if (wtSelIds().length) sc.push(["sel", WT("sel") + " (" + wtSelIds().length + ")"]);
+        entries.forEach(function (e, i) { sc.push(["one:" + e.id, WT("one") + (i + 1) + " — " + fmtEntryDate(e)]); });
         groups.forEach(function (g) { sc.push(["g:" + g, WT("grp") + g]); });
-        if (!sc.some(function (x) { return x[0] === o.scope; })) o.scope = wtSelIds().length ? "sel" : "all";
+        if (entries[wtBookIdx]) o.scope = "one:" + entries[wtBookIdx].id;
+        if (!sc.some(function (x) { return x[0] === o.scope; })) o.scope = "all";
         const sel = function (id, label, opts, cur) { return '<label>' + escHtml(label) + '<select id="' + id + '">' + opts.map(function (x) { return '<option value="' + escHtml(x[0]) + '"' + (x[0] === cur ? " selected" : "") + '>' + escHtml(x[1]) + '</option>'; }).join("") + '</select></label>'; };
         const m = document.createElement("div");
         m.id = "wtPrintModal";
