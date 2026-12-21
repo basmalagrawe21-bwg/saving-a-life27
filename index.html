@@ -2259,6 +2259,8 @@
     #wtStickerLayer{position:absolute;inset:0;z-index:3;pointer-events:none}
     #wtStickerLayer .j-sticker{pointer-events:auto}
     #wtStickerLayer .j-sticker .j-del{display:block}
+    .wt-hidden{display:none!important}
+    .wt-save-row .primary-btn{width:100%;padding:14px;font-size:1.05rem}
     .a4preview{background:#fff;color:#111;width:100%;aspect-ratio:297/210;overflow:auto;border-radius:8px;padding:14px;box-sizing:border-box}
     .a4preview table{width:100%;border-collapse:collapse;font-size:12px}.a4preview th,.a4preview td{border:1px solid #bbb;padding:6px;text-align:start}
     .mood-print-box { border: 1px dashed rgba(253,230,138,.55); border-radius: 16px; padding: 14px; margin: 14px 0; }
@@ -3167,21 +3169,23 @@
     </section>
     <section id="tabWriting" class="tab-panel card" aria-labelledby="wtTitle">
       <div class="section-title"><span aria-hidden="true">✍️</span><span id="wtTitle" data-t="wtTitle">العلاج بالكتابة</span></div>
-      <p class="section-desc" data-t="wtDesc"></p>
-      <p class="section-desc" style="font-size:0.78rem; margin-top:4px;" data-t="wtPrivacy"></p>
-      <div class="drawer-section-label" style="margin:10px 0 6px;" data-t="wtPromptLabel"></div>
-      <div class="chip-row" id="wtPromptRow"></div>
+      <div class="chip-row wt-hidden" id="wtPromptRow" style="margin:8px 0"></div>
       <div class="grat-form">
         <div class="wt-toolbar" role="toolbar" aria-label="أدوات الدفتر">
           <button type="button" class="wt-mode-btn sel" id="wtModeType">⌨️ كتابة</button>
           <button type="button" class="wt-mode-btn" id="wtModePen">🖊️ قلم</button>
+          <button type="button" class="wt-mode-btn" id="wtToggleStickers">⭐ ملصقات</button>
+          <button type="button" class="wt-mode-btn" id="wtTogglePenOpts" aria-label="خيارات القلم">🎨</button>
+          <button type="button" class="wt-mode-btn" id="wtTogglePrompts" aria-label="سؤال يساعدني">💡</button>
+        </div>
+        <div class="wt-toolbar wt-hidden" id="wtPenOpts">
           <input type="color" id="wtPenColor" value="#0f766e" title="لون القلم" style="width:42px;height:34px;padding:2px;border-radius:8px">
           <label style="font-size:.75rem;color:#94a3b8">سمك القلم <input type="range" id="wtPenSize" min="1" max="14" step="1" value="3" style="vertical-align:middle"></label>
           <button type="button" class="secondary-btn" id="wtPenEraser">🧽 ممحاة</button>
           <button type="button" class="secondary-btn" id="wtPenUndo">↩ تراجع</button>
           <button type="button" class="secondary-btn" id="wtPenClear">🗑 مسح الرسم</button>
         </div>
-        <div class="wt-toolbar" id="wtStickerRow" aria-label="ملصقات"></div>
+        <div class="wt-toolbar wt-hidden" id="wtStickerRow" aria-label="ملصقات"></div>
         <div class="wt-page journal-page" id="wtPage" style="padding:0;min-height:0">
           <div class="journal-rings"></div>
           <span class="wt-page-date" id="wtPageDate"></span>
@@ -3189,18 +3193,14 @@
           <canvas id="wtPenCanvas" width="1000" height="760"></canvas>
           <div id="wtStickerLayer"></div>
         </div>
-        <div class="grat-actions">
+        <div class="grat-actions wt-save-row">
           <button type="button" class="primary-btn" data-action="saveWriting" data-t="wtSave"></button>
           <span id="wtSavedMsg" role="status" class="grat-saved"></span>
         </div>
       </div>
       <h4 class="grat-list-title" data-t="wtListTitle"></h4>
       <div class="chip-row" id="wtTools" style="margin-bottom:8px;">
-        <button type="button" class="secondary-btn" data-action="wtSelAll" data-wt="selAll"></button>
-        <button type="button" class="secondary-btn" data-action="wtGroup" data-wt="group"></button>
-        <button type="button" class="secondary-btn" data-action="wtUngroup" data-wt="ungroup"></button>
-        <button type="button" class="secondary-btn" data-action="wtDelSel" data-wt="delSel"></button>
-        <button type="button" class="primary-btn" data-action="wtPrintOpen" data-wt="print"></button>
+        <button type="button" class="secondary-btn" data-action="wtPrintOpen" data-wt="print"></button>
       </div>
       <div id="wtNotebook"></div><ul class="grat-list" id="wtList"></ul>
       <div class="grat-sub" id="gratitudeSection" role="region" aria-labelledby="gratitudeTitle">
@@ -8082,14 +8082,6 @@
           del.dataset.id = entry.id;
           del.textContent = tg("wtDelete") || "×";
           const lead = document.createElement("span");
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.className = "wt-sel";
-          cb.dataset.action = "toggleWtSel";
-          cb.dataset.id = entry.id;
-          cb.checked = wtSel.has(entry.id);
-          cb.style.cssText = "margin-inline-end:8px;vertical-align:middle;";
-          lead.appendChild(cb);
           lead.appendChild(date);
           if (entry.group) {
             const gb = document.createElement("span");
@@ -8128,8 +8120,9 @@
       }
       function renderWtNotebook(){const w=document.getElementById("wtNotebook");if(!w)return;const es=loadWriting();if(!es.length){w.innerHTML="";return;}wtBookIdx=Math.max(0,Math.min(wtBookIdx,es.length-1));const e=es[wtBookIdx];const d=journalDecor();const L=currentLang==="en"?{b:"Writing notebook",p:"Page",pr:"Previous",n:"Next",e:"Edit",d:"Delete",v:"Preview / Print",ix:"Page index"}:currentLang==="fr"?{b:"Carnet d'écriture",p:"Page",pr:"Précédent",n:"Suivant",e:"Modifier",d:"Supprimer",v:"Aperçu / Imprimer",ix:"Index des pages"}:{b:"دفتر العلاج الكتابي",p:"صفحة",pr:"السابق",n:"التالي",e:"تعديل",d:"حذف",v:"معاينة / طباعة",ix:"فهرس الصفحات"};
         const idx=es.map(function(x,i){return '<button type="button" class="secondary-btn" data-action="wtBookGo" data-idx="'+i+'"'+(i===wtBookIdx?' style="outline:2px solid #2dd4bf"':'')+'>'+(i+1)+'</button>'}).join("");
-        w.innerHTML='<h6 style="color:#fde68a;margin:8px 0 0">🗂️ '+escHtml(L.ix)+'</h6><div class="journal-index">'+idx+'</div><div class="journal-page" style="background:'+jPageBg(d)+';font-family:'+escHtml(d.font)+';font-size:'+d.size+'px'+(e.drawing?';min-height:440px':'')+'"><div class="journal-rings"></div><div class="journal-washi" style="background:'+escHtml(d.washi)+'"></div>'+jStickersHtml((d.wtPages[String(e.id)]&&d.wtPages[String(e.id)].length)?d.wtPages[String(e.id)]:(e.stickers||[]),"wt")+'<h5 style="margin:0 0 8px;color:#0f766e;position:relative;z-index:1">📖 '+escHtml(L.b)+" — "+escHtml(fmtEntryDate(e))+"</h5>"+(e.prompt?'<div style="color:#0d9488;font-size:.85rem;position:relative;z-index:1">'+escHtml(e.prompt)+"</div>":"")+'<div style="white-space:pre-wrap;position:relative;z-index:1">'+escHtml(e.text)+'</div>'+(e.drawing?'<img src="'+e.drawing+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2;pointer-events:none">':"")+'<div class="notebook-nav" style="position:relative;z-index:1"><button type="button" class="secondary-btn" data-action="wtBookPrev">‹ '+escHtml(L.pr)+'</button><span>'+escHtml(L.p)+" "+(wtBookIdx+1)+" / "+es.length+'</span><button type="button" class="secondary-btn" data-action="wtBookNext">'+escHtml(L.n)+' ›</button></div><div class="notebook-nav" style="position:relative;z-index:1"><button type="button" class="secondary-btn" data-action="wtBookEdit">✏️ '+escHtml(L.e)+'</button><button type="button" class="secondary-btn" data-action="wtBookDelete">🗑 '+escHtml(L.d)+'</button><button type="button" class="primary-btn" data-action="wtPrintOpen">'+escHtml(L.v)+"</button></div></div>"+journalToolsHtml(d,"wt");
-        bindJournalTools(w,function(){renderWriting();});bindJournalStickers(w,"wt",String(e.id));}
+        w.innerHTML='<h6 style="color:#fde68a;margin:8px 0 0">🗂️ '+escHtml(L.ix)+'</h6><div class="journal-index">'+idx+'</div><div class="journal-page" style="background:'+jPageBg(d)+';font-family:'+escHtml(d.font)+';font-size:'+d.size+'px'+(e.drawing?';min-height:440px':'')+'"><div class="journal-rings"></div><div class="journal-washi" style="background:'+escHtml(d.washi)+'"></div>'+jStickersHtml((d.wtPages[String(e.id)]&&d.wtPages[String(e.id)].length)?d.wtPages[String(e.id)]:(e.stickers||[]),"wt")+'<h5 style="margin:0 0 8px;color:#0f766e;position:relative;z-index:1">📖 '+escHtml(L.b)+" — "+escHtml(fmtEntryDate(e))+"</h5>"+(e.prompt?'<div style="color:#0d9488;font-size:.85rem;position:relative;z-index:1">'+escHtml(e.prompt)+"</div>":"")+'<div style="white-space:pre-wrap;position:relative;z-index:1">'+escHtml(e.text)+'</div>'+(e.drawing?'<img src="'+e.drawing+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2;pointer-events:none">':"")+'<div class="notebook-nav" style="position:relative;z-index:3"><button type="button" class="secondary-btn" data-action="wtBookPrev">‹</button><span>'+escHtml(L.p)+" "+(wtBookIdx+1)+" / "+es.length+'</span><button type="button" class="secondary-btn" data-action="wtBookNext">›</button><button type="button" class="secondary-btn" data-action="wtBookEdit">✏️</button><button type="button" class="secondary-btn" data-action="wtBookDelete">🗑</button><button type="button" class="secondary-btn" id="wtDecorToggle">🎨</button></div></div><div id="wtDecorBox" class="wt-hidden">'+journalToolsHtml(d,"wt")+"</div>";
+        bindJournalTools(w,function(){renderWriting();});bindJournalStickers(w,"wt",String(e.id));
+        const dtg=w.querySelector("#wtDecorToggle");if(dtg)dtg.addEventListener("click",function(){const bx=w.querySelector("#wtDecorBox");if(bx)bx.classList.toggle("wt-hidden");});}
       function flashWt(text, color) {
         const msg = document.getElementById("wtSavedMsg");
         if (!msg) return;
@@ -8178,6 +8171,10 @@
       function wtPenInit() {
         const dt = document.getElementById("wtPageDate");
         if (dt) { try { dt.textContent = new Date().toLocaleDateString(currentLang === "en" ? "en-GB" : currentLang === "fr" ? "fr-FR" : "ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) {} }
+        [["wtToggleStickers","wtStickerRow"],["wtTogglePenOpts","wtPenOpts"],["wtTogglePrompts","wtPromptRow"]].forEach(function (pair) {
+          const b = document.getElementById(pair[0]);
+          if (b && !b.dataset.init) { b.dataset.init = "1"; b.addEventListener("click", function () { const t = document.getElementById(pair[1]); if (t) t.classList.toggle("wt-hidden"); }); }
+        });
         const row = document.getElementById("wtStickerRow");
         if (row && !row.dataset.init) {
           row.dataset.init = "1";
@@ -8219,7 +8216,7 @@
         const stop = function () { drawing = false; };
         cv.addEventListener("pointerup", stop); cv.addEventListener("pointercancel", stop);
         document.getElementById("wtModeType").addEventListener("click", function () { wtPenErase = false; document.getElementById("wtPenEraser").style.outline = ""; wtSetMode(false); });
-        document.getElementById("wtModePen").addEventListener("click", function () { wtSetMode(true); });
+        document.getElementById("wtModePen").addEventListener("click", function () { wtSetMode(true); const o = document.getElementById("wtPenOpts"); if (o) o.classList.remove("wt-hidden"); });
         document.getElementById("wtPenEraser").addEventListener("click", function () { wtPenErase = !wtPenErase; this.style.outline = wtPenErase ? "2px solid #2dd4bf" : ""; if (wtPenErase) wtSetMode(true); });
         document.getElementById("wtPenClear").addEventListener("click", function () { ctx.clearRect(0, 0, cv.width, cv.height); wtPenDirty = false; wtPenUndoStack = []; });
         document.getElementById("wtPenUndo").addEventListener("click", function () {
