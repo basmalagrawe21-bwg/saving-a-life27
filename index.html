@@ -2377,6 +2377,23 @@
       #wtNotebookWrap.wt-full .wt-pagebar label{padding:4px 6px;font-size:.75rem}
       #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 3px;font-size:.75rem}
     }
+    /* v66: page bar definitively inside both edges in every state (disabled/enabled, any page count, before/after save):
+       physical 16px offsets with !important over the layered v58-v65 rules, save space reserved at inline-end,
+       children may shrink/wrap but can never exceed the bar, so no arrow can leave the screen */
+    #wtNotebookWrap.wt-full .wt-pagebar{left:16px!important;right:16px!important;inset-inline-start:auto!important;inset-inline-end:auto!important;width:auto!important;max-width:none!important;box-sizing:border-box;padding:0!important;padding-inline-end:116px!important;gap:5px;flex-wrap:wrap;justify-content:flex-start;align-content:flex-end;pointer-events:none}
+    #wtNotebookWrap.wt-full .wt-pagebar>*{pointer-events:auto;flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
+    #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{white-space:nowrap}
+    #wtNotebookWrap.wt-full .wt-pagebar label{white-space:nowrap}
+    #wtNotebookWrap.wt-full .wt-pagebar select{max-width:64px;box-sizing:border-box}
+    #wtNotebookWrap.wt-full .wt-save-row{inset-inline-end:16px;max-width:100px;box-sizing:border-box}
+    #wtNotebookWrap.wt-full .wt-save-row .primary-btn{max-width:100px;overflow:hidden}
+    #wtNotebookWrap.wt-full #wtInput{padding-bottom:112px}
+    @media (max-width:479px){
+      #wtNotebookWrap.wt-full .wt-pagebar{padding-inline-end:108px!important;gap:4px}
+      #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:6px 8px;font-size:.72rem}
+      #wtNotebookWrap.wt-full .wt-pagebar label{padding:4px 6px;font-size:.75rem}
+      #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 3px;font-size:.75rem;max-width:56px}
+    }
     .wt-page.wt-flip-next{animation:wtFlipNext .35s ease}
     .wt-page.wt-flip-prev{animation:wtFlipPrev .35s ease}
     @keyframes wtFlipNext{from{transform:perspective(900px) rotateY(-14deg) translateX(18px);opacity:.35}to{transform:none;opacity:1}}
@@ -8259,7 +8276,7 @@
         clearTimeout(flashWt._t);
         flashWt._t = setTimeout(function () { msg.style.opacity = "0"; }, 2200);
       }
-      let wtPenDirty = false, wtPenErase = false, wtPenUndoStack = [], wtPageStickers = [], wtPageImages = [], wtFlipping = false;
+      let wtPenDirty = false, wtPenErase = false, wtPenUndoStack = [], wtPageStickers = [], wtPageImages = [], wtFlipping = false, wtPendingPage = null;
       let wtDraftPages = [{ text: "", drawing: "", stickers: [], images: [] }], wtDraftIdx = 0, wtNativeFull = false;
       let wtZoom = { s: 1, x: 0, y: 0 }, wtPinchEndedAt = 0;
       function wtApplyZoom() { const pg = document.getElementById("wtPage"); if (pg) pg.style.transform = (wtZoom.s === 1 && !wtZoom.x && !wtZoom.y) ? "" : "translate(" + wtZoom.x + "px," + wtZoom.y + "px) scale(" + wtZoom.s + ")"; }
@@ -8273,7 +8290,7 @@
       function wtUpdatePageBar() {
         const sel = document.getElementById("wtPageSelect"), tot = document.getElementById("wtPageTotal");
         const prev = document.getElementById("wtPagePrev"), next = document.getElementById("wtPageNext");
-        if (sel) { sel.replaceChildren(); wtDraftPages.forEach(function (_, i) { const o = document.createElement("option"); o.value = i; o.textContent = i + 1; sel.appendChild(o); }); sel.value = wtDraftIdx; }
+        if (sel) { if (sel.options.length !== wtDraftPages.length) { sel.replaceChildren(); wtDraftPages.forEach(function (_, i) { const o = document.createElement("option"); o.value = i + 1; o.textContent = i + 1; sel.appendChild(o); }); } sel.value = String(wtDraftIdx + 1); }
         if (tot) tot.textContent = wtDraftPages.length;
         if (prev) prev.disabled = wtDraftIdx <= 0;
         if (next) next.disabled = wtDraftIdx >= wtDraftPages.length - 1;
@@ -8324,10 +8341,10 @@
           { transform: "perspective(1600px) rotateY(" + to + "deg)", filter: "brightness(.96)", opacity: dir > 0 ? 0.25 : 1 }
         ], { duration: 680, easing: "cubic-bezier(.32,.72,.28,1)", fill: "forwards" });
         shade.animate([{ opacity: dir > 0 ? 0.15 : 0.85 }, { opacity: 0.9, offset: 0.5 }, { opacity: dir > 0 ? 0.9 : 0.1 }], { duration: 680, easing: "ease-in-out", fill: "forwards" });
-        const done = function () { leaf.remove(); if (under) under.remove(); wtFlipping = false; };
+        const done = function () { leaf.remove(); if (under) under.remove(); wtFlipping = false; if (wtPendingPage !== null) { const p = wtPendingPage; wtPendingPage = null; if (p !== wtDraftIdx) wtGoPage(p); } };
         if (anim.finished) anim.finished.then(done).catch(done); else setTimeout(done, 700);
       }
-      function wtGoPage(idx) { if (wtFlipping || idx < 0 || idx >= wtDraftPages.length || idx === wtDraftIdx) return; const dir = idx > wtDraftIdx ? 1 : -1; wtClosePanels(); wtSnapshotPage(); wtFlipTo(idx, dir); }
+      function wtGoPage(idx) { if (idx < 0 || idx >= wtDraftPages.length || idx === wtDraftIdx) { wtPendingPage = null; return; } if (wtFlipping) { wtPendingPage = idx; return; } const dir = idx > wtDraftIdx ? 1 : -1; wtClosePanels(); wtSnapshotPage(); wtFlipTo(idx, dir); }
       function wtNewPage() { if (wtFlipping) return; wtClosePanels(); wtSnapshotPage(); wtDraftPages.push({ text: "", drawing: "", stickers: [], images: [] }); wtFlipTo(wtDraftPages.length - 1, 1); const inp = document.getElementById("wtInput"); const pg = document.getElementById("wtPage"); if (inp && pg && !pg.classList.contains("pen-on")) setTimeout(function () { inp.focus(); }, 700); }
       function wtEnterFull() {
         const wrap = document.getElementById("wtNotebookWrap"); if (!wrap) return;
@@ -8474,7 +8491,7 @@
         const newBtn = document.getElementById("wtPageNew");
         if (newBtn && !newBtn.dataset.init) { newBtn.dataset.init = "1"; newBtn.addEventListener("click", wtNewPage); }
         const pageSel = document.getElementById("wtPageSelect");
-        if (pageSel && !pageSel.dataset.init) { pageSel.dataset.init = "1"; pageSel.addEventListener("change", function () { wtGoPage(parseInt(pageSel.value, 10) || 0); }); }
+        if (pageSel && !pageSel.dataset.init) { pageSel.dataset.init = "1"; pageSel.addEventListener("change", function () { const n = parseInt(pageSel.value, 10); if (!isNaN(n)) wtGoPage(n - 1); }); }
         const addImgBtn = document.getElementById("wtAddImage"), imgInput = document.getElementById("wtImageInput");
         if (addImgBtn && imgInput && !addImgBtn.dataset.init) {
           addImgBtn.dataset.init = "1";
