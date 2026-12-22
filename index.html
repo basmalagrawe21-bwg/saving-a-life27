@@ -2273,6 +2273,24 @@
     #wtNotebookWrap.wt-full .wt-toolbar{margin:4px 0}
     body.wt-full-open{overflow:hidden}
     body.wt-full-open #floatingCompanionDock,body.wt-full-open .bottom-sound-bar{display:none!important}
+    /* v58: in fullscreen the paper page itself fills the screen edge to edge; tools float compactly inside it */
+    #wtNotebookWrap.wt-full{padding:0;background:#fffdf5}
+    #wtNotebookWrap:fullscreen{padding:0;background:#fffdf5}
+    #wtNotebookWrap.wt-full .wt-page{position:absolute;inset:0;margin:0;height:auto;min-height:0;border-radius:0;box-shadow:none}
+    #wtNotebookWrap.wt-full #wtInput{padding-top:82px;padding-bottom:110px}
+    #wtNotebookWrap.wt-full .wt-page-date{top:60px}
+    #wtNotebookWrap.wt-full .wt-toolbar{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));inset-inline:8px;z-index:20;margin:0;padding:5px;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:rgba(10,15,28,.82);border:1px solid rgba(45,212,191,.35);border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    #wtNotebookWrap.wt-full .wt-toolbar::-webkit-scrollbar{display:none}
+    #wtNotebookWrap.wt-full .wt-toolbar .wt-mode-btn{flex:0 0 auto;padding:7px 11px;font-size:.86rem;white-space:nowrap}
+    #wtNotebookWrap.wt-full #wtToggleFull{display:none}
+    #wtNotebookWrap.wt-full #wtPenOpts,#wtNotebookWrap.wt-full #wtStickerRow,#wtNotebookWrap.wt-full #wtPromptRow{top:calc(58px + env(safe-area-inset-top,0px));inset-inline:8px;z-index:19;flex-wrap:wrap;overflow-y:auto;max-height:42dvh;border-radius:18px;padding:8px}
+    #wtNotebookWrap.wt-full #wtPenOpts label{color:#cbd5e1!important}
+    #wtNotebookWrap.wt-full .wt-pagebar{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom,0px));inset-inline-start:8px;z-index:20;margin:0;padding:4px;gap:4px;max-width:calc(100% - 148px);justify-content:flex-start;background:rgba(10,15,28,.82);border:1px solid rgba(45,212,191,.35);border-radius:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:6px 8px;font-size:.78rem;white-space:nowrap}
+    #wtNotebookWrap.wt-full .wt-pagebar select{padding:5px 6px;font-size:.85rem}
+    #wtNotebookWrap.wt-full .wt-save-row{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom,0px));inset-inline-end:8px;z-index:20;margin:0}
+    #wtNotebookWrap.wt-full .wt-save-row .primary-btn{width:auto;padding:11px 18px;font-size:.95rem;border-radius:999px;white-space:nowrap;box-shadow:0 8px 22px rgba(13,148,136,.45)}
+    #wtNotebookWrap.wt-full #wtSavedMsg{position:absolute;bottom:calc(100% + 6px);inset-inline-end:4px;white-space:nowrap;background:rgba(10,15,28,.85);border-radius:999px;padding:3px 10px}
     .wt-page.wt-flip-next{animation:wtFlipNext .35s ease}
     .wt-page.wt-flip-prev{animation:wtFlipPrev .35s ease}
     @keyframes wtFlipNext{from{transform:perspective(900px) rotateY(-14deg) translateX(18px);opacity:.35}to{transform:none;opacity:1}}
