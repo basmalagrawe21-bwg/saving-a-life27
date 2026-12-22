@@ -2261,6 +2261,22 @@
     #wtStickerLayer .j-sticker .j-del{display:block}
     .wt-hidden{display:none!important}
     .wt-save-row .primary-btn{width:100%;padding:14px;font-size:1.05rem}
+    #wtCloseFull{display:none;background:#e11d48;color:#fff;border-color:#e11d48}
+    .wt-pagebar{display:none;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:8px 0;color:#e2e8f0;font-weight:800}
+    .wt-pagebar select{background:#0b1120;color:#e2e8f0;border:1px solid #2dd4bf66;border-radius:999px;padding:8px 10px;font-weight:800;font-size:1rem}
+    .wt-pagebar .wt-mode-btn:disabled{opacity:.35;cursor:default}
+    #wtNotebookWrap.wt-full{position:fixed;inset:0;width:100%;height:100dvh;z-index:99995;background:#0a0f1c;overflow:hidden;padding:10px;box-sizing:border-box;display:flex;flex-direction:column}
+    #wtNotebookWrap:fullscreen{background:#0a0f1c;overflow:hidden;padding:10px;box-sizing:border-box;display:flex;flex-direction:column}
+    #wtNotebookWrap.wt-full .wt-page{flex:1 1 auto;height:auto;min-height:0;margin:6px 0}
+    #wtNotebookWrap.wt-full .wt-pagebar{display:flex}
+    #wtNotebookWrap.wt-full #wtCloseFull{display:inline-block}
+    #wtNotebookWrap.wt-full .wt-toolbar{margin:4px 0}
+    body.wt-full-open{overflow:hidden}
+    body.wt-full-open #floatingCompanionDock,body.wt-full-open .bottom-sound-bar{display:none!important}
+    .wt-page.wt-flip-next{animation:wtFlipNext .35s ease}
+    .wt-page.wt-flip-prev{animation:wtFlipPrev .35s ease}
+    @keyframes wtFlipNext{from{transform:perspective(900px) rotateY(-14deg) translateX(18px);opacity:.35}to{transform:none;opacity:1}}
+    @keyframes wtFlipPrev{from{transform:perspective(900px) rotateY(14deg) translateX(-18px);opacity:.35}to{transform:none;opacity:1}}
     .a4preview{background:#fff;color:#111;width:100%;aspect-ratio:297/210;overflow:auto;border-radius:8px;padding:14px;box-sizing:border-box}
     .a4preview table{width:100%;border-collapse:collapse;font-size:12px}.a4preview th,.a4preview td{border:1px solid #bbb;padding:6px;text-align:start}
     .mood-print-box { border: 1px dashed rgba(253,230,138,.55); border-radius: 16px; padding: 14px; margin: 14px 0; }
@@ -3169,14 +3185,16 @@
     </section>
     <section id="tabWriting" class="tab-panel card" aria-labelledby="wtTitle">
       <div class="section-title"><span aria-hidden="true">✍️</span><span id="wtTitle" data-t="wtTitle">العلاج بالكتابة</span></div>
-      <div class="chip-row wt-hidden" id="wtPromptRow" style="margin:8px 0"></div>
-      <div class="grat-form">
+      <div class="grat-form" id="wtNotebookWrap">
+        <div class="chip-row wt-hidden" id="wtPromptRow" style="margin:8px 0"></div>
         <div class="wt-toolbar" role="toolbar" aria-label="أدوات الدفتر">
           <button type="button" class="wt-mode-btn sel" id="wtModeType">⌨️ كتابة</button>
           <button type="button" class="wt-mode-btn" id="wtModePen">🖊️ قلم</button>
           <button type="button" class="wt-mode-btn" id="wtToggleStickers">⭐ ملصقات</button>
           <button type="button" class="wt-mode-btn" id="wtTogglePenOpts" aria-label="خيارات القلم">🎨</button>
           <button type="button" class="wt-mode-btn" id="wtTogglePrompts" aria-label="سؤال يساعدني">💡</button>
+          <button type="button" class="wt-mode-btn" id="wtToggleFull">⛶ ملء الشاشة</button>
+          <button type="button" class="wt-mode-btn" id="wtCloseFull">✕ إغلاق</button>
         </div>
         <div class="wt-toolbar wt-hidden" id="wtPenOpts">
           <input type="color" id="wtPenColor" value="#0f766e" title="لون القلم" style="width:42px;height:34px;padding:2px;border-radius:8px">
@@ -3192,6 +3210,12 @@
           <textarea id="wtInput" maxlength="5000" data-t-ph="wtPh" placeholder="اكتبي هنا على صفحة الدفتر..."></textarea>
           <canvas id="wtPenCanvas" width="1000" height="760"></canvas>
           <div id="wtStickerLayer"></div>
+        </div>
+        <div class="wt-pagebar" id="wtPageBar">
+          <button type="button" class="wt-mode-btn" id="wtPagePrev">‹ الصفحة السابقة</button>
+          <label>صفحة <select id="wtPageSelect" aria-label="اختر رقم الصفحة"></select> من <span id="wtPageTotal">1</span></label>
+          <button type="button" class="wt-mode-btn" id="wtPageNext">الصفحة التالية ›</button>
+          <button type="button" class="wt-mode-btn" id="wtPageNew">＋ صفحة جديدة</button>
         </div>
         <div class="grat-actions wt-save-row">
           <button type="button" class="primary-btn" data-action="saveWriting" data-t="wtSave"></button>
@@ -8131,6 +8155,46 @@
         flashWt._t = setTimeout(function () { msg.style.opacity = "0"; }, 2200);
       }
       let wtPenDirty = false, wtPenErase = false, wtPenUndoStack = [], wtPageStickers = [];
+      let wtDraftPages = [{ text: "", drawing: "", stickers: [] }], wtDraftIdx = 0, wtNativeFull = false;
+      function wtSnapshotPage() {
+        const inp = document.getElementById("wtInput");
+        wtDraftPages[wtDraftIdx] = { text: inp ? inp.value : "", drawing: wtPenData(), stickers: wtPageStickers.map(function (z) { return Object.assign({}, z); }) };
+      }
+      function wtUpdatePageBar() {
+        const sel = document.getElementById("wtPageSelect"), tot = document.getElementById("wtPageTotal");
+        const prev = document.getElementById("wtPagePrev"), next = document.getElementById("wtPageNext");
+        if (sel) { sel.replaceChildren(); wtDraftPages.forEach(function (_, i) { const o = document.createElement("option"); o.value = i; o.textContent = i + 1; sel.appendChild(o); }); sel.value = wtDraftIdx; }
+        if (tot) tot.textContent = wtDraftPages.length;
+        if (prev) prev.disabled = wtDraftIdx <= 0;
+        if (next) next.disabled = wtDraftIdx >= wtDraftPages.length - 1;
+      }
+      function wtLoadPage(idx, dir) {
+        wtDraftIdx = Math.max(0, Math.min(idx, wtDraftPages.length - 1));
+        const page = wtDraftPages[wtDraftIdx];
+        const inp = document.getElementById("wtInput"); if (inp) inp.value = page.text || "";
+        const cv = document.getElementById("wtPenCanvas");
+        wtPenUndoStack = []; wtPenDirty = !!page.drawing;
+        if (cv) { const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height); if (page.drawing) { const img = new Image(); img.onload = function () { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height); }; img.src = page.drawing; } }
+        wtPageStickers = (page.stickers || []).map(function (z) { return Object.assign({}, z); });
+        wtRenderPageStickers(); wtUpdatePageBar();
+        const pg = document.getElementById("wtPage");
+        if (pg && dir) { pg.classList.remove("wt-flip-next", "wt-flip-prev"); void pg.offsetWidth; pg.classList.add(dir > 0 ? "wt-flip-next" : "wt-flip-prev"); }
+      }
+      function wtGoPage(idx) { if (idx < 0 || idx >= wtDraftPages.length || idx === wtDraftIdx) return; const dir = idx > wtDraftIdx ? 1 : -1; wtSnapshotPage(); wtLoadPage(idx, dir); }
+      function wtNewPage() { wtSnapshotPage(); wtDraftPages.push({ text: "", drawing: "", stickers: [] }); wtLoadPage(wtDraftPages.length - 1, 1); const inp = document.getElementById("wtInput"); const pg = document.getElementById("wtPage"); if (inp && pg && !pg.classList.contains("pen-on")) inp.focus(); }
+      function wtEnterFull() {
+        const wrap = document.getElementById("wtNotebookWrap"); if (!wrap) return;
+        wrap.classList.add("wt-full"); document.body.classList.add("wt-full-open"); wtUpdatePageBar();
+        if (wrap.requestFullscreen && !document.fullscreenElement) { try { const r = wrap.requestFullscreen({ navigationUI: "hide" }); if (r && r.catch) r.catch(function () {}); } catch (e) { try { wrap.requestFullscreen(); } catch (x) {} } }
+        const inp = document.getElementById("wtInput"); const pg = document.getElementById("wtPage");
+        if (inp && pg && !pg.classList.contains("pen-on")) setTimeout(function () { inp.focus(); }, 60);
+      }
+      function wtExitFull() {
+        const wrap = document.getElementById("wtNotebookWrap");
+        if (wrap) wrap.classList.remove("wt-full");
+        document.body.classList.remove("wt-full-open");
+        if (document.fullscreenElement && document.exitFullscreen) { try { const r = document.exitFullscreen(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+      }
       function wtSetMode(pen) {
         const pg = document.getElementById("wtPage"); if (!pg) return;
         pg.classList.toggle("pen-on", !!pen);
@@ -8173,6 +8237,35 @@
           const b = document.getElementById(pair[0]);
           if (b && !b.dataset.init) { b.dataset.init = "1"; b.addEventListener("click", function () { const t = document.getElementById(pair[1]); if (t) t.classList.toggle("wt-hidden"); }); }
         });
+        const fullBtn = document.getElementById("wtToggleFull");
+        if (fullBtn && !fullBtn.dataset.init) { fullBtn.dataset.init = "1"; fullBtn.addEventListener("click", function () { const w = document.getElementById("wtNotebookWrap"); if (w && w.classList.contains("wt-full")) wtExitFull(); else wtEnterFull(); }); }
+        const closeBtn = document.getElementById("wtCloseFull");
+        if (closeBtn && !closeBtn.dataset.init) { closeBtn.dataset.init = "1"; closeBtn.addEventListener("click", wtExitFull); }
+        const prevBtn = document.getElementById("wtPagePrev");
+        if (prevBtn && !prevBtn.dataset.init) { prevBtn.dataset.init = "1"; prevBtn.addEventListener("click", function () { wtGoPage(wtDraftIdx - 1); }); }
+        const nextBtn = document.getElementById("wtPageNext");
+        if (nextBtn && !nextBtn.dataset.init) { nextBtn.dataset.init = "1"; nextBtn.addEventListener("click", function () { wtGoPage(wtDraftIdx + 1); }); }
+        const newBtn = document.getElementById("wtPageNew");
+        if (newBtn && !newBtn.dataset.init) { newBtn.dataset.init = "1"; newBtn.addEventListener("click", wtNewPage); }
+        const pageSel = document.getElementById("wtPageSelect");
+        if (pageSel && !pageSel.dataset.init) { pageSel.dataset.init = "1"; pageSel.addEventListener("change", function () { wtGoPage(parseInt(pageSel.value, 10) || 0); }); }
+        const pageEl = document.getElementById("wtPage");
+        if (pageEl && !pageEl.dataset.swipeInit) {
+          pageEl.dataset.swipeInit = "1";
+          let sx = null, sy = null;
+          pageEl.addEventListener("pointerdown", function (e) { const r = pageEl.getBoundingClientRect(); sx = (e.clientX - r.left < 34 || r.right - e.clientX < 34) ? e.clientX : null; sy = e.clientY; });
+          pageEl.addEventListener("pointerup", function (e) { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 55 && Math.abs(dy) < 45) { if (dx < 0) wtGoPage(wtDraftIdx + 1); else wtGoPage(wtDraftIdx - 1); } });
+        }
+        if (!document.body.dataset.wtFullInit) {
+          document.body.dataset.wtFullInit = "1";
+          document.addEventListener("fullscreenchange", function () {
+            const wrap = document.getElementById("wtNotebookWrap");
+            if (document.fullscreenElement === wrap) wtNativeFull = true;
+            else if (wtNativeFull) { wtNativeFull = false; if (wrap) wrap.classList.remove("wt-full"); document.body.classList.remove("wt-full-open"); }
+          });
+          document.addEventListener("keydown", function (e) { if (e.key === "Escape") { const w = document.getElementById("wtNotebookWrap"); if (w && w.classList.contains("wt-full") && !document.fullscreenElement) wtExitFull(); } });
+        }
+        wtUpdatePageBar();
         const row = document.getElementById("wtStickerRow");
         if (row && !row.dataset.init) {
           row.dataset.init = "1";
@@ -8231,21 +8324,24 @@
       function wtPenReset() {
         const cv = document.getElementById("wtPenCanvas");
         if (cv) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
-        wtPenDirty = false; wtPenUndoStack = []; wtPageStickers = []; wtRenderPageStickers(); wtSetMode(false);
+        wtPenDirty = false; wtPenUndoStack = []; wtPageStickers = []; wtRenderPageStickers();
+        wtDraftPages = [{ text: "", drawing: "", stickers: [] }]; wtDraftIdx = 0; wtUpdatePageBar();
+        wtSetMode(false);
       }
       function saveWriting() {
         const inp = document.getElementById("wtInput");
-        const text = inp ? inp.value.trim().slice(0, 5000) : "";
-        const drawing = wtPenData();
-        if (!text && !drawing && !wtPageStickers.length) { flashWt(tg("wtNeedText"), "#fca5a5"); return; }
+        wtSnapshotPage();
+        const pages = wtDraftPages.map(function (pg) { return { text: (pg.text || "").trim().slice(0, 5000), drawing: pg.drawing || "", stickers: (pg.stickers || []).slice() }; }).filter(function (pg) { return pg.text || pg.drawing || pg.stickers.length; });
+        if (!pages.length) { flashWt(tg("wtNeedText"), "#fca5a5"); return; }
         const prompts = tg("wtPrompts") || [];
         const entries = loadWriting();
-        const newId = String(Date.now());
-        const stickers = wtPageStickers.slice();
-        entries.unshift({ id: newId, date: new Date().toISOString(), prompt: wtPromptIdx >= 0 ? prompts[wtPromptIdx] : "", text: text, drawing: drawing || undefined, stickers: stickers.length ? stickers : undefined });
-        if (stickers.length) { const d = journalDecor(); d.wtPages[newId] = stickers; saveJournalDecor(d); }
-        safeStore.set(WT_KEY, JSON.stringify(entries.slice(0, 365)));
-        inp.value = "";
+        const now = Date.now();
+        const newEntries = pages.map(function (pg, i) { return { id: String(now + i), date: new Date(now + i).toISOString(), prompt: wtPromptIdx >= 0 ? prompts[wtPromptIdx] : "", text: pg.text, drawing: pg.drawing || undefined, stickers: pg.stickers.length ? pg.stickers : undefined }; });
+        const d = journalDecor(); let decorDirty = false;
+        newEntries.forEach(function (e) { if (e.stickers && e.stickers.length) { d.wtPages[e.id] = e.stickers; decorDirty = true; } });
+        if (decorDirty) saveJournalDecor(d);
+        safeStore.set(WT_KEY, JSON.stringify(newEntries.concat(entries).slice(0, 365)));
+        if (inp) inp.value = "";
         wtPenReset();
         wtPromptIdx = -1;
         renderWritingPrompts();
