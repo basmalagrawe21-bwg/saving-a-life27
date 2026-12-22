@@ -2268,7 +2268,6 @@
     #wtNotebookWrap.wt-full{position:fixed;inset:0;width:100%;height:100dvh;z-index:99995;background:#0a0f1c;overflow:hidden;padding:10px;box-sizing:border-box;display:flex;flex-direction:column}
     #wtNotebookWrap:fullscreen{background:#0a0f1c;overflow:hidden;padding:10px;box-sizing:border-box;display:flex;flex-direction:column}
     #wtNotebookWrap.wt-full .wt-page{flex:1 1 auto;height:auto;min-height:0;margin:6px 0}
-    #wtNotebookWrap.wt-full .wt-pagebar{display:flex}
     #wtNotebookWrap.wt-full #wtCloseFull{display:inline-block}
     #wtNotebookWrap.wt-full .wt-toolbar{margin:4px 0}
     body.wt-full-open{overflow:hidden}
@@ -2285,30 +2284,17 @@
     #wtNotebookWrap.wt-full #wtToggleFull{display:none}
     #wtNotebookWrap.wt-full #wtPenOpts,#wtNotebookWrap.wt-full #wtStickerRow,#wtNotebookWrap.wt-full #wtPromptRow{top:calc(58px + env(safe-area-inset-top,0px));inset-inline:8px;z-index:19;flex-wrap:wrap;overflow-y:auto;max-height:42dvh;border-radius:18px;padding:8px}
     #wtNotebookWrap.wt-full #wtPenOpts label{color:#cbd5e1!important}
-    #wtNotebookWrap.wt-full .wt-pagebar{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom,0px));inset-inline-start:8px;z-index:20;margin:0;padding:4px;gap:4px;max-width:calc(100% - 148px);justify-content:flex-start;background:rgba(10,15,28,.82);border:1px solid rgba(45,212,191,.35);border-radius:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-    #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:6px 8px;font-size:.78rem;white-space:nowrap}
-    #wtNotebookWrap.wt-full .wt-pagebar select{padding:5px 6px;font-size:.85rem}
-    #wtNotebookWrap.wt-full .wt-save-row{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom,0px));inset-inline-end:8px;z-index:20;margin:0}
-    #wtNotebookWrap.wt-full .wt-save-row .primary-btn{width:auto;padding:11px 18px;font-size:.95rem;border-radius:999px;white-space:nowrap;box-shadow:0 8px 22px rgba(13,148,136,.45)}
-    #wtNotebookWrap.wt-full #wtSavedMsg{position:absolute;bottom:calc(100% + 6px);inset-inline-end:4px;white-space:nowrap;background:rgba(10,15,28,.85);border-radius:999px;padding:3px 10px}
     /* v59: fullscreen visual fixes only - paper flush to all edges, floating bars fully inside the width, page bar clear of save */
     #wtNotebookWrap.wt-full{margin:0;max-width:none}
     #wtNotebookWrap:fullscreen{margin:0;width:100%;height:100%;max-width:none}
     #wtNotebookWrap.wt-full .wt-page{top:0;right:0;bottom:0;left:0}
     #wtNotebookWrap.wt-full .wt-toolbar{box-sizing:border-box;max-width:calc(100% - 16px)}
-    #wtNotebookWrap.wt-full .wt-pagebar{box-sizing:border-box;max-width:calc(100% - 158px)}
-    #wtNotebookWrap.wt-full .wt-save-row{box-sizing:border-box;max-width:104px}
-    #wtNotebookWrap.wt-full .wt-save-row .primary-btn{max-width:104px;padding-inline:12px}
     @media (max-width:560px){
       #wtNotebookWrap.wt-full .wt-toolbar{flex-wrap:wrap;overflow-x:visible;justify-content:center;border-radius:22px;gap:4px;padding:5px}
       #wtNotebookWrap.wt-full .wt-toolbar .wt-mode-btn{padding:6px 9px;font-size:.8rem}
       #wtNotebookWrap.wt-full #wtInput{padding-top:132px}
       #wtNotebookWrap.wt-full .wt-page-date{top:106px}
       #wtNotebookWrap.wt-full #wtPenOpts,#wtNotebookWrap.wt-full #wtStickerRow,#wtNotebookWrap.wt-full #wtPromptRow{top:calc(104px + env(safe-area-inset-top,0px))}
-      #wtNotebookWrap.wt-full .wt-pagebar{max-width:calc(100% - 124px);gap:3px;padding:4px}
-      #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:5px 7px;font-size:.74rem}
-      #wtNotebookWrap.wt-full .wt-pagebar select{padding:4px 5px;font-size:.8rem}
-      #wtNotebookWrap.wt-full .wt-save-row .primary-btn{padding:10px 12px;font-size:.9rem}
     }
     /* v59b: text sits on the ruled lines (36px normal offset mod 32px period), collapsible bars, pinch zoom */
     #wtNotebookWrap.wt-full #wtInput{padding-top:100px;padding-bottom:100px;line-height:32px}
@@ -2332,12 +2318,6 @@
     #wtNotebookWrap.wt-full #wtPenOpts,#wtNotebookWrap.wt-full #wtStickerRow,#wtNotebookWrap.wt-full #wtPromptRow{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));inset-inline:10px;background:rgba(10,15,28,.88);border:1px solid rgba(45,212,191,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
     #wtNotebookWrap.wt-full .journal-rings{inset-inline-start:12px}
     #wtNotebookWrap.wt-full .wt-page:before{inset-inline-start:42px}
-    #wtNotebookWrap.wt-full .wt-pagebar{background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;inset-inline-start:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 126px);padding:2px}
-    #wtNotebookWrap.wt-full .wt-pagebar label{background:rgba(10,15,28,.82);border-radius:999px;padding:5px 9px}
-    #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{box-shadow:0 4px 14px rgba(10,15,28,.28)}
-    #wtNotebookWrap.wt-full .wt-save-row{inset-inline-end:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:none}
-    #wtNotebookWrap.wt-full .wt-save-row .primary-btn{width:auto;max-width:none;padding:11px 16px;font-size:0;box-sizing:border-box}
-    #wtNotebookWrap.wt-full .wt-save-row .primary-btn::after{content:"💾 حفظ";font-size:.95rem}
     #wtShowBars{top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px}
     #wtNotebookWrap.wt-full.wt-bars-hidden #wtInput{padding-top:36px;padding-bottom:68px}
     #wtNotebookWrap.wt-full.wt-bars-hidden .wt-page-date{top:22px;inset-inline-end:78px}
@@ -2348,52 +2328,27 @@
       #wtNotebookWrap.wt-full #wtPenOpts,#wtNotebookWrap.wt-full #wtStickerRow,#wtNotebookWrap.wt-full #wtPromptRow{top:calc(92px + env(safe-area-inset-top,0px))}
     }
     /* v61: page bar definite width fully inside narrow screens clear of save; panels hidden with bars */
-    #wtNotebookWrap.wt-full .wt-pagebar{inset-inline-start:10px;inset-inline-end:126px;width:auto;max-width:none;flex-wrap:wrap;justify-content:flex-start;align-content:flex-end;pointer-events:none}
-    #wtNotebookWrap.wt-full .wt-pagebar>*{pointer-events:auto;flex:0 1 auto;min-width:0}
-    #wtNotebookWrap.wt-full .wt-pagebar label{white-space:nowrap}
     #wtNotebookWrap.wt-full.wt-bars-hidden #wtPenOpts,#wtNotebookWrap.wt-full.wt-bars-hidden #wtStickerRow,#wtNotebookWrap.wt-full.wt-bars-hidden #wtPromptRow{display:none!important}
-    @media (max-width:479px){
-      #wtNotebookWrap.wt-full .wt-pagebar{gap:3px;padding:2px}
-      #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:5px 7px;font-size:.72rem}
-      #wtNotebookWrap.wt-full .wt-pagebar label{padding:4px 7px;font-size:.78rem}
-      #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 4px;font-size:.78rem}
-    }
     /* v64: page bar children wrap instead of shrinking/clipping at the edge; clear margin both sides, clear of save */
-    #wtNotebookWrap.wt-full .wt-pagebar{box-sizing:border-box;inset-inline-start:12px;inset-inline-end:122px}
-    #wtNotebookWrap.wt-full .wt-pagebar>*{flex:0 0 auto;max-width:100%;box-sizing:border-box}
-    @media (max-width:479px){
-      #wtNotebookWrap.wt-full .wt-pagebar{gap:4px}
-      #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:5px 6px;font-size:.7rem}
-      #wtNotebookWrap.wt-full .wt-pagebar label{padding:4px 6px;font-size:.75rem}
-      #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 3px;font-size:.75rem}
-    }
     /* v65: page bar pinned by physical left/right with clear margins; save space reserved at inline-end so nothing clips at either edge */
-    #wtNotebookWrap.wt-full .wt-pagebar{left:12px;right:12px;inset-inline-start:auto;inset-inline-end:auto;width:auto;max-width:none;box-sizing:border-box;padding:2px;padding-inline-end:104px;justify-content:flex-start;align-content:flex-end}
-    #wtNotebookWrap.wt-full .wt-pagebar>*{flex:0 0 auto;max-width:100%;box-sizing:border-box}
-    #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{white-space:nowrap}
-    @media (max-width:479px){
-      #wtNotebookWrap.wt-full .wt-pagebar{gap:4px;padding-inline-end:100px}
-      #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:6px 8px;font-size:.72rem}
-      #wtNotebookWrap.wt-full .wt-pagebar label{padding:4px 6px;font-size:.75rem}
-      #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 3px;font-size:.75rem}
-    }
-    /* v66: page bar definitively inside both edges in every state (disabled/enabled, any page count, before/after save):
-       physical 16px offsets with !important over the layered v58-v65 rules, save space reserved at inline-end,
-       children may shrink/wrap but can never exceed the bar, so no arrow can leave the screen */
-    #wtNotebookWrap.wt-full .wt-pagebar{left:16px!important;right:16px!important;inset-inline-start:auto!important;inset-inline-end:auto!important;width:auto!important;max-width:none!important;box-sizing:border-box;padding:0!important;padding-inline-end:116px!important;gap:5px;flex-wrap:wrap;justify-content:flex-start;align-content:flex-end;pointer-events:none}
-    #wtNotebookWrap.wt-full .wt-pagebar>*{pointer-events:auto;flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
-    #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{white-space:nowrap}
-    #wtNotebookWrap.wt-full .wt-pagebar label{white-space:nowrap}
-    #wtNotebookWrap.wt-full .wt-pagebar select{max-width:64px;box-sizing:border-box}
-    #wtNotebookWrap.wt-full .wt-save-row{inset-inline-end:16px;max-width:100px;box-sizing:border-box}
-    #wtNotebookWrap.wt-full .wt-save-row .primary-btn{max-width:100px;overflow:hidden}
-    #wtNotebookWrap.wt-full #wtInput{padding-bottom:112px}
-    @media (max-width:479px){
-      #wtNotebookWrap.wt-full .wt-pagebar{padding-inline-end:108px!important;gap:4px}
-      #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:6px 8px;font-size:.72rem}
-      #wtNotebookWrap.wt-full .wt-pagebar label{padding:4px 6px;font-size:.75rem}
-      #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 3px;font-size:.75rem;max-width:56px}
-    }
+    /* v67: ONE page-bar rule set (all layered v58-v66 pagebar/save rules removed).
+       Root cause of the clipped prev arrow: the bar content (~300px) is wider than the
+       content box left after reserving save space (~250px at 390px), so flex children
+       shrank (flex:0 1 auto;min-width:0) with overflow:hidden+nowrap and the button text
+       clipped inside the button itself, varying with label width/page count.
+       Now: bar fixed to the viewport 12px from both edges, children never shrink and
+       never clip, wrapping to a second row on narrow screens; save space reserved at
+       inline-end so the wrapped rows stay clear of the save pill. */
+    #wtNotebookWrap.wt-full .wt-pagebar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-start;align-content:flex-end;margin:0;padding:2px;padding-inline-end:104px;box-sizing:border-box;pointer-events:none}
+    #wtNotebookWrap.wt-full .wt-pagebar>*{pointer-events:auto;flex:0 0 auto;box-sizing:border-box}
+    #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:6px 9px;font-size:.78rem;white-space:nowrap;box-shadow:0 4px 14px rgba(10,15,28,.28)}
+    #wtNotebookWrap.wt-full .wt-pagebar label{display:flex;align-items:center;gap:4px;background:rgba(10,15,28,.82);border-radius:999px;padding:4px 8px;font-size:.8rem;white-space:nowrap}
+    #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 4px;font-size:.8rem;max-width:58px;box-sizing:border-box}
+    #wtNotebookWrap.wt-full .wt-save-row{position:fixed;inset-inline-end:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;box-sizing:border-box}
+    #wtNotebookWrap.wt-full .wt-save-row .primary-btn{width:auto;max-width:96px;padding:11px 14px;font-size:0;white-space:nowrap;border-radius:999px;box-sizing:border-box;box-shadow:0 8px 22px rgba(13,148,136,.45)}
+    #wtNotebookWrap.wt-full .wt-save-row .primary-btn::after{content:"💾 حفظ";font-size:.95rem}
+    #wtNotebookWrap.wt-full #wtSavedMsg{position:absolute;bottom:calc(100% + 6px);inset-inline-end:4px;white-space:nowrap;background:rgba(10,15,28,.85);border-radius:999px;padding:3px 10px}
+    #wtNotebookWrap.wt-full #wtInput{padding-bottom:132px}
     .wt-page.wt-flip-next{animation:wtFlipNext .35s ease}
     .wt-page.wt-flip-prev{animation:wtFlipPrev .35s ease}
     @keyframes wtFlipNext{from{transform:perspective(900px) rotateY(-14deg) translateX(18px);opacity:.35}to{transform:none;opacity:1}}
