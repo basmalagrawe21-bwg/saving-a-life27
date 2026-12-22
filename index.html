@@ -2706,7 +2706,7 @@
           </div>
         </div>
         <div class="companion-stage" id="mainCompanionStage">
-          <div id="avatar3d" class="avatar-3d-wrap" data-action="toggleCompanionSpeech" role="button" tabindex="0" aria-label="Companion"></div>
+          <div id="avatar3d" class="avatar-3d-wrap" data-action="hugCompanion" role="button" tabindex="0" aria-label="Companion"></div>
           <div id="companionNameDisplay" style="font-weight:800; font-size:1.08rem; color:#f8fafc;">رفيق السكينة والأمان</div>
           <div id="companionQuoteDisplay" style="font-size:0.92rem; color:#e2e8f0; margin:6px auto 12px; max-width:540px; min-height:44px; transition:opacity 0.2s ease;">
             «أَنْتِ بِأَمَانٍ الْآن.. خُذِي نَفَسًا هَادِئًا، وَأَنَا بِجَانِبِكِ خُطْوَةً بِخُطْوَة.»
@@ -2774,7 +2774,7 @@
       </section>
       <section class="card" id="chatCard">
         <div class="section-title"><span>💬</span><span id="uiChatTitle">تحدّثي مع رفيقكِ الذكي</span><button type="button" class="chat-fs-btn" id="btnChatFullscreen" data-action="toggleChatFullscreen" title="ملء الشاشة / Fullscreen" aria-label="ملء الشاشة / Fullscreen">⛶</button></div>
-        <p class="section-desc" id="uiChatDesc">اكتبي ما تشعرين به أو تحدّثي عبر الميكروفون، وسيجيبكِ رفيقكِ بصوتٍ بشريّ دافئ وطبيعي.</p>
+        <p class="section-desc" id="uiChatDesc">اكتبي ما تشعرين به أو تحدّثي عبر الميكروفون، وسيجيبكِ رفيقكِ كتابةً.</p>
         <p id="geminiPrivacy" class="section-desc" style="margin:8px 0;"></p>
         <div id="geminiStatus" role="status" class="section-desc" style="margin:0 0 8px;"></div>
         <div class="mood-bar">
@@ -2865,7 +2865,6 @@
           <textarea id="calmLetterInput" class="textarea-input" rows="3" placeholder="اكتبي رسالة تشجيع لنفسكِ وقت هدوئكِ..."></textarea>
           <div style="display:flex; gap:6px; margin-top:8px;">
             <button type="button" class="primary-btn" data-action="saveCalmLetter" id="uiBtnSaveLetter">حفظ الرسالة</button>
-            <button type="button" class="secondary-btn" data-action="readCalmLetter" id="uiBtnReadLetter">قراءة بصوت</button>
           </div>
         </div>
         <div class="skill-box">
@@ -2878,7 +2877,7 @@
     <!-- SECTION 4: BREATHING & GUIDED NATURE VIDEO -->
     <section id="tabBreath" class="tab-panel card">
       <div class="section-title"><span>🌬️</span><span id="uiBreathTitle">التنفس التفاعلي ومشاهد الطبيعة الموجهة</span></div>
-      <p class="section-desc" id="uiBreathDesc">تنفّسي مع الإيقاع الهادئ أو شاهدي مشهداً طبيعياً حياً مع إمكانية تفعيل أو إلغاء التعليق الصوتي.</p>
+      <p class="section-desc" id="uiBreathDesc">تنفّسي مع الإيقاع الهادئ أو شاهدي مشهداً طبيعياً حياً.</p>
       <div class="breath-circle-wrap">
         <div id="breathOrb" class="breath-orb">جاهزة</div>
         <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; justify-content:center;">
@@ -2899,16 +2898,7 @@
         </ul>
       </details>
       <hr style="border:none; border-top:1px solid var(--border-soft); margin:16px 0;" />
-      <div class="section-title" style="font-size:1rem;"><span>🏞️</span><span id="uiGuidedSceneTitle">فيديوهات الطبيعة الحية + خيار التعليق الصوتي</span></div>
-      <div class="narration-toggle-bar">
-        <div style="font-size:0.82rem; font-weight:700; color:#e2e8f0;">
-          <span>🎙️</span> <span id="uiVideoNarrationLabel">التعليق الصوتي المرافق لمشاهد الطبيعة:</span>
-        </div>
-        <button type="button" class="btn-pill mode-on" id="btnToggleVideoNarration" data-action="toggleVideoNarration">
-          <span id="uiVideoNarrationIcon">🔊</span>
-          <span id="uiVideoNarrationText">التعليق الصوتي: مُفعّل</span>
-        </button>
-      </div>
+      <div class="section-title" style="font-size:1rem;"><span>🏞️</span><span id="uiGuidedSceneTitle">فيديوهات الطبيعة الحية</span></div>
       <div id="natureViewport" class="nature-viewport">
         <img id="naturePhotoImg" class="nature-photo-layer"
              src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1920&q=90"
@@ -2923,6 +2913,7 @@
           </button></span>
         </div>
       </div>
+
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="primary-btn" data-action="startGuidedScene" data-scene="rainforest">🌲 <span data-t="sceneForest">غابة ممطرة</span></button>
         <button type="button" class="primary-btn" data-action="startGuidedScene" data-scene="sunsetsea">🌅 <span data-t="sceneSea">غروب البحر</span></button>
@@ -3116,8 +3107,8 @@
           <button type="button" class="primary-btn" data-action="nextBodyScan">⏭️ <span data-t="btnNextPart">الجزء التالي</span></button>
         </div>
         <div class="skill-box">
-          <h4>🌌 <span data-t="slNight">صوت المطر الليلي + توجيه النوم</span></h4>
-          <p id="uiSlNightDesc">يشغّل صوت المطر الهادئ مع توجيه صوتي يرافقكِ حتى تغفو عيناكِ.</p>
+          <h4>🌌 <span data-t="slNight">صوت المطر الليلي</span></h4>
+          <p id="uiSlNightDesc">يشغّل صوت المطر الهادئ حتى تغفو عيناكِ.</p>
           <button type="button" class="primary-btn" data-action="startSleepRoutine">🌙 <span data-t="btnSleepMode">تشغيل جلسة النوم</span></button>
         </div>
       </div>
@@ -3434,11 +3425,8 @@
         </div>
       </div>
       <div>
-        <div class="drawer-section-label" id="uiSettingsLabel">⚙️ إعدادات الصوت والجنس واللغة</div>
+        <div class="drawer-section-label" id="uiSettingsLabel">⚙️ إعدادات الجنس واللغة</div>
         <div class="drawer-group">
-          <input type="checkbox" id="autoSpeakCheck" checked hidden />
-          <input type="file" id="personaFileInput" accept="audio/*" style="display:none;" />
-          <div id="personaStudioGrid" style="display:none;"></div>
           
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn-pill" data-action="toggleLowStim" style="flex:1; justify-content:center;">
@@ -3559,7 +3547,7 @@
           termsHtmlF: "<h4 style=\"color: #c4b5fd;\">شروط الاستخدام وإخلاء المسؤولية</h4>\n          <ul>\n            <li><strong>الغرض من المنصة:</strong> «غيمة» مساحة رقمية داعمة للاسترخاء والتنفس وتنظيم المشاعر، ولا تُعد بديلاً عن التشخيص أو العلاج الطبي والنفسي المتخصص.</li>\n            <li><strong>حالات الطوارئ:</strong> عند التعرض لأزمة نفسية حادة أو خطر فوري، يُرجى استخدام زر <strong>الطوارئ</strong> والاتصال بخدمات الطوارئ والدعم المعتمدة في بلدكِ فوراً.</li>\n            <li><strong>الملكية الفكرية:</strong> التصميم والفكرة والكود البرمجي ملكية فكرية محفوظة لـ <strong>Basmala Garawy</strong>؛ يُسمح بالاستخدام الشخصي غير التجاري ويُمنع النسخ أو إعادة النشر التجاري دون إذن مسبق.</li>\n          </ul>",
           termsHtmlM: "<h4 style=\"color: #c4b5fd;\">شروط الاستخدام وإخلاء المسؤولية</h4>\n          <ul>\n            <li><strong>الغرض من المنصة:</strong> «غيمة» مساحة رقمية داعمة للاسترخاء والتنفس وتنظيم المشاعر، ولا تُعد بديلاً عن التشخيص أو العلاج الطبي والنفسي المتخصص.</li>\n            <li><strong>حالات الطوارئ:</strong> عند التعرض لأزمة نفسية حادة أو خطر فوري، يُرجى استخدام زر <strong>الطوارئ</strong> والاتصال بخدمات الطوارئ والدعم المعتمدة في بلدكَ فوراً.</li>\n            <li><strong>الملكية الفكرية:</strong> التصميم والفكرة والكود البرمجي ملكية فكرية محفوظة لـ <strong>Basmala Garawy</strong>؛ يُسمح بالاستخدام الشخصي غير التجاري ويُمنع النسخ أو إعادة النشر التجاري دون إذن مسبق.</li>\n          </ul>",
           dir: "rtl", speech: "ar-SA",
-          mo: {"compNameLabel": "سمِّ رفيقك", "compNamePh": "اكتب الاسم هنا...", "b4dtChecklistDesc": "نفّذ الخطوات التالية بالترتيب أثناء التمرين لكسر دائرة الخوف:", "gratDesc": "كل يوم، اكتب ثلاثة أشياء جميلة حدثت لك، مهما كانت صغيرة. الامتنان يذكّر القلب بنعم الله.", "gratPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "gratPh2": "٢. شخص أنا ممتن لوجوده...", "gratEmpty": "دفترك فارغ الآن. ابدأ بأول صفحة اليوم.", "gratNeedOne": "اكتب شيئًا واحدًا على الأقل.", "gratDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "artDesc": "اختر أشكال تلوين متعددة ولون أو مشهد خلفية للرسمة، ثم حوّل الرسمة كلها فوراً لصورة ثلاثية الأبعاد حية قابلة للطباعة والنشر.", "colorMoodBadge": "✨ ألوان متناغمة لمزاجك", "lotusStage2": "تتفتح البتلات الوسطى بنعومة.. تنفسك يمنحها الحياة", "moodCalm": "هادئ", "panicBreathDesc": "اضغط ابدأ وتابع الكرة: شهيق ٤ ثوانٍ من الأنف إلى البطن، ثم زفير بطيء ٦ ثوانٍ بلا حبس للنفس.", "btnPanicBreathStart": "ابدأ التنفّس", "panicBreathReady": "جاهز", "panicGroundIntro": "اضغط لبدء رحلة حسّية قصيرة تعيدك للحظة الحالية خطوة بخطوة.", "btnPanicGroundReset": "ابدأ من جديد", "panicGroundDone": "أَحْسَنْتَ! أَعَدْتَ رَبْطَ نَفْسِكَ بِالْحَاضِرِ خُطْوَةً بِخُطْوَةٍ. 🌿", "panicMuscleReady": "اضغط لتبدأ", "btnPanicMuscleStart": "ابدأ ٣ جولات", "panicMuscleTense": "⚡ اِقْبِضْ قَبْضَتَيْكَ بِقُوَّةٍ...", "panicMuscleRelease": "🌊 أَرْخِ يَدَيْكَ تَمَامًا وَاشْعُرْ بِالْفَرْقِ...", "panicMuscleDoneMsg": "رَائِعٌ، انْتَهَتِ الْجَوْلَاتُ الثَّلَاثُ. لَاحِظِ الْفَرْقَ فِي جِسْمِكَ الْآنَ.", "panicJournalPlaceholder": "دوّن هنا ما الذي أتجنّبه، وما الذي أخشى حدوثه...", "breathDesc": "تنفّس مع الإيقاع الهادئ أو شاهد مشهداً طبيعياً حياً مع إمكانية تفعيل أو إلغاء التعليق الصوتي.", "gratNoSel": "حدد صفحة واحدة على الأقل أولاً.", "wtDesc": "اكتب ما في قلبك بحرية، فالكتابة تفرّغ الأفكار وتمنحك وضوحاً وهدوءاً. اختر سؤالاً يساعدك على البدء أو اكتب ما تشاء.", "wtPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "wtPromptLabel": "اختر سؤالاً للبدء (اختياري):", "wtPh": "اكتب هنا بحرية، لا أحد يقرأ سواك...", "wtEmpty": "لا توجد صفحات بعد. ابدأ بأول صفحة.", "wtNeedText": "اكتب شيئاً أولاً.", "wtDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "wtPrompts": ["ما الذي يثقل قلبك الآن؟ اكتبه كما هو دون ترتيب.", "اكتب رسالة لنفسك قبل عام تطمئنه فيها.", "ما الذي تحتاجه اليوم، وما أصغر خطوة تقدر عليها؟", "صف شعورك كأنه طقس: غائم، ممطر، مشمس؟ ولماذا؟", "اكتب عن شيء تغلبتَ عليه سابقاً وما الذي ساعدك."], "guideHtml": "<p>مرحباً بك في «غيمة». دليل سريع لكل الأدوات:</p><ul>\n<li><strong>الشريط العلوي:</strong> بدّل اللغة (العربية، English، Français) والجنس لتتغير كل النصوص تلقائياً، واضغط على اسم الموقع للعودة إلى الرئيسية، وزر 🔇 يوقف كل الأصوات فوراً، وزر الطوارئ للمساعدة العاجلة.</li>\n<li><strong>غيمة:</strong> اكتب أو تحدّث بالميكروفون، واختر الرفيق وأخبره باسمك ومزاجك. اضغط عليه للطبطبة. وضع «التحدث أثناء التنقل» يُبقي الحوار مستمراً.</li>\n<li><strong>دفتر الامتنان:</strong> اكتب ثلاثة أشياء جميلة يومياً، ثم صدّر صفحاتك بصيغة ملف نصي أو مستند للطباعة أو اطبعها (الكل أو المحدد). كل شيء يُحفظ على جهازك فقط.</li>\n<li><strong>العلاج بالكتابة:</strong> اختر سؤالاً أو اكتب بحرية ثم احفظ الصفحة؛ تبقى على جهازك فقط.</li>\n<li><strong>أصوات الطبيعة:</strong> أصوات بلا موسيقى مع التحكم بالمستوى وملف صوتي خاص؛ لكل صوت زر ⏹ لإيقافه.</li>\n<li><strong>حقيبة الأمان:</strong> عدّاد اللحظة، تهدئة صامتة وسط الناس، رسالة لنفسك، وإفراغ الأفكار المتلاشي.</li>\n<li><strong>التنفس والطبيعة:</strong> تنفس التهدئة والمربع مع عدّ صوتي بالثواني، ومشاهد طبيعة حية مع تعليق صوتي اختياري وتكبير 🔍+ وتصغير 🔍-.</li>\n<li><strong>العلاج بالفن:</strong> ارسم بالفرشاة أو الظلال أو الممحاة، واختر القوالب والخلفيات وألوان المزاج، وحوّل الرسمة إلى مجسّم ثلاثي الأبعاد حي، ثم احفظها أو شاركها أو اطبعها، مع تكبير وتصغير 🔍.</li>\n<li><strong>مهارات التوازن:</strong> التوقّف وتهدئة الجسد والوعي والاحتضان والتأريض بالحواس وإعادة صياغة الأفكار مع توجيه صوتي.</li>\n<li><strong>نوبات الهلع:</strong> أدوات فورية وبرنامج بيرغن للتعرّض مع مؤقت وقائمة خطوات ومتابعة الوقاية اليومية. تمارين التعرّض الجسدي بإشراف مختص.</li>\n<li><strong>النوم والأرق:</strong> تنفس 4-7-8 ومسح الجسد ومطر ليلي مع توجيه صوتي.</li>\n<li><strong>تنبيه:</strong> الموقع داعم وليس بديلاً عن العلاج المتخصص. في الخطر الفوري اضغط زر الطوارئ أو اتصل بالطوارئ 112.</li></ul>"},
+          mo: {"compNameLabel": "سمِّ رفيقك", "compNamePh": "اكتب الاسم هنا...", "b4dtChecklistDesc": "نفّذ الخطوات التالية بالترتيب أثناء التمرين لكسر دائرة الخوف:", "gratDesc": "كل يوم، اكتب ثلاثة أشياء جميلة حدثت لك، مهما كانت صغيرة. الامتنان يذكّر القلب بنعم الله.", "gratPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "gratPh2": "٢. شخص أنا ممتن لوجوده...", "gratEmpty": "دفترك فارغ الآن. ابدأ بأول صفحة اليوم.", "gratNeedOne": "اكتب شيئًا واحدًا على الأقل.", "gratDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "artDesc": "اختر أشكال تلوين متعددة ولون أو مشهد خلفية للرسمة، ثم حوّل الرسمة كلها فوراً لصورة ثلاثية الأبعاد حية قابلة للطباعة والنشر.", "colorMoodBadge": "✨ ألوان متناغمة لمزاجك", "lotusStage2": "تتفتح البتلات الوسطى بنعومة.. تنفسك يمنحها الحياة", "moodCalm": "هادئ", "panicBreathDesc": "اضغط ابدأ وتابع الكرة: شهيق ٤ ثوانٍ من الأنف إلى البطن، ثم زفير بطيء ٦ ثوانٍ بلا حبس للنفس.", "btnPanicBreathStart": "ابدأ التنفّس", "panicBreathReady": "جاهز", "panicGroundIntro": "اضغط لبدء رحلة حسّية قصيرة تعيدك للحظة الحالية خطوة بخطوة.", "btnPanicGroundReset": "ابدأ من جديد", "panicGroundDone": "أَحْسَنْتَ! أَعَدْتَ رَبْطَ نَفْسِكَ بِالْحَاضِرِ خُطْوَةً بِخُطْوَةٍ. 🌿", "panicMuscleReady": "اضغط لتبدأ", "btnPanicMuscleStart": "ابدأ ٣ جولات", "panicMuscleTense": "⚡ اِقْبِضْ قَبْضَتَيْكَ بِقُوَّةٍ...", "panicMuscleRelease": "🌊 أَرْخِ يَدَيْكَ تَمَامًا وَاشْعُرْ بِالْفَرْقِ...", "panicMuscleDoneMsg": "رَائِعٌ، انْتَهَتِ الْجَوْلَاتُ الثَّلَاثُ. لَاحِظِ الْفَرْقَ فِي جِسْمِكَ الْآنَ.", "panicJournalPlaceholder": "دوّن هنا ما الذي أتجنّبه، وما الذي أخشى حدوثه...", "breathDesc": "تنفّس مع الإيقاع الهادئ أو شاهد مشهداً طبيعياً حياً.", "gratNoSel": "حدد صفحة واحدة على الأقل أولاً.", "wtDesc": "اكتب ما في قلبك بحرية، فالكتابة تفرّغ الأفكار وتمنحك وضوحاً وهدوءاً. اختر سؤالاً يساعدك على البدء أو اكتب ما تشاء.", "wtPrivacy": "🔒 ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل لأي مكان.", "wtPromptLabel": "اختر سؤالاً للبدء (اختياري):", "wtPh": "اكتب هنا بحرية، لا أحد يقرأ سواك...", "wtEmpty": "لا توجد صفحات بعد. ابدأ بأول صفحة.", "wtNeedText": "اكتب شيئاً أولاً.", "wtDeleteConfirm": "هل تريد حذف هذه الصفحة؟", "wtPrompts": ["ما الذي يثقل قلبك الآن؟ اكتبه كما هو دون ترتيب.", "اكتب رسالة لنفسك قبل عام تطمئنه فيها.", "ما الذي تحتاجه اليوم، وما أصغر خطوة تقدر عليها؟", "صف شعورك كأنه طقس: غائم، ممطر، مشمس؟ ولماذا؟", "اكتب عن شيء تغلبتَ عليه سابقاً وما الذي ساعدك."], "guideHtml": "<p>مرحباً بك في «غيمة». دليل سريع لكل الأدوات:</p><ul>\n<li><strong>الشريط العلوي:</strong> بدّل اللغة (العربية، English، Français) والجنس لتتغير كل النصوص تلقائياً، واضغط على اسم الموقع للعودة إلى الرئيسية، وزر 🔇 يوقف كل الأصوات فوراً، وزر الطوارئ للمساعدة العاجلة.</li>\n<li><strong>غيمة:</strong> اكتب أو تحدّث بالميكروفون، واختر الرفيق وأخبره باسمك ومزاجك. اضغط عليه للطبطبة. </li>\n<li><strong>دفتر الامتنان:</strong> اكتب ثلاثة أشياء جميلة يومياً، ثم صدّر صفحاتك بصيغة ملف نصي أو مستند للطباعة أو اطبعها (الكل أو المحدد). كل شيء يُحفظ على جهازك فقط.</li>\n<li><strong>العلاج بالكتابة:</strong> اختر سؤالاً أو اكتب بحرية ثم احفظ الصفحة؛ تبقى على جهازك فقط.</li>\n<li><strong>أصوات الطبيعة:</strong> أصوات بلا موسيقى مع التحكم بالمستوى وملف صوتي خاص؛ لكل صوت زر ⏹ لإيقافه.</li>\n<li><strong>حقيبة الأمان:</strong> عدّاد اللحظة، تهدئة صامتة وسط الناس، رسالة لنفسك، وإفراغ الأفكار المتلاشي.</li>\n<li><strong>التنفس والطبيعة:</strong> تنفس التهدئة والمربع، ومشاهد طبيعة حية وتكبير 🔍+ وتصغير 🔍-.</li>\n<li><strong>العلاج بالفن:</strong> ارسم بالفرشاة أو الظلال أو الممحاة، واختر القوالب والخلفيات وألوان المزاج، وحوّل الرسمة إلى مجسّم ثلاثي الأبعاد حي، ثم احفظها أو شاركها أو اطبعها، مع تكبير وتصغير 🔍.</li>\n<li><strong>مهارات التوازن:</strong> التوقّف وتهدئة الجسد والوعي والاحتضان والتأريض بالحواس وإعادة صياغة الأفكار.</li>\n<li><strong>نوبات الهلع:</strong> أدوات فورية وبرنامج بيرغن للتعرّض مع مؤقت وقائمة خطوات ومتابعة الوقاية اليومية. تمارين التعرّض الجسدي بإشراف مختص.</li>\n<li><strong>النوم والأرق:</strong> تنفس 4-7-8 ومسح الجسد ومطر ليلي.</li>\n<li><strong>تنبيه:</strong> الموقع داعم وليس بديلاً عن العلاج المتخصص. في الخطر الفوري اضغط زر الطوارئ أو اتصل بالطوارئ 112.</li></ul>"},
           navStopAll: "🔇 إيقاف كل الأصوات",
           gratScopeAll: "كل الصفحات",
           gratScopeSel: "الصفحات المحددة",
@@ -3582,11 +3570,11 @@
           wtDeleteConfirm: "هل تريدين حذف هذه الصفحة؟",
           wtPrompts: ["ما الذي يثقل قلبكِ الآن؟ اكتبيه كما هو دون ترتيب.", "اكتبي رسالة لنفسكِ قبل عام تطمئنينها فيها.", "ما الذي تحتاجينه اليوم، وما أصغر خطوة تقدرين عليها؟", "صفي شعوركِ كأنه طقس: غائم، ممطر، مشمس؟ ولماذا؟", "اكتبي عن شيء تغلبتِ عليه سابقاً وما الذي ساعدكِ."],
           guideTitle: "دليل الاستخدام",
-          guideHtml: "<p>مرحباً بكِ في «غيمة». دليل سريع لكل الأدوات:</p><ul>\n<li><strong>الشريط العلوي:</strong> بدّلي اللغة (العربية، English، Français) والجنس لتتغير كل النصوص تلقائياً، واضغطي على اسم الموقع للعودة إلى الرئيسية، وزر 🔇 يوقف كل الأصوات فوراً، وزر الطوارئ للمساعدة العاجلة.</li>\n<li><strong>غيمة:</strong> اكتبي أو تحدّثي بالميكروفون، واختاري الرفيق وأخبريه باسمكِ ومزاجكِ. اضغطي عليه للطبطبة. وضع «التحدث أثناء التنقل» يُبقي الحوار مستمراً.</li>\n<li><strong>دفتر الامتنان:</strong> اكتبي ثلاثة أشياء جميلة يومياً، ثم صدّري صفحاتكِ بصيغة ملف نصي أو مستند للطباعة أو اطبعيها (الكل أو المحدد). كل شيء يُحفظ على جهازكِ فقط.</li>\n<li><strong>العلاج بالكتابة:</strong> اختاري سؤالاً أو اكتبي بحرية ثم احفظي الصفحة؛ تبقى على جهازكِ فقط.</li>\n<li><strong>أصوات الطبيعة:</strong> أصوات بلا موسيقى مع التحكم بالمستوى وملف صوتي خاص؛ لكل صوت زر ⏹ لإيقافه.</li>\n<li><strong>حقيبة الأمان:</strong> عدّاد اللحظة، تهدئة صامتة وسط الناس، رسالة لنفسكِ، وإفراغ الأفكار المتلاشي.</li>\n<li><strong>التنفس والطبيعة:</strong> تنفس التهدئة والمربع مع عدّ صوتي بالثواني، ومشاهد طبيعة حية مع تعليق صوتي اختياري وتكبير 🔍+ وتصغير 🔍-.</li>\n<li><strong>العلاج بالفن:</strong> ارسمي بالفرشاة أو الظلال أو الممحاة، واختاري القوالب والخلفيات وألوان المزاج، وحوّلي الرسمة إلى مجسّم ثلاثي الأبعاد حي، ثم احفظيها أو شاركيها أو اطبعيها، مع تكبير وتصغير 🔍.</li>\n<li><strong>مهارات التوازن:</strong> التوقّف وتهدئة الجسد والوعي والاحتضان والتأريض بالحواس وإعادة صياغة الأفكار مع توجيه صوتي.</li>\n<li><strong>نوبات الهلع:</strong> أدوات فورية وبرنامج بيرغن للتعرّض مع مؤقت وقائمة خطوات ومتابعة الوقاية اليومية. تمارين التعرّض الجسدي بإشراف مختص.</li>\n<li><strong>النوم والأرق:</strong> تنفس 4-7-8 ومسح الجسد ومطر ليلي مع توجيه صوتي.</li>\n<li><strong>تنبيه:</strong> الموقع داعم وليس بديلاً عن العلاج المتخصص. في الخطر الفوري اضغطي زر الطوارئ أو اتصلي بالطوارئ 112.</li></ul>",
+          guideHtml: "<p>مرحباً بكِ في «غيمة». دليل سريع لكل الأدوات:</p><ul>\n<li><strong>الشريط العلوي:</strong> بدّلي اللغة (العربية، English، Français) والجنس لتتغير كل النصوص تلقائياً، واضغطي على اسم الموقع للعودة إلى الرئيسية، وزر 🔇 يوقف كل الأصوات فوراً، وزر الطوارئ للمساعدة العاجلة.</li>\n<li><strong>غيمة:</strong> اكتبي أو تحدّثي بالميكروفون، واختاري الرفيق وأخبريه باسمكِ ومزاجكِ. اضغطي عليه للطبطبة. </li>\n<li><strong>دفتر الامتنان:</strong> اكتبي ثلاثة أشياء جميلة يومياً، ثم صدّري صفحاتكِ بصيغة ملف نصي أو مستند للطباعة أو اطبعيها (الكل أو المحدد). كل شيء يُحفظ على جهازكِ فقط.</li>\n<li><strong>العلاج بالكتابة:</strong> اختاري سؤالاً أو اكتبي بحرية ثم احفظي الصفحة؛ تبقى على جهازكِ فقط.</li>\n<li><strong>أصوات الطبيعة:</strong> أصوات بلا موسيقى مع التحكم بالمستوى وملف صوتي خاص؛ لكل صوت زر ⏹ لإيقافه.</li>\n<li><strong>حقيبة الأمان:</strong> عدّاد اللحظة، تهدئة صامتة وسط الناس، رسالة لنفسكِ، وإفراغ الأفكار المتلاشي.</li>\n<li><strong>التنفس والطبيعة:</strong> تنفس التهدئة والمربع، ومشاهد طبيعة حية وتكبير 🔍+ وتصغير 🔍-.</li>\n<li><strong>العلاج بالفن:</strong> ارسمي بالفرشاة أو الظلال أو الممحاة، واختاري القوالب والخلفيات وألوان المزاج، وحوّلي الرسمة إلى مجسّم ثلاثي الأبعاد حي، ثم احفظيها أو شاركيها أو اطبعيها، مع تكبير وتصغير 🔍.</li>\n<li><strong>مهارات التوازن:</strong> التوقّف وتهدئة الجسد والوعي والاحتضان والتأريض بالحواس وإعادة صياغة الأفكار.</li>\n<li><strong>نوبات الهلع:</strong> أدوات فورية وبرنامج بيرغن للتعرّض مع مؤقت وقائمة خطوات ومتابعة الوقاية اليومية. تمارين التعرّض الجسدي بإشراف مختص.</li>\n<li><strong>النوم والأرق:</strong> تنفس 4-7-8 ومسح الجسد ومطر ليلي.</li>\n<li><strong>تنبيه:</strong> الموقع داعم وليس بديلاً عن العلاج المتخصص. في الخطر الفوري اضغطي زر الطوارئ أو اتصلي بالطوارئ 112.</li></ul>",
           
           brandTitle: "غيمة", brandSub: "مساحة أمان ودعم نفسي",
           btnMenu: "القائمة", btnCalmView: "راحة بصرية", btnInstall: "تثبيت",
-          drawerTitle: "القائمة والإعدادات", settingsLabel: "⚙️ إعدادات الصوت والجنس واللغة",
+          drawerTitle: "القائمة والإعدادات", settingsLabel: "⚙️ إعدادات الجنس واللغة",
           genderSettingTitle: "الجنس ونبرة الصوت البشري:", genderF: "👩 أنثى", genderM: "👨 ذكر",
           langSettingTitle: "اللغة واللهجة:", navLabel: "🧭 أقسام غيمة",
           readingOn: "قراءة بصوت", readingOff: "بدون صوت",
@@ -3692,10 +3680,10 @@
           aiArtLabel: "⚡ تحويل ذكي فوري للرسمة كاملة لصورة ثلاثية الأبعاد حية واقعية (تُحوّل كامل الرسمة وتبقى حية وتفاعلية وقابلة للطباعة والنشر):",
           artBoardBadgeReady: "🖼️ لوحة الرسم الحية • جاهزة", artBoardBadgePerm: "✅ نتيجة دائمة محفوظة",
           sceneForest: "غابة ممطرة", sceneSea: "غروب البحر", sceneLake: "بحيرة النجوم", btnStopScene: "إيقاف الصوت والمشهد",
-          guidedSceneTitle: "فيديوهات الطبيعة الحية + خيار التعليق الصوتي",
+          guidedSceneTitle: "فيديوهات الطبيعة الحية",
           videoNarrationLabel: "التعليق الصوتي المرافق لمشاهد الطبيعة:",
           breathTitle: "التنفس التفاعلي ومشاهد الطبيعة الموجهة",
-          breathDesc: "تنفّسي مع الإيقاع الهادئ أو شاهدي مشهداً طبيعياً حياً مع إمكانية تفعيل أو إلغاء التعليق الصوتي.",
+          breathDesc: "تنفّسي مع الإيقاع الهادئ أو شاهدي مشهداً طبيعياً حياً.",
           btnBreathCalm: "تنفس التهدئة (4-6)", btnBreathBox: "تنفس المربع (4-4-4-4)",
           breathSafeTitle: "🩺 إرشادات التنفس الآمن والفعّال",
           breathSafe1: "يُفضَّل الجلوس أو الاستلقاء بوضع مريح ووضع يد على البطن؛ ليرتفع البطن أكثر من الصدر (التنفس الحجابي).",
@@ -3723,7 +3711,7 @@
           sleepTitle: "تمارين النوم العميق وتهدئة الأرق", sleepDesc: "روتين ليلي لطيف لإراحة العقل وإرخاء الجسد قبل النوم.",
           sl478: "تنفس النوم 4-7-8",
           sl478Desc: "شهيق هادئ 4 ثوانٍ، حبس لطيف 7 ثوانٍ، زفير طويل 8 ثوانٍ. تكفي ٤ دورات في البداية، ويُوقَف التمرين عند أي دوخة.",
-          slScan: "مسح واسترخاء الجسد التدريجي", slNight: "صوت المطر الليلي + توجيه النوم",
+          slScan: "مسح واسترخاء الجسد التدريجي", slNight: "صوت المطر الليلي",
           bottomStopLabel: "إيقاف كل الأصوات", audioStopped: "الصوت متوقف حالياً",
           sosHeading: "مساعدة عاجلة وطوارئ", sosLine1: "📞 الخط الساخن لوزارة الصحة الكويتية", sosLine2: "🚑 طوارئ الإسعاف والنجدة", sosBtnClose: "إغلاق",
           installHeading: "📲 تثبيت غيمة كتطبيق",
@@ -3739,7 +3727,7 @@
             moodPrompt: "كَيْفَ حَالُ قَلْبِكِ الْآنَ؟",
             btnHug: "اِضْغَطِي لِطَبْطَبَةٍ وَعِبَارَةٍ جَدِيدَةٍ",
             chatTitle: "تَحَدَّثِي مَعَ رَفِيقِكِ الذَّكِيِّ",
-            chatDesc: "اُكْتُبِي مَا تَشْعُرِينَ بِهِ أَوْ تَحَدَّثِي عَبْرَ الْمَيْكْرُوفُونِ، وَسَيُجِيبُكِ رَفِيقُكِ بِصَوْتٍ بَشَرِيٍّ دَافِئٍ وَطَبِيعِيٍّ.",
+            chatDesc: "اُكْتُبِي مَا تَشْعُرِينَ بِهِ أَوْ تَحَدَّثِي عَبْرَ الْمَيْكْرُوفُونِ، وَسَيُجِيبُكِ رَفِيقُكِ كِتَابَةً.",
             chatPlaceholder: "اُكْتُبِي أَوِ اضْغَطِي الْمَيْكْرُوفُونَ لِلتَّحَدُّثِ بِالصَّوْتِ...",
             chips: ["أَشْعُرُ بِالْقَلَقِ وَالتَّوَتُّرِ", "أَفْكَارِي مُتَسَارِعَةٌ جِدًّا", "أَحْتَاجُ إِلَى طُمَأْنِينَةٍ", "أَجِدُ صُعُوبَةً فِي النَّوْمِ"],
             askNameMsg: "أَهْلًا بِكِ فِي مَلَاذِ الطُّمَأْنِينَةِ، أَنْتِ فِي مَكَانٍ آمِنٍ تَمَامًا. مَا اسْمُكِ الْجَمِيلُ لِأُنَادِيَكِ بِهِ؟",
@@ -3811,7 +3799,7 @@
             sk54321Desc: "سَمِّي خَمْسَةَ أَشْيَاءَ تَرَيْنَهَا، وَأَرْبَعَةً تَلْمِسِينَهَا، وَثَلَاثَةً تَسْمَعِينَهَا، وَاثْنَيْنِ تَشُمِّينَهُمَا، وَشَيْئًا وَاحِدًا تَشْعُرِينَ بِالِامْتِنَانِ لَهُ.",
             skReframeDesc: "بَدَلًا مِنْ «يَجِبُ أَنْ أُنْجِزَ كُلَّ شَيْءٍ الْآنَ»، قُولِي: «أَسْتَطِيعُ الْبَدْءَ بِخُطْوَةٍ صَغِيرَةٍ وَاحِدَةٍ فَقَطْ الْيَوْمَ».",
             slScanDesc: "أَرْخِي عَضَلَاتِ الْجَبْهَةِ وَالْفَكِّ، ثُمَّ الْكَتِفَيْنِ، فَالْيَدَيْنِ، فَالْقَدَمَيْنِ، مَعَ كُلِّ زَفِيرٍ.",
-            slNightDesc: "يُشَغِّلُ صَوْتَ الْمَطَرِ الْهَادِئَ مَعَ تَوْجِيهٍ صَوْتِيٍّ يُرَافِقُكِ حَتَّى تَغْفُوَ عَيْنَاكِ.",
+            slNightDesc: "يُشَغِّلُ صَوْتَ الْمَطَرِ الْهَادِئَ حَتَّى تَغْفُوَ عَيْنَاكِ.",
             sosBody: "لَسْتِ وَحْدَكِ. إِنْ كُنْتِ تَمُرِّينَ بِلَحْظَةٍ صَعْبَةٍ جِدًّا، فَبِإِمْكَانِكِ التَّوَاصُلُ فَوْرًا مَعَ الْمُخْتَصِّينَ:"
           },
           m: {
@@ -3822,7 +3810,7 @@
             moodPrompt: "كَيْفَ حَالُ قَلْبِكَ الْآنَ؟",
             btnHug: "اِضْغَطْ لِطَبْطَبَةٍ وَعِبَارَةٍ جَدِيدَةٍ",
             chatTitle: "تَحَدَّثْ مَعَ رَفِيقِكَ الذَّكِيِّ",
-            chatDesc: "اُكْتُبْ مَا تَشْعُرُ بِهِ أَوْ تَحَدَّثْ عَبْرَ الْمَيْكْرُوفُونِ، وَسَيُجِيبُكَ رَفِيقُكَ بِصَوْتٍ بَشَرِيٍّ دَافِئٍ وَطَبِيعِيٍّ.",
+            chatDesc: "اُكْتُبْ مَا تَشْعُرُ بِهِ أَوْ تَحَدَّثْ عَبْرَ الْمَيْكْرُوفُونِ، وَسَيُجِيبُكَ رَفِيقُكَ كِتَابَةً.",
             chatPlaceholder: "اُكْتُبْ أَوِ اضْغَطِ الْمَيْكْرُوفُونَ لِلتَّحَدُّثِ بِالصَّوْتِ...",
             chips: ["أَشْعُرُ بِالْقَلَقِ وَالتَّوَتُّرِ", "أَفْكَارِي مُتَسَارِعَةٌ جِدًّا", "أَحْتَاجُ إِلَى طُمَأْنِينَةٍ", "أَجِدُ صُعُوبَةً فِي النَّوْمِ"],
             askNameMsg: "أَهْلًا بِكَ فِي مَلَاذِ الطُّمَأْنِينَةِ، أَنْتَ فِي مَكَانٍ آمِنٍ تَمَامًا. مَا اسْمُكَ الْكَرِيمُ لِأُنَادِيَكَ بِهِ؟",
@@ -3894,7 +3882,7 @@
             sk54321Desc: "سَمِّ خَمْسَةَ أَشْيَاءَ تَرَاهَا، وَأَرْبَعَةً تَلْمِسُهَا، وَثَلَاثَةً تَسْمَعُهَا، وَاثْنَيْنِ تَشُمُّهُمَا، وَشَيْئًا وَاحِدًا تَشْعُرُ بِالِامْتِنَانِ لَهُ.",
             skReframeDesc: "بَدَلًا مِنْ «يَجِبُ أَنْ أُنْجِزَ كُلَّ شَيْءٍ الْآنَ»، قُلْ: «أَسْتَطِيعُ الْبَدْءَ بِخُطْوَةٍ صَغِيرَةٍ وَاحِدَةٍ فَقَطْ الْيَوْمَ».",
             slScanDesc: "أَرْخِ عَضَلَاتِ الْجَبْهَةِ وَالْفَكِّ، ثُمَّ الْكَتِفَيْنِ، فَالْيَدَيْنِ، فَالْقَدَمَيْنِ، مَعَ كُلِّ زَفِيرٍ.",
-            slNightDesc: "يُشَغِّلُ صَوْتَ الْمَطَرِ الْهَادِئَ مَعَ تَوْجِيهٍ صَوْتِيٍّ يُرَافِقُكَ حَتَّى تَغْفُوَ عَيْنَاكَ.",
+            slNightDesc: "يُشَغِّلُ صَوْتَ الْمَطَرِ الْهَادِئَ حَتَّى تَغْفُوَ عَيْنَاكَ.",
             sosBody: "لَسْتَ وَحْدَكَ. إِنْ كُنْتَ تَمُرُّ بِلَحْظَةٍ صَعْبَةٍ جِدًّا، فَبِإِمْكَانِكَ التَّوَاصُلُ فَوْرًا مَعَ الْمُخْتَصِّينَ:"
           },
           copyright: "© 2026 Basmala Garawy — جميع الحقوق محفوظة. التصميم والفكرة والتطوير ملكية فكرية لـ Basmala Garawy."
@@ -3929,11 +3917,11 @@
           wtDeleteConfirm: "Delete this page?",
           wtPrompts: ["What is weighing on my heart right now? Write it as it comes.", "Write a reassuring letter to myself from a year ago.", "What do I need today, and what is the smallest step I can take?", "Describe my feelings like weather: cloudy, rainy, sunny? Why?", "Write about something I overcame before and what helped me."],
           guideTitle: "User Guide",
-          guideHtml: "<p>Welcome to “Cloud”. A quick guide to every tool:</p><ul>\n<li><strong>Top bar:</strong> switch language (العربية, English, Français) and gender to adapt all texts; tap the site name to return home; 🔇 stops all sounds instantly; the Emergency button for urgent help.</li>\n<li><strong>Artificial intelligence companion:</strong> type or speak with the microphone, choose a companion and share your name and mood. Tap it for a warm hug. “On-the-go voice chat” keeps the conversation going.</li>\n<li><strong>Gratitude Journal:</strong> write three good things daily, then export pages as a text file or a printable document or print them (all or selected). Everything stays on your device only.</li>\n<li><strong>Writing Therapy:</strong> pick a prompt or write freely, then save the page; it stays on your device only.</li>\n<li><strong>Nature sounds:</strong> music-free sounds with volume control and your own audio file; every sound has a ⏹ button to stop it.</li>\n<li><strong>Safety kit:</strong> moment timer, silent grounding around people, a letter to yourself, and a vanishing brain dump.</li>\n<li><strong>Breathing and nature:</strong> calm and box breathing with spoken second counts, live nature scenes with optional voiceover, zoom in 🔍+ and out 🔍-.</li>\n<li><strong>Art therapy:</strong> draw with brush, shadow or eraser, pick templates, backgrounds and mood colors, transform the drawing into living three-dimensional, then save, share or print it, with zoom 🔍.</li>\n<li><strong>Balance skills:</strong> Pause, rapid body calm, awareness, butterfly hug, sensory grounding and thought reframing with voice guidance.</li>\n<li><strong>Panic attacks:</strong> instant tools and the Bergen exposure program with timer, checklist and daily prevention tracker. Physical exposure exercises are done with a clinician.</li>\n<li><strong>Sleep and insomnia:</strong> 4-7-8 breathing, body scan and night rain with voice guidance.</li>\n<li><strong>Note:</strong> this site is supportive, not a substitute for professional care. In immediate danger press the Emergency button or call emergency services (112 in Kuwait).</li></ul>",
+          guideHtml: "<p>Welcome to “Cloud”. A quick guide to every tool:</p><ul>\n<li><strong>Top bar:</strong> switch language (العربية, English, Français) and gender to adapt all texts; tap the site name to return home; 🔇 stops all sounds instantly; the Emergency button for urgent help.</li>\n<li><strong>Artificial intelligence companion:</strong> type or speak with the microphone, choose a companion and share your name and mood. Tap it for a warm hug. </li>\n<li><strong>Gratitude Journal:</strong> write three good things daily, then export pages as a text file or a printable document or print them (all or selected). Everything stays on your device only.</li>\n<li><strong>Writing Therapy:</strong> pick a prompt or write freely, then save the page; it stays on your device only.</li>\n<li><strong>Nature sounds:</strong> music-free sounds with volume control and your own audio file; every sound has a ⏹ button to stop it.</li>\n<li><strong>Safety kit:</strong> moment timer, silent grounding around people, a letter to yourself, and a vanishing brain dump.</li>\n<li><strong>Breathing and nature:</strong> calm and box breathing, live nature scenes, zoom in 🔍+ and out 🔍-.</li>\n<li><strong>Art therapy:</strong> draw with brush, shadow or eraser, pick templates, backgrounds and mood colors, transform the drawing into living three-dimensional, then save, share or print it, with zoom 🔍.</li>\n<li><strong>Balance skills:</strong> Pause, rapid body calm, awareness, butterfly hug, sensory grounding and thought reframing.</li>\n<li><strong>Panic attacks:</strong> instant tools and the Bergen exposure program with timer, checklist and daily prevention tracker. Physical exposure exercises are done with a clinician.</li>\n<li><strong>Sleep and insomnia:</strong> 4-7-8 breathing, body scan and night rain.</li>\n<li><strong>Note:</strong> this site is supportive, not a substitute for professional care. In immediate danger press the Emergency button or call emergency services (112 in Kuwait).</li></ul>",
           
           brandTitle: "Cloud", brandSub: "A space of safety, calm, and emotional support",
           btnMenu: "Menu", btnCalmView: "Low Stim", btnInstall: "Install",
-          drawerTitle: "Menu & Settings", settingsLabel: "⚙️ Voice, Gender & Language Settings",
+          drawerTitle: "Menu & Settings", settingsLabel: "⚙️ Gender & Language Settings",
           genderSettingTitle: "Gender & Natural Voice Tone:", genderF: "👩 Female", genderM: "👨 Male",
           langSettingTitle: "Language & Dialect:", navLabel: "🧭 Cloud Sections",
           readingOn: "Voice ON", readingOff: "No Voice",
@@ -4039,10 +4027,10 @@
           aiArtLabel: "⚡ Instant Full-Sketch Three-Dimensional Animation Transform (transforms the entire drawing into a living three-dimensional scene ready to print & share):",
           artBoardBadgeReady: "🖼️ Living Art Board • Ready", artBoardBadgePerm: "✅ Permanent Result Saved",
           sceneForest: "Rainforest", sceneSea: "Sunset Sea", sceneLake: "Starry Lake", btnStopScene: "Stop Audio & Scene",
-          guidedSceneTitle: "Live Nature Scenes + Voiceover Option",
+          guidedSceneTitle: "Live Nature Scenes",
           videoNarrationLabel: "Voiceover accompanying nature scenes:",
           breathTitle: "Interactive Breathing & Guided Nature Scenes",
-          breathDesc: "Breathe along with a gentle rhythm or watch a live nature scene with optional voiceover.",
+          breathDesc: "Breathe along with a gentle rhythm or watch a live nature scene.",
           btnBreathCalm: "Calm Breath (4-6)", btnBreathBox: "Box Breath (4-4-4-4)",
           breathSafeTitle: "🩺 Safe & effective breathing tips",
           breathSafe1: "Sit or lie comfortably with one hand on your belly so it rises more than your chest (diaphragmatic breathing).",
@@ -4070,7 +4058,7 @@
           sleepTitle: "Deep Sleep & Insomnia Wind-Down", sleepDesc: "A soft evening routine to rest mind and body before sleep.",
           sl478: "4-7-8 Sleep Breathing",
           sl478Desc: "Gentle 4-second inhale, soft 7-second hold, long 8-second exhale. 4 cycles are enough to start; stop if you feel dizzy.",
-          slScan: "Progressive Body Scan", slNight: "Night Rain + Sleep Guidance",
+          slScan: "Progressive Body Scan", slNight: "Night Rain",
           bottomStopLabel: "Stop All Sounds", audioStopped: "Audio is currently stopped",
           sosHeading: "Urgent Help & Emergency", sosLine1: "📞 Kuwait Ministry of Health hotline", sosLine2: "🚑 Ambulance & Emergency", sosBtnClose: "Close",
           installHeading: "📲 Install Cloud as an App",
@@ -4086,7 +4074,7 @@
             moodPrompt: "How is your heart feeling right now?",
             btnHug: "Tap for a Warm Hug & New Quote",
             chatTitle: "Talk with Your Artificial Intelligence Companion",
-            chatDesc: "Share what is on your mind by typing or speaking, and receive a natural, warm human-like voice response.",
+            chatDesc: "Share what is on your mind by typing or speaking, and receive a warm written reply.",
             chatPlaceholder: "Type or tap the mic to speak...",
             chips: ["I feel anxious right now", "My thoughts are racing", "I need gentle reassurance", "I cannot fall asleep"],
             askNameMsg: "Welcome to Cloud. You are safe here. What is your name so I can call you by it?",
@@ -4156,7 +4144,7 @@
             sk54321Desc: "Name 5 things you see, 4 you feel, 3 you hear, 2 you smell, and 1 thing you appreciate.",
             skReframeDesc: "Instead of 'I must finish everything now', say: 'I can take one small gentle step today'.",
             slScanDesc: "Soften your forehead and jaw, then shoulders, hands, and feet with each exhale.",
-            slNightDesc: "Plays gentle rain with a soothing voice guide until you drift off to sleep.",
+            slNightDesc: "Plays gentle rain until you drift off to sleep.",
             sosBody: "You are not alone. If you are going through a critical moment, reach out immediately:"
           },
           m: {
@@ -4167,7 +4155,7 @@
             moodPrompt: "How is your heart feeling right now?",
             btnHug: "Tap for a Warm Hug & New Quote",
             chatTitle: "Talk with Your Artificial Intelligence Companion",
-            chatDesc: "Share what is on your mind by typing or speaking, and receive a natural, warm human-like voice response.",
+            chatDesc: "Share what is on your mind by typing or speaking, and receive a warm written reply.",
             chatPlaceholder: "Type or tap the mic to speak...",
             chips: ["I feel anxious right now", "My thoughts are racing", "I need gentle reassurance", "I cannot fall asleep"],
             askNameMsg: "Welcome to Cloud. You are safe here. What is your name so I can call you by it?",
@@ -4237,7 +4225,7 @@
             sk54321Desc: "Name 5 things you see, 4 you feel, 3 you hear, 2 you smell, and 1 thing you appreciate.",
             skReframeDesc: "Instead of 'I must finish everything now', say: 'I can take one small gentle step today'.",
             slScanDesc: "Soften your forehead and jaw, then shoulders, hands, and feet with each exhale.",
-            slNightDesc: "Plays gentle rain with a soothing voice guide until you drift off to sleep.",
+            slNightDesc: "Plays gentle rain until you drift off to sleep.",
             sosBody: "You are not alone. If you are going through a critical moment, reach out immediately:"
           },
           copyright: "© 2026 Basmala Garawy — All Rights Reserved. Concept, Design & Development are the Intellectual Property of Basmala Garawy."
@@ -4273,11 +4261,11 @@
           wtDeleteConfirm: "Supprimer cette page ?",
           wtPrompts: ["Qu'est-ce qui pèse sur mon cœur en ce moment ? Écrire tel que ça vient.", "Écrire une lettre rassurante à moi-même d'il y a un an.", "De quoi ai-je besoin aujourd'hui, et quel est le plus petit pas possible ?", "Décrire mes émotions comme la météo : nuageux, pluvieux, ensoleillé ? Pourquoi ?", "Écrire sur quelque chose que j'ai surmonté et ce qui m'a aidé."],
           guideTitle: "Guide d'utilisation",
-          guideHtml: "<p>Bienvenue dans « Nuage ». Un guide rapide de tous les outils :</p><ul>\n<li><strong>Barre supérieure :</strong> changez la langue (العربية, English, Français) et le genre pour adapter tous les textes ; touchez le nom du site pour revenir à l'accueil ; 🔇 coupe tous les sons ; le bouton Urgence pour une aide urgente.</li>\n<li><strong>Compagnon d’intelligence artificielle :</strong> écrivez ou parlez au micro, choisissez un compagnon et donnez votre prénom et votre humeur. Touchez-le pour un câlin. Le mode « discussion en déplacement » garde le dialogue actif.</li>\n<li><strong>Journal de gratitude :</strong> notez trois belles choses chaque jour, puis exportez les pages en fichier texte ou en document imprimable ou imprimez-les (toutes ou sélectionnées). Tout reste uniquement sur votre appareil.</li>\n<li><strong>Thérapie par l'écriture :</strong> choisissez une question ou écrivez librement, puis enregistrez la page ; elle reste uniquement sur votre appareil.</li>\n<li><strong>Sons de la nature :</strong> sons sans musique, réglage du volume et votre propre fichier audio ; chaque son a un bouton ⏹ pour l'arrêter.</li>\n<li><strong>Trousse de sécurité :</strong> minuteur, ancrage discret en public, lettre à soi-même et libération des pensées.</li>\n<li><strong>Respiration et nature :</strong> respiration calme et carrée, scènes naturelles avec voix off facultative, zoom avant 🔍+ et arrière 🔍-.</li>\n<li><strong>Art-thérapie :</strong> dessinez au pinceau, à l'ombre ou à la gomme, choisissez modèles, fonds et couleurs d'humeur, transformez le dessin en tridimensionnel vivant, puis enregistrez, partagez ou imprimez-le, avec zoom 🔍.</li>\n<li><strong>Compétences d'équilibre :</strong> arrêt, calme corporel rapide, conscience, câlin papillon, ancrage sensoriel et recadrage des pensées avec guide vocal.</li>\n<li><strong>Crises de panique :</strong> outils immédiats et programme d'exposition de Bergen avec minuteur, liste d'étapes et suivi de prévention quotidienne. Les exercices d'exposition physique se font avec un clinicien.</li>\n<li><strong>Sommeil :</strong> respiration 4-7-8, scan corporel et pluie nocturne avec guide vocal.</li>\n<li><strong>Important :</strong> ce site est un soutien, pas un substitut aux soins professionnels. En cas de danger immédiat, appuyez sur le bouton Urgence ou appelez les secours (112 au Koweït).</li></ul>",
+          guideHtml: "<p>Bienvenue dans « Nuage ». Un guide rapide de tous les outils :</p><ul>\n<li><strong>Barre supérieure :</strong> changez la langue (العربية, English, Français) et le genre pour adapter tous les textes ; touchez le nom du site pour revenir à l'accueil ; 🔇 coupe tous les sons ; le bouton Urgence pour une aide urgente.</li>\n<li><strong>Compagnon d’intelligence artificielle :</strong> écrivez ou parlez au micro, choisissez un compagnon et donnez votre prénom et votre humeur. Touchez-le pour un câlin. </li>\n<li><strong>Journal de gratitude :</strong> notez trois belles choses chaque jour, puis exportez les pages en fichier texte ou en document imprimable ou imprimez-les (toutes ou sélectionnées). Tout reste uniquement sur votre appareil.</li>\n<li><strong>Thérapie par l'écriture :</strong> choisissez une question ou écrivez librement, puis enregistrez la page ; elle reste uniquement sur votre appareil.</li>\n<li><strong>Sons de la nature :</strong> sons sans musique, réglage du volume et votre propre fichier audio ; chaque son a un bouton ⏹ pour l'arrêter.</li>\n<li><strong>Trousse de sécurité :</strong> minuteur, ancrage discret en public, lettre à soi-même et libération des pensées.</li>\n<li><strong>Respiration et nature :</strong> respiration calme et carrée, scènes naturelles, zoom avant 🔍+ et arrière 🔍-.</li>\n<li><strong>Art-thérapie :</strong> dessinez au pinceau, à l'ombre ou à la gomme, choisissez modèles, fonds et couleurs d'humeur, transformez le dessin en tridimensionnel vivant, puis enregistrez, partagez ou imprimez-le, avec zoom 🔍.</li>\n<li><strong>Compétences d'équilibre :</strong> arrêt, calme corporel rapide, conscience, câlin papillon, ancrage sensoriel et recadrage des pensées.</li>\n<li><strong>Crises de panique :</strong> outils immédiats et programme d'exposition de Bergen avec minuteur, liste d'étapes et suivi de prévention quotidienne. Les exercices d'exposition physique se font avec un clinicien.</li>\n<li><strong>Sommeil :</strong> respiration 4-7-8, scan corporel et pluie nocturne.</li>\n<li><strong>Important :</strong> ce site est un soutien, pas un substitut aux soins professionnels. En cas de danger immédiat, appuyez sur le bouton Urgence ou appelez les secours (112 au Koweït).</li></ul>",
           
           brandTitle: "Nuage", brandSub: "Un espace de sécurité, de calme et de soutien psychologique",
           btnMenu: "Menu", btnCalmView: "Vue Douce", btnInstall: "Installer",
-          drawerTitle: "Menu et Paramètres", settingsLabel: "⚙️ Paramètres Voix, Genre et Langue",
+          drawerTitle: "Menu et Paramètres", settingsLabel: "⚙️ Paramètres Genre et Langue",
           genderSettingTitle: "Genre et Ton de Voix :", genderF: "👩 Féminin", genderM: "👨 Masculin",
           langSettingTitle: "Langue et Dialecte :", navLabel: "🧭 Sections de Nuage",
           readingOn: "Voix ON", readingOff: "Sans Voix",
@@ -4383,10 +4371,10 @@
           aiArtLabel: "⚡ Transformation Tridimensionnel Vivante Instantanée de Tout le Croquis (prête à imprimer et partager) :",
           artBoardBadgeReady: "🖼️ Tableau Vivant • Prêt", artBoardBadgePerm: "✅ Résultat Permanent Enregistré",
           sceneForest: "Forêt Pluviale", sceneSea: "Coucher Soleil", sceneLake: "Lac Étoilé", btnStopScene: "Arrêter Son et Scène",
-          guidedSceneTitle: "Scènes Naturelles en Direct + Voix Off",
+          guidedSceneTitle: "Scènes Naturelles en Direct",
           videoNarrationLabel: "Voix off accompagnant les scènes naturelles :",
           breathTitle: "Respiration Interactive et Scènes Naturelles",
-          breathDesc: "Respirez à un rythme doux ou observez une scène naturelle avec voix off optionnelle.",
+          breathDesc: "Respirez à un rythme doux ou observez une scène naturelle.",
           btnBreathCalm: "Respiration Calme (4-6)", btnBreathBox: "Respiration Carrée (4-4-4-4)",
           breathSafeTitle: "🩺 Conseils pour une respiration sûre et efficace",
           breathSafe1: "Installez-vous assis ou allongé, une main sur le ventre : il doit se soulever plus que la poitrine (respiration diaphragmatique).",
@@ -4414,7 +4402,7 @@
           sleepTitle: "Sommeil Profond et Apaisement", sleepDesc: "Routine douce du soir pour reposer le corps et l'esprit.",
           sl478: "Respiration Sommeil 4-7-8",
           sl478Desc: "Inspiration douce 4 secondes, rétention 7 secondes, expiration longue 8 secondes. 4 cycles suffisent au début ; arrêtez en cas de vertige.",
-          slScan: "Scan Corporel Progressif", slNight: "Pluie Nocturne + Guide Sommeil",
+          slScan: "Scan Corporel Progressif", slNight: "Pluie Nocturne",
           bottomStopLabel: "Arrêter Tous les Sons", audioStopped: "Audio actuellement arrêté",
           sosHeading: "Aide Urgente et Secours", sosLine1: "📞 Ligne du ministère koweïtien de la Santé", sosLine2: "🚑 Ambulance et Secours", sosBtnClose: "Fermer",
           installHeading: "📲 Installer Nuage",
@@ -4430,7 +4418,7 @@
             moodPrompt: "Comment vous sentez-vous maintenant ?",
             btnHug: "Câlin & Nouvelle Pensée",
             chatTitle: "Parlez avec votre Compagnon d’intelligence artificielle",
-            chatDesc: "Exprimez-vous par écrit ou au micro, et recevez une réponse vocale naturelle et apaisante.",
+            chatDesc: "Exprimez-vous par écrit ou au micro, et recevez une réponse écrite apaisante.",
             chatPlaceholder: "Écrivez ou appuyez sur le micro...",
             chips: ["Je me sens anxieuse", "Mes pensées vont trop vite", "J'ai besoin de réconfort", "J'ai du mal à dormir"],
             askNameMsg: "Bienvenue dans votre Nuage. Vous êtes en sécurité ici. Quel est votre prénom pour que je vous appelle ainsi ?",
@@ -4499,7 +4487,7 @@
             sk54321Desc: "Nommez 5 choses vues, 4 touchées, 3 entendues, 2 senties et 1 gratitude.",
             skReframeDesc: "Dites : « Je peux commencer par un tout petit pas aujourd'hui ».",
             slScanDesc: "Détendez votre front, votre mâchoire, vos épaules et vos pieds.",
-            slNightDesc: "Lance la pluie douce avec un guide vocal apaisant.",
+            slNightDesc: "Lance la pluie douce pour vous endormir.",
             sosBody: "Vous n'êtes pas seule. Contactez immédiatement les secours si besoin :"
           },
           m: {
@@ -4510,7 +4498,7 @@
             moodPrompt: "Comment vous sentez-vous maintenant ?",
             btnHug: "Câlin & Nouvelle Pensée",
             chatTitle: "Parlez avec votre Compagnon d’intelligence artificielle",
-            chatDesc: "Exprimez-vous par écrit ou au micro, et recevez une réponse vocale naturelle et apaisante.",
+            chatDesc: "Exprimez-vous par écrit ou au micro, et recevez une réponse écrite apaisante.",
             chatPlaceholder: "Écrivez ou appuyez sur le micro...",
             chips: ["Je me sens anxieux", "Mes pensées vont trop vite", "J'ai besoin de réconfort", "Je n'arrive pas à dormir"],
             askNameMsg: "Bienvenue dans votre Nuage. Vous êtes en sécurité ici. Quel est votre prénom pour que je vous appelle ainsi ?",
@@ -4579,7 +4567,7 @@
             sk54321Desc: "Nommez 5 choses vues, 4 touchées, 3 entendues, 2 senties et 1 gratitude.",
             skReframeDesc: "Dites : « Je peux commencer par un tout petit pas aujourd'hui ».",
             slScanDesc: "Détendez votre front, votre mâchoire, vos épaules et vos pieds.",
-            slNightDesc: "Lance la pluie douce avec un guide vocal apaisant.",
+            slNightDesc: "Lance la pluie douce pour vous endormir.",
             sosBody: "Vous n'êtes pas seul. Contactez immédiatement les secours si besoin :"
           },
           copyright: "© 2026 Basmala Garawy — Tous droits réservés. Concept, design et développement : propriété intellectuelle de Basmala Garawy."
@@ -4604,7 +4592,7 @@
       /* hard guard: no speech synthesis output at all, from any code path */
       try { if ("speechSynthesis" in window) { window.speechSynthesis.speak = function () {}; } } catch (e) {}
       let _narrationCall = false;
-      let videoNarrationEnabled = true;
+      let videoNarrationEnabled = false;
       let walkTalkMode = false;
       let floatingChatVisible = true;
       let isMicRecording = false;
@@ -5563,7 +5551,7 @@
       }
 
 
-      document.getElementById("personaFileInput").addEventListener("change", function (e) {
+      var _personaFileInput = document.getElementById("personaFileInput"); if (_personaFileInput) _personaFileInput.addEventListener("change", function (e) {
         const file = e.target.files && e.target.files[0];
         if (!file || !pendingUploadSlotId) return;
         realVoiceClips[pendingUploadSlotId] = { url: URL.createObjectURL(file), label: file.name };
@@ -8054,13 +8042,6 @@
       function stopBtn(attrs) { return '<button type="button" class="secondary-btn ind-stop" title="Stop" ' + attrs + '>⏹</button>'; }
       function addIndividualStopButtons() {
         const map = [
-          ['[data-action="readCalmLetter"]', 'data-action="stopSpeech"'],
-          ['[data-action="nextSilentGrounding"]', 'data-action="stopSpeech"'],
-          ['[data-action="nextStopStep"]', 'data-action="stopSpeech"'],
-          ['[data-action="nextTippStep"]', 'data-action="stopSpeech"'],
-          ['[data-action="nextAwareStep"]', 'data-action="stopSpeech"'],
-          ['[data-action="nextBodyScan"]', 'data-action="stopSpeech"'],
-          ['[data-action="nextPanicGrounding"]', 'data-action="stopSpeech"'],
           ['[data-action="startSleepRoutine"]', 'data-action="stopNatureOne" data-sound="rain"'],
           ['[data-action="startSleepBreath"]', 'data-action="stopSleepBreath"'],
           ['[data-action="toggleCustomAudio"]', 'data-action="stopCustomAudio"']
@@ -8993,7 +8974,6 @@
         document.getElementById("uiBtnBreathCalm").textContent = t.btnBreathCalm;
         document.getElementById("uiBtnBreathBox").textContent = t.btnBreathBox;
         document.getElementById("uiGuidedSceneTitle").textContent = t.guidedSceneTitle;
-        document.getElementById("uiVideoNarrationLabel").textContent = t.videoNarrationLabel;
 
 
         document.getElementById("uiSafetyTitle").textContent = t.safeTitle;
@@ -9004,7 +8984,6 @@
         document.getElementById("uiBtnSilentNext").textContent = t.btnSilentNext;
         document.getElementById("calmLetterInput").placeholder = g.letterPlaceholder;
         document.getElementById("uiBtnSaveLetter").textContent = t.btnSaveLetter;
-        document.getElementById("uiBtnReadLetter").textContent = t.btnReadLetter;
         document.getElementById("brainDumpInput").placeholder = g.dumpPlaceholder;
         document.getElementById("uiBtnVanish").textContent = t.btnVanish;
         document.getElementById("uiSkillsTitle").textContent = t.skillsTitle;
@@ -9281,7 +9260,6 @@
             void mainAv.offsetWidth;
             mainAv.classList.add("hugged");
           }
-          toggleCompanionSpeech("main");
         } else if (action === "toggleFloatingChatPanel") {
           floatingChatVisible = !floatingChatVisible;
           updateFloatingChatVisibility();
@@ -9596,18 +9574,18 @@
 
       const GUIDE_TXT = {
         ar: { searchPh: "ابحثي: مزاج، صوت، هلع، نوم...", clear: "مسح", close: "إغلاق", pdf: "📄 تنزيل الدليل PDF", pdfTitle: "غيمة — مساحة أمان ودعم نفسي", pdfSub: "دليل الاستخدام الكامل", hint: "اكتبي سؤالك أو كلمة واحدة وستظهر الأقسام المناسبة فورًا.", none: "لا توجد نتيجة مطابقة. جرّبي كلمة أبسط مثل: مزاج، تنفس، صوت، نوم، طوارئ.", sections: [
-          ["☁️ الرفيق في غيمة", "رفيق محادثة صوت ميكروفون اسم شخصية تسمية رفيق غيمة أرنب عصفور قطة", ["اختاري شخصية الرفيق من البطاقات في الصفحة الرئيسية.", "الشخصيات بلا أسماء جاهزة، وصف فقط: سمّي كل رفيق بالاسم الذي تحبينه من الخانة تحت بطاقته، أو اتركيه بوصفه، ويمكنك تغيير الاسم أو مسحه أي وقت.", "اكتبي اسمك ومزاجك، ثم اكتبي رسالتك أو استخدمي الميكروفون.", "اضغطي على الرفيق للطبطبة، ويمكنك إيقاف الصوت من الشريط العلوي."]],
+          ["☁️ الرفيق في غيمة", "رفيق محادثة صوت ميكروفون اسم شخصية تسمية رفيق غيمة أرنب عصفور قطة", ["اختاري شخصية الرفيق من البطاقات في الصفحة الرئيسية.", "الشخصيات بلا أسماء جاهزة، وصف فقط: سمّي كل رفيق بالاسم الذي تحبينه من الخانة تحت بطاقته، أو اتركيه بوصفه، ويمكنك تغيير الاسم أو مسحه أي وقت.", "اكتبي اسمك ومزاجك، ثم اكتبي رسالتك أو استخدمي الميكروفون.", "اضغطي على الرفيق للطبطبة."]],
           ["📒 سجل المزاج واليوميات", "مزاج سجل يوميات journal شدة مشاعر غضب توتر قلق حزن نوم طاقة محفز أفكار جسم امتنان", ["افتحي سجل المزاج من زر السجل أو القائمة، وسيفتح صفحة كاملة.", "اختاري المزاج الأساسي، الشدة، الطاقة، النوم، والمشاعر المصاحبة.", "اكتبي المحفز والأفكار وإحساس الجسم وما ساعدك والامتنان، ثم اضغطي حفظ.", "تسجيلاتك محفوظة على جهازك فقط في نفس السجل القديم."]],
           ["📊 رسوم المزاج والفلاتر", "chart رسم بياني pie donut bar نسب مئوية أسبوع شهر ثلاثة شهور مدة مخصصة مزاج معين", ["في قسم رسوم المزاج اختاري آخر أسبوع أو شهر أو 3 شهور أو كل الفترة أو مدة مخصصة.", "اتركي المزاجات دون اختيار لعرض الكل، أو اختاري مزاجًا إلى ثلاثة.", "تتحدث الدائرة والأعمدة والرسم الزمني والنسب فورًا، ويظهر عدد التسجيلات المطابقة وأساس الحساب."]],
           ["🗂️ سجل المزاج الكامل", "history تاريخ كل الأيام تسجيلات حذف طباعة مسح", ["السجل الكامل أسفل الرسوم مجمع بالأيام من الأحدث، ويشمل أول تسجيل.", "اضغطي ✕ لحذف تسجيل واحد، أو طباعة السجل، أو مسح السجل مع تأكيد ثانٍ."]],
           ["⏰ تذكير سجل المزاج", "تذكير يومي إشعار وقت notification reminder", ["فعّلي التذكير واختاري الوقت ثم اضغطي حفظ التذكير ووافقي على الإشعارات.", "يعمل أثناء فتح غيمة أو بقائها في الخلفية، والنقر على الإشعار يفتح سجل المزاج.", "إذا أُغلق التطبيق تمامًا فقد يحتاج الإشعار المضمون إلى تثبيت غيمة والسماح بالإشعارات حسب الجهاز."]],
           ["🎧 أصوات الطبيعة والتحكم من الهاتف", "صوت طبيعة مطر بحر غابة خلفية إشعارات قفل الشاشة play pause stop soundcloud ملف صوتي", ["اختاري مطرًا أو بحرًا أو غابة أو ضوضاء دافئة أو جدولًا، واضبطي مستوى الصوت.", "يمكنك تشغيل ملف صوتي من جهازك وإيقافه أو استئنافه.", "عند التشغيل يظهر تحكم وسائط في شريط/إشعارات الهاتف على الأجهزة الداعمة لتشغيل الصوت أو إيقافه مؤقتًا أو إيقافه دون فتح الموقع.", "زر ⏹ بجانب الصوت أو إيقاف كل الأصوات يوقف الصوت فورًا."]],
           ["🛡️ حقيبة الأمان", "حقيبة أمان دقيقة تهدئة صامتة رسالة إفراغ أفكار", ["عدّاد دقيقة واحدة يساعدك على التركيز على اللحظة فقط.", "التهدئة الصامتة مناسبة وسط الناس، ورسالة أنا الأهدى وإفراغ الأفكار يساعدان على التفريغ."]],
-          ["🌬️ التنفس ومشاهد الطبيعة", "تنفس مربع 4-7-8 طبيعة فيديو تعليق صوتي تكبير", ["اختاري تمرين التنفس واتبعي الكرة والعد الصوتي دون إجبار النفس.", "شاهدي مشاهد الطبيعة مع تعليق صوتي اختياري وتكبير أو تصغير وملء الشاشة.", "أوقفي التمرين إذا شعرت بدوخة أو ضيق."]],
+          ["🌬️ التنفس ومشاهد الطبيعة", "تنفس مربع 4-7-8 طبيعة فيديو تكبير", ["اختاري تمرين التنفس واتبعي الكرة دون إجبار النفس.", "شاهدي مشاهد الطبيعة مع تكبير أو تصغير وملء الشاشة.", "أوقفي التمرين إذا شعرت بدوخة أو ضيق."]],
           ["🎨 العلاج بالفن والتلوين", "فن رسم تلوين فرشاة ثلاثي الأبعاد حفظ مشاركة طباعة", ["اختاري قالبًا أو ارسمي بالفرشاة والظلال والممحاة وألوان المزاج.", "حوّلي الرسمة إلى مجسم ثلاثي الأبعاد، ثم احفظيها أو شاركيها أو اطبعيها."]],
           ["🧭 مهارات التوازن", "stop tipp aware احتضان فراشة تأريض 5-4-3-2-1 إعادة صياغة", ["استخدمي STOP للتوقف، وTIPP لتهدئة الجسم، وAWARE للوعي بالموجة.", "جرّبي احتضان الفراشة، تأريض الحواس الخمس، وإعادة صياغة الفكرة بلطف."]],
           ["💓 نوبات الهلع وبيرغن", "هلع panic بيرغن bergen تعرض خوف تنفس تأريض", ["ابدئي بأدوات اللحظة: تنفس الطوارئ، التأريض، وإرخاء العضلات.", "برنامج بيرغن للتعرض تدريجي، وتمارين التعرض الجسدي تكون بإشراف مختص.", "ألم الصدر المفاجئ أو صعوبة التنفس الشديدة يحتاجان طوارئ فورًا."]],
-          ["🌙 النوم والأرق", "نوم أرق 4-7-8 مسح جسم مطر ليلي", ["جرّبي تنفس 4-7-8، مسح الجسم، والمطر الليلي مع توجيه صوتي.", "يمكن إيقاف الصوت أو التمرين في أي وقت."]],
+          ["🌙 النوم والأرق", "نوم أرق 4-7-8 مسح جسم مطر ليلي", ["جرّبي تنفس 4-7-8، مسح الجسم، والمطر الليلي.", "يمكن إيقاف الصوت أو التمرين في أي وقت."]],
           ["✍️ الامتنان والعلاج بالكتابة", "امتنان كتابة دفتر تصدير طباعة", ["اكتبي ثلاثة أشياء جميلة يوميًا في دفتر الامتنان واحفظيها على جهازك.", "في العلاج بالكتابة اختاري محفزًا أو اكتبي بحرية ثم احفظي أو صدّري أو اطبعي."]],
           ["🌐 اللغة والتثبيت", "لغة عربي english français تثبيت تطبيق هاتف pwa", ["بدّلي العربية أو English أو Français من الشريط العلوي، وتتغير النصوص والاتجاه.", "للتثبيت: من Safari اختاري إضافة إلى الشاشة الرئيسية، ومن Chrome اختاري تثبيت التطبيق."]],
           ["📑 تبويبات سجل المزاج الأربعة", "تبويبات تسجيل بطاقة المتابعة الرسوم المزيد سجل مزاج", ["تسجيل: اختاري الشعور وقيّميه واحفظي، ثم أضيفي التفاصيل واحفظي مرة أخرى.", "بطاقة المتابعة: جدول يومي وتقويم وملخص أسبوعي، واضغطي أي يوم أو خانة لعرض تسجيلاته وتعديلها أو حذفها.", "الرسوم: نسب مئوية ورسوم بيانية بفلاتر المدة والمشاعر.", "المزيد: التذكير اليومي، شعور مخصص، تصدير CSV، المسح، والطباعة في النهاية."]],
@@ -9624,11 +9602,11 @@
           ["⏰ Mood reminder", "daily reminder notification time", ["Enable the reminder, choose a time, save, and allow notifications.", "It works while Cloud is open or in the background; tapping it opens the mood log.", "If fully closed, guaranteed delivery may require installing Cloud and allowing notifications, depending on device."]],
           ["🎧 Nature sounds and phone controls", "nature sound rain ocean forest background notifications lock screen play pause stop custom audio", ["Choose rain, ocean, forest, warm noise, or stream and adjust volume.", "You can play and pause your own audio file.", "On supported devices, media controls appear in the phone bar/notifications to play, pause, or stop without reopening the site.", "Use the stop button beside a sound or Stop all sounds."]],
           ["🛡️ Safety kit", "safety kit one minute silent grounding letter brain dump", ["The one-minute timer focuses on this moment only.", "Use silent grounding around people, a calmer-self letter, and vanishing brain dump."]],
-          ["🌬️ Breathing and nature scenes", "breathing box 4-7-8 nature video voiceover zoom", ["Follow the breathing orb and spoken counts without forcing breath.", "Watch nature scenes with optional voiceover, zoom, and fullscreen.", "Stop if dizzy or short of breath."]],
+          ["🌬️ Breathing and nature scenes", "breathing box 4-7-8 nature video zoom", ["Follow the breathing orb without forcing breath.", "Watch nature scenes with zoom and fullscreen.", "Stop if dizzy or short of breath."]],
           ["🎨 Art therapy and coloring", "art drawing coloring brush 3d save share print", ["Choose a template or draw with brush, shadows, eraser, and mood colors.", "Turn art into a living 3D piece, then save, share, or print."]],
           ["🧭 Balance skills", "stop tipp aware butterfly hug grounding 5-4-3-2-1 reframing", ["Use STOP to pause, TIPP to calm the body, and AWARE to ride the wave.", "Try butterfly hug, five-sense grounding, and gentle thought reframing."]],
           ["💓 Panic and Bergen", "panic bergen exposure fear breathing grounding", ["Start with emergency breathing, grounding, and muscle release.", "Bergen exposure is gradual; physical exposure exercises need clinician supervision.", "Sudden chest pain or severe breathing difficulty needs emergency care."]],
-          ["🌙 Sleep and insomnia", "sleep insomnia 4-7-8 body scan night rain", ["Try 4-7-8 breathing, body scan, and night rain with voice guidance.", "Stop sound or exercise at any time."]],
+          ["🌙 Sleep and insomnia", "sleep insomnia 4-7-8 body scan night rain", ["Try 4-7-8 breathing, body scan, and night rain.", "Stop sound or exercise at any time."]],
           ["✍️ Gratitude and writing therapy", "gratitude writing journal export print", ["Write three good things daily; they stay on your device.", "Choose a writing prompt or write freely, then save, export, or print."]],
           ["🌐 Language and install", "language arabic english french install app phone pwa", ["Switch Arabic, English, or Français in the top bar; text and direction update.", "Install from Safari via Add to Home Screen or Chrome via Install App."]],
           ["📑 The four mood-log tabs", "tabs record tracking card charts more mood log", ["Record: choose and rate a feeling and save, then add details and save again.", "Tracking card: daily table, calendar and weekly summary; tap a day or cell to view, edit or delete entries.", "Charts: percentages and charts with period and feeling filters.", "More: daily reminder, custom feeling, CSV export, clearing, and printing last."]],
