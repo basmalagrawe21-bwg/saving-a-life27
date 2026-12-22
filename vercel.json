@@ -1,4 +1,1 @@
-{
-  "framework": null,
-  "outputDirectory": "."
-}
+{"framework":null,"outputDirectory":".","rewrites":[{"destination":"/index.html","source":"/en"},{"destination":"/index.html","source":"/en/"},{"destination":"/index.html","source":"/ar"},{"destination":"/index.html","source":"/ar/"},{"destination":"/index.html","source":"/fr"},{"destination":"/index.html","source":"/fr/"}]}

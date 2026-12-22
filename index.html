@@ -40,9 +40,9 @@
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
   <!-- 2. استهداف عالمي متعدد اللغات (عربي - إنجليزي - فرنسي) -->
-  <link rel="alternate" hreflang="ar" href="https://saving-a-life.space/?lang=ar" />
-  <link rel="alternate" hreflang="en" href="https://saving-a-life.space/?lang=en" />
-  <link rel="alternate" hreflang="fr" href="https://saving-a-life.space/?lang=fr" />
+  <link rel="alternate" hreflang="ar" href="https://saving-a-life.space/ar" />
+  <link rel="alternate" hreflang="en" href="https://saving-a-life.space/en" />
+  <link rel="alternate" hreflang="fr" href="https://saving-a-life.space/fr" />
   <link rel="alternate" hreflang="x-default" href="https://saving-a-life.space/" />
 
   <!-- 3. بطاقات الانتشار والمشاركة على السوشيال ميديا (Open Graph & Twitter) -->
@@ -4615,6 +4615,18 @@
         } catch (e) {}
         if (!currentLang || !I18N[currentLang]) currentLang = "ar_msa";
       }
+      try {
+        var _pathLang = (location.pathname.match(/^\/(en|ar|fr)\/?$/) || [])[1];
+        var _pathMap = { ar: "ar_msa", en: "en", fr: "fr" };
+        if (_pathLang && I18N[_pathMap[_pathLang]]) {
+          currentLang = _pathMap[_pathLang];
+          safeStore.set("haven_lang_v13", currentLang);
+          var _canon = document.querySelector('link[rel="canonical"]');
+          if (_canon) _canon.href = "https://saving-a-life.space/" + _pathLang;
+          var _ogUrl = document.querySelector('meta[property="og:url"]');
+          if (_ogUrl) _ogUrl.setAttribute("content", "https://saving-a-life.space/" + _pathLang);
+        }
+      } catch (e) {}
       try {
         var _lp = new URLSearchParams(location.search).get("lang");
         var _map = { ar: "ar_msa", en: "en", fr: "fr" };
