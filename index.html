@@ -2367,6 +2367,16 @@
       #wtNotebookWrap.wt-full .wt-pagebar label{padding:4px 6px;font-size:.75rem}
       #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 3px;font-size:.75rem}
     }
+    /* v65: page bar pinned by physical left/right with clear margins; save space reserved at inline-end so nothing clips at either edge */
+    #wtNotebookWrap.wt-full .wt-pagebar{left:12px;right:12px;inset-inline-start:auto;inset-inline-end:auto;width:auto;max-width:none;box-sizing:border-box;padding:2px;padding-inline-end:104px;justify-content:flex-start;align-content:flex-end}
+    #wtNotebookWrap.wt-full .wt-pagebar>*{flex:0 0 auto;max-width:100%;box-sizing:border-box}
+    #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{white-space:nowrap}
+    @media (max-width:479px){
+      #wtNotebookWrap.wt-full .wt-pagebar{gap:4px;padding-inline-end:100px}
+      #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:6px 8px;font-size:.72rem}
+      #wtNotebookWrap.wt-full .wt-pagebar label{padding:4px 6px;font-size:.75rem}
+      #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 3px;font-size:.75rem}
+    }
     .wt-page.wt-flip-next{animation:wtFlipNext .35s ease}
     .wt-page.wt-flip-prev{animation:wtFlipPrev .35s ease}
     @keyframes wtFlipNext{from{transform:perspective(900px) rotateY(-14deg) translateX(18px);opacity:.35}to{transform:none;opacity:1}}
@@ -3316,10 +3326,10 @@
           <div id="wtStickerLayer"></div>
         </div>
         <div class="wt-pagebar" id="wtPageBar">
-          <button type="button" class="wt-mode-btn" id="wtPagePrev">‹ الصفحة السابقة</button>
+          <button type="button" class="wt-mode-btn" id="wtPagePrev" aria-label="الصفحة السابقة">‹ السابق</button>
           <label>صفحة <select id="wtPageSelect" aria-label="اختر رقم الصفحة"></select> من <span id="wtPageTotal">1</span></label>
-          <button type="button" class="wt-mode-btn" id="wtPageNext">الصفحة التالية ›</button>
-          <button type="button" class="wt-mode-btn" id="wtPageNew">＋ صفحة جديدة</button>
+          <button type="button" class="wt-mode-btn" id="wtPageNext" aria-label="الصفحة التالية">التالي ›</button>
+          <button type="button" class="wt-mode-btn" id="wtPageNew" aria-label="صفحة جديدة">＋ جديدة</button>
         </div>
         <div class="grat-actions wt-save-row">
           <button type="button" class="primary-btn" data-action="saveWriting" data-t="wtSave"></button>
@@ -8475,11 +8485,76 @@
           });
         }
         const pageEl = document.getElementById("wtPage");
+        let wtSwipeKillPen = false;
         if (pageEl && !pageEl.dataset.swipeInit) {
           pageEl.dataset.swipeInit = "1";
-          let sx = null, sy = null;
-          pageEl.addEventListener("pointerdown", function (e) { const r = pageEl.getBoundingClientRect(); sx = (e.clientX - r.left < 34 || r.right - e.clientX < 34) ? e.clientX : null; sy = e.clientY; });
-          pageEl.addEventListener("pointerup", function (e) { if (sx === null || Date.now() - wtPinchEndedAt < 400) { sx = null; return; } const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 55 && Math.abs(dy) < 45) { if (dx < 0) wtGoPage(wtDraftIdx + 1); else wtGoPage(wtDraftIdx - 1); } });
+          // v65 swipe-to-flip from anywhere on the page (fullscreen only).
+          // Writing mode: flip on a clear horizontal swipe (>=64px, mostly horizontal, within 650ms; or >=130px within 1000ms) so slow/short drags still select text.
+          // Pen mode: flip on an edge-start swipe (>=56px from within 48px of an edge) or a fast flick (>=90px within 350ms, strongly horizontal); the stroke it started is erased. Other drags draw.
+          // Dragging a sticker/photo moves it (ignored here); two fingers = pinch zoom (cancels swipe); zoomed-in page does not flip.
+          const swipePts = new Set();
+          let sw = null;
+          const inFullSwipe = function () { const w = document.getElementById("wtNotebookWrap"); return !!(w && w.classList.contains("wt-full")); };
+          const swipeFlip = function (dx) {
+            const rtl = document.documentElement.dir !== "ltr";
+            const next = rtl ? dx > 0 : dx < 0;
+            wtGoPage(wtDraftIdx + (next ? 1 : -1));
+          };
+          const eraseStroke = function (g) {
+            wtSwipeKillPen = true;
+            try { drawing = false; } catch (x) {}
+            const cv2 = document.getElementById("wtPenCanvas");
+            if (!cv2) return;
+            if (wtPenUndoStack.length > g.undoLen) {
+              const prev = wtPenUndoStack[wtPenUndoStack.length - 1];
+              wtPenUndoStack.length = g.undoLen;
+              const img = new Image();
+              img.onload = function () { const c2 = cv2.getContext("2d"); c2.clearRect(0, 0, cv2.width, cv2.height); c2.drawImage(img, 0, 0, cv2.width, cv2.height); };
+              img.src = prev;
+            } else if (!g.dirtyBefore) {
+              cv2.getContext("2d").clearRect(0, 0, cv2.width, cv2.height);
+            }
+            wtPenDirty = g.dirtyBefore;
+          };
+          const trySwipe = function (e, final) {
+            if (!sw || sw.done || sw.id !== e.pointerId) return;
+            const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+            const adx = Math.abs(dx), ady = Math.abs(dy), dt = Date.now() - sw.t;
+            let flip = false;
+            if (sw.pen) {
+              flip = adx > ady * 1.6 && ((sw.edge && adx >= 56 && dt <= 900) || (adx >= 90 && adx > ady * 2 && dt <= 350));
+            } else {
+              flip = adx > ady * 1.6 && ((adx >= 64 && dt <= 650) || (adx >= 130 && dt <= 1000));
+            }
+            if (!flip) return;
+            sw.done = true;
+            if (sw.pen) eraseStroke(sw);
+            else { const inp = document.getElementById("wtInput"); if (inp) { try { inp.setSelectionRange(inp.selectionStart, inp.selectionStart); } catch (x) {} } if (window.getSelection) { try { window.getSelection().removeAllRanges(); } catch (x) {} } }
+            swipeFlip(dx);
+          };
+          pageEl.addEventListener("pointerdown", function (e) {
+            wtSwipeKillPen = false;
+            swipePts.add(e.pointerId);
+            if (swipePts.size > 1) { sw = null; return; }
+            if (!inFullSwipe() || wtFlipping || wtZoom.s > 1.01 || Date.now() - wtPinchEndedAt < 400) { sw = null; return; }
+            if (e.target && e.target.closest && e.target.closest(".j-sticker,.wt-photo,button,select")) { sw = null; return; }
+            const r = pageEl.getBoundingClientRect();
+            sw = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), done: false,
+                   pen: pageEl.classList.contains("pen-on"),
+                   edge: (e.clientX - r.left < 48 || r.right - e.clientX < 48),
+                   undoLen: wtPenUndoStack.length, dirtyBefore: wtPenDirty };
+          }, true);
+          pageEl.addEventListener("pointermove", function (e) {
+            if (!sw || sw.done || sw.id !== e.pointerId) return;
+            trySwipe(e, false);
+            if (sw && sw.done) { e.preventDefault(); e.stopPropagation(); }
+          }, true);
+          const swipeEnd = function (e) {
+            swipePts.delete(e.pointerId);
+            if (sw && sw.id === e.pointerId) { trySwipe(e, true); sw = null; }
+          };
+          pageEl.addEventListener("pointerup", swipeEnd, true);
+          pageEl.addEventListener("pointercancel", function (e) { swipePts.delete(e.pointerId); if (sw && sw.id === e.pointerId) sw = null; }, true);
         }
         if (pageEl && !pageEl.dataset.pinchInit) {
           pageEl.dataset.pinchInit = "1";
@@ -8561,7 +8636,7 @@
           wtPenDirty = true;
         });
         cv.addEventListener("pointermove", function (e) {
-          if (!drawing) return;
+          if (!drawing || wtSwipeKillPen) return;
           const q = pos(e);
           ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           last = q;
