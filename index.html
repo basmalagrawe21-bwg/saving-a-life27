@@ -4601,12 +4601,27 @@
       };
 
 
-      let currentLang = safeStore.get("haven_lang_v13", "ar_msa");
-      if (!I18N[currentLang]) currentLang = "ar_msa";
+      let _savedLang = safeStore.get("haven_lang_v13", null);
+      let currentLang = (_savedLang && I18N[_savedLang]) ? _savedLang : null;
+      if (!currentLang) {
+        try {
+          var _langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+          for (var _i = 0; _i < _langs.length && !currentLang; _i++) {
+            var _primary = String(_langs[_i] || "").toLowerCase().split("-")[0];
+            if (_primary === "en") currentLang = "en";
+            else if (_primary === "fr") currentLang = "fr";
+            else if (_primary === "ar") currentLang = "ar_msa";
+          }
+        } catch (e) {}
+        if (!currentLang || !I18N[currentLang]) currentLang = "ar_msa";
+      }
       try {
         var _lp = new URLSearchParams(location.search).get("lang");
         var _map = { ar: "ar_msa", en: "en", fr: "fr" };
-        if (_lp && _map[_lp.toLowerCase()] && I18N[_map[_lp.toLowerCase()]]) currentLang = _map[_lp.toLowerCase()];
+        if (_lp && _map[_lp.toLowerCase()] && I18N[_map[_lp.toLowerCase()]]) {
+          currentLang = _map[_lp.toLowerCase()];
+          safeStore.set("haven_lang_v13", currentLang);
+        }
       } catch (e) {}
       let userGender = safeStore.get("haven_gender_v13", "f");
       let userName = safeStore.get("haven_username_v13", "").trim();
