@@ -2362,6 +2362,20 @@
     .wt-page.wt-flip-prev{animation:wtFlipPrev .35s ease}
     @keyframes wtFlipNext{from{transform:perspective(900px) rotateY(-14deg) translateX(18px);opacity:.35}to{transform:none;opacity:1}}
     @keyframes wtFlipPrev{from{transform:perspective(900px) rotateY(14deg) translateX(-18px);opacity:.35}to{transform:none;opacity:1}}
+    #wtNotebookWrap{position:relative}
+    #wtNotebookWrap.wt-full{position:fixed}
+    .wt-flip-leaf,.wt-flip-under{position:absolute;z-index:15;overflow:hidden;background:repeating-linear-gradient(#fffdf5 0 31px,#bae6fd 31px 32px);border-radius:8px 18px 18px 8px;box-shadow:0 18px 40px rgba(0,0,0,.45);pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+    .wt-flip-under{z-index:14;box-shadow:none}
+    .wt-flip-leaf .wt-flip-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(15,23,42,.55),rgba(15,23,42,0) 55%)}
+    [dir="ltr"] .wt-flip-leaf .wt-flip-shade{background:linear-gradient(to right,rgba(15,23,42,.55),rgba(15,23,42,0) 55%)}
+    .wt-flip-leaf .wt-flip-text,.wt-flip-under .wt-flip-text{position:absolute;inset:0;padding:36px 48px 14px 18px;font-size:17px;line-height:32px;color:#1e293b;white-space:pre-wrap;overflow:hidden}
+    [dir="ltr"] .wt-flip-leaf .wt-flip-text,[dir="ltr"] .wt-flip-under .wt-flip-text{padding:36px 18px 14px 48px}
+    #wtImageLayer{position:absolute;inset:0;z-index:2;pointer-events:none}
+    .wt-photo{position:absolute;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+    .wt-photo:active{cursor:grabbing}
+    .wt-photo img{display:block;width:100%;height:auto;border-radius:10px;border:3px solid #fff;box-shadow:0 6px 18px rgba(15,23,42,.35);pointer-events:none}
+    .wt-photo .j-del{position:absolute;top:-10px;inset-inline-end:-10px;width:22px;height:22px;border-radius:50%;border:0;background:#e11d48;color:#fff;font-size:12px;line-height:22px;padding:0;cursor:pointer;z-index:2}
+    .wt-photo .wt-photo-size{position:absolute;bottom:-10px;inset-inline-end:-10px;width:26px;height:26px;border-radius:50%;border:0;background:#0d9488;color:#fff;font-size:14px;line-height:26px;padding:0;cursor:nwse-resize;touch-action:none;z-index:2}
     .a4preview{background:#fff;color:#111;width:100%;aspect-ratio:297/210;overflow:auto;border-radius:8px;padding:14px;box-sizing:border-box}
     .a4preview table{width:100%;border-collapse:collapse;font-size:12px}.a4preview th,.a4preview td{border:1px solid #bbb;padding:6px;text-align:start}
     .mood-print-box { border: 1px dashed rgba(253,230,138,.55); border-radius: 16px; padding: 14px; margin: 14px 0; }
@@ -3267,6 +3281,8 @@
           <button type="button" class="wt-mode-btn sel" id="wtModeType">⌨️ كتابة</button>
           <button type="button" class="wt-mode-btn" id="wtModePen">🖊️ قلم</button>
           <button type="button" class="wt-mode-btn" id="wtToggleStickers">⭐ ملصقات</button>
+          <button type="button" class="wt-mode-btn" id="wtAddImage">🖼️ صورة</button>
+          <input type="file" id="wtImageInput" accept="image/*" multiple hidden />
           <button type="button" class="wt-mode-btn" id="wtTogglePenOpts" aria-label="خيارات القلم">🎨</button>
           <button type="button" class="wt-mode-btn" id="wtTogglePrompts" aria-label="سؤال يساعدني">💡</button>
           <button type="button" class="wt-mode-btn" id="wtToggleFull">⛶ ملء الشاشة</button>
@@ -3287,6 +3303,7 @@
           <span class="wt-page-date" id="wtPageDate"></span>
           <textarea id="wtInput" maxlength="5000" data-t-ph="wtPh" placeholder="اكتبي هنا على صفحة الدفتر..."></textarea>
           <canvas id="wtPenCanvas" width="1000" height="760"></canvas>
+          <div id="wtImageLayer"></div>
           <div id="wtStickerLayer"></div>
         </div>
         <div class="wt-pagebar" id="wtPageBar">
@@ -8204,13 +8221,14 @@
           tx.textContent = entry.text;
           li.appendChild(tx);
           if (entry.stickers && entry.stickers.length) { const sd = document.createElement("div"); sd.style.cssText = "font-size:1.4rem;margin-top:4px;"; sd.textContent = entry.stickers.map(function (z) { return z.emoji; }).join(" "); li.appendChild(sd); }
+          if (entry.images && entry.images.length) { const row = document.createElement("div"); row.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;"; entry.images.forEach(function (p) { const t = document.createElement("img"); t.src = p.src; t.alt = ""; t.style.cssText = "width:110px;height:auto;border-radius:10px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);"; row.appendChild(t); }); li.appendChild(row); }
           if (entry.drawing) { const im = document.createElement("img"); im.src = entry.drawing; im.alt = ""; im.style.cssText = "display:block;width:100%;max-height:320px;object-fit:contain;background:#fff;border-radius:10px;margin-top:6px;"; li.appendChild(im); }
           list.appendChild(li);
         });
       }
       function renderWtNotebook(){const w=document.getElementById("wtNotebook");if(!w)return;const es=loadWriting();if(!es.length){w.innerHTML="";return;}wtBookIdx=Math.max(0,Math.min(wtBookIdx,es.length-1));const e=es[wtBookIdx];const d=journalDecor();const L=currentLang==="en"?{b:"Writing notebook",p:"Page",pr:"Previous",n:"Next",e:"Edit",d:"Delete",v:"Preview / Print",ix:"Page index"}:currentLang==="fr"?{b:"Carnet d'écriture",p:"Page",pr:"Précédent",n:"Suivant",e:"Modifier",d:"Supprimer",v:"Aperçu / Imprimer",ix:"Index des pages"}:{b:"دفتر العلاج الكتابي",p:"صفحة",pr:"السابق",n:"التالي",e:"تعديل",d:"حذف",v:"معاينة / طباعة",ix:"فهرس الصفحات"};
         const idx=es.map(function(x,i){return '<button type="button" class="secondary-btn" data-action="wtBookGo" data-idx="'+i+'"'+(i===wtBookIdx?' style="outline:2px solid #2dd4bf"':'')+'>'+(i+1)+'</button>'}).join("");
-        w.innerHTML='<h6 style="color:#fde68a;margin:8px 0 0">🗂️ '+escHtml(L.ix)+'</h6><div class="journal-index">'+idx+'</div><div class="journal-page" style="background:'+jPageBg(d)+';font-family:'+escHtml(d.font)+';font-size:'+d.size+'px'+(e.drawing?';min-height:440px':'')+'"><div class="journal-rings"></div><div class="journal-washi" style="background:'+escHtml(d.washi)+'"></div>'+jStickersHtml((d.wtPages[String(e.id)]&&d.wtPages[String(e.id)].length)?d.wtPages[String(e.id)]:(e.stickers||[]),"wt")+'<h5 style="margin:0 0 8px;color:#0f766e;position:relative;z-index:1">📖 '+escHtml(L.b)+" — "+escHtml(fmtEntryDate(e))+"</h5>"+(e.prompt?'<div style="color:#0d9488;font-size:.85rem;position:relative;z-index:1">'+escHtml(e.prompt)+"</div>":"")+'<div style="white-space:pre-wrap;position:relative;z-index:1">'+escHtml(e.text)+'</div>'+(e.drawing?'<img src="'+e.drawing+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2;pointer-events:none">':"")+'<div class="notebook-nav" style="position:relative;z-index:3"><button type="button" class="secondary-btn" data-action="wtBookPrev">‹</button><span>'+escHtml(L.p)+" "+(wtBookIdx+1)+" / "+es.length+'</span><button type="button" class="secondary-btn" data-action="wtBookNext">›</button><button type="button" class="secondary-btn" data-action="wtBookEdit">✏️</button><button type="button" class="secondary-btn" data-action="wtBookDelete">🗑</button><button type="button" class="secondary-btn" id="wtDecorToggle">🎨</button><button type="button" class="primary-btn" data-action="wtPrintOpen">📖 '+escHtml(L.v)+'</button></div></div><div id="wtDecorBox" class="wt-hidden">'+journalToolsHtml(d,"wt")+"</div>";
+        w.innerHTML='<h6 style="color:#fde68a;margin:8px 0 0">🗂️ '+escHtml(L.ix)+'</h6><div class="journal-index">'+idx+'</div><div class="journal-page" style="background:'+jPageBg(d)+';font-family:'+escHtml(d.font)+';font-size:'+d.size+'px'+(e.drawing?';min-height:440px':'')+'"><div class="journal-rings"></div><div class="journal-washi" style="background:'+escHtml(d.washi)+'"></div>'+jStickersHtml((d.wtPages[String(e.id)]&&d.wtPages[String(e.id)].length)?d.wtPages[String(e.id)]:(e.stickers||[]),"wt")+'<h5 style="margin:0 0 8px;color:#0f766e;position:relative;z-index:1">📖 '+escHtml(L.b)+" — "+escHtml(fmtEntryDate(e))+"</h5>"+(e.prompt?'<div style="color:#0d9488;font-size:.85rem;position:relative;z-index:1">'+escHtml(e.prompt)+"</div>":"")+'<div style="white-space:pre-wrap;position:relative;z-index:1">'+escHtml(e.text)+'</div>'+(e.images?e.images.map(function(im){return '<img src="'+im.src+'" alt="" style="position:absolute;inset-inline-start:'+im.x+'%;top:'+im.y+'%;width:'+im.w+'%;border-radius:10px;border:3px solid #fff;box-shadow:0 6px 18px rgba(15,23,42,.35);z-index:2;pointer-events:none">'}).join(""):"")+(e.drawing?'<img src="'+e.drawing+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2;pointer-events:none">':"")+'<div class="notebook-nav" style="position:relative;z-index:3"><button type="button" class="secondary-btn" data-action="wtBookPrev">‹</button><span>'+escHtml(L.p)+" "+(wtBookIdx+1)+" / "+es.length+'</span><button type="button" class="secondary-btn" data-action="wtBookNext">›</button><button type="button" class="secondary-btn" data-action="wtBookEdit">✏️</button><button type="button" class="secondary-btn" data-action="wtBookDelete">🗑</button><button type="button" class="secondary-btn" id="wtDecorToggle">🎨</button><button type="button" class="primary-btn" data-action="wtPrintOpen">📖 '+escHtml(L.v)+'</button></div></div><div id="wtDecorBox" class="wt-hidden">'+journalToolsHtml(d,"wt")+"</div>";
         bindJournalTools(w,function(){renderWriting();});bindJournalStickers(w,"wt",String(e.id));
         const dtg=w.querySelector("#wtDecorToggle");if(dtg)dtg.addEventListener("click",function(){const bx=w.querySelector("#wtDecorBox");if(bx)bx.classList.toggle("wt-hidden");});}
       function flashWt(text, color) {
@@ -8222,15 +8240,15 @@
         clearTimeout(flashWt._t);
         flashWt._t = setTimeout(function () { msg.style.opacity = "0"; }, 2200);
       }
-      let wtPenDirty = false, wtPenErase = false, wtPenUndoStack = [], wtPageStickers = [];
-      let wtDraftPages = [{ text: "", drawing: "", stickers: [] }], wtDraftIdx = 0, wtNativeFull = false;
+      let wtPenDirty = false, wtPenErase = false, wtPenUndoStack = [], wtPageStickers = [], wtPageImages = [], wtFlipping = false;
+      let wtDraftPages = [{ text: "", drawing: "", stickers: [], images: [] }], wtDraftIdx = 0, wtNativeFull = false;
       let wtZoom = { s: 1, x: 0, y: 0 }, wtPinchEndedAt = 0;
       function wtApplyZoom() { const pg = document.getElementById("wtPage"); if (pg) pg.style.transform = (wtZoom.s === 1 && !wtZoom.x && !wtZoom.y) ? "" : "translate(" + wtZoom.x + "px," + wtZoom.y + "px) scale(" + wtZoom.s + ")"; }
       function wtResetZoom() { wtZoom = { s: 1, x: 0, y: 0 }; wtApplyZoom(); }
       function wtClosePenOpts() { const o = document.getElementById("wtPenOpts"); if (o) o.classList.add("wt-hidden"); }
       function wtSnapshotPage() {
         const inp = document.getElementById("wtInput");
-        wtDraftPages[wtDraftIdx] = { text: inp ? inp.value : "", drawing: wtPenData(), stickers: wtPageStickers.map(function (z) { return Object.assign({}, z); }) };
+        wtDraftPages[wtDraftIdx] = { text: inp ? inp.value : "", drawing: wtPenData(), stickers: wtPageStickers.map(function (z) { return Object.assign({}, z); }), images: wtPageImages.map(function (z) { return Object.assign({}, z); }) };
       }
       function wtUpdatePageBar() {
         const sel = document.getElementById("wtPageSelect"), tot = document.getElementById("wtPageTotal");
@@ -8248,12 +8266,49 @@
         wtPenUndoStack = []; wtPenDirty = !!page.drawing;
         if (cv) { const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height); if (page.drawing) { const img = new Image(); img.onload = function () { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height); }; img.src = page.drawing; } }
         wtPageStickers = (page.stickers || []).map(function (z) { return Object.assign({}, z); });
-        wtRenderPageStickers(); wtUpdatePageBar();
-        const pg = document.getElementById("wtPage");
-        if (pg && dir) { pg.classList.remove("wt-flip-next", "wt-flip-prev"); void pg.offsetWidth; pg.classList.add(dir > 0 ? "wt-flip-next" : "wt-flip-prev"); }
+        wtPageImages = (page.images || []).map(function (z) { return Object.assign({}, z); });
+        wtRenderPageStickers(); wtRenderPageImages(); wtUpdatePageBar();
       }
-      function wtGoPage(idx) { if (idx < 0 || idx >= wtDraftPages.length || idx === wtDraftIdx) return; const dir = idx > wtDraftIdx ? 1 : -1; wtClosePenOpts(); wtSnapshotPage(); wtLoadPage(idx, dir); }
-      function wtNewPage() { wtClosePenOpts(); wtSnapshotPage(); wtDraftPages.push({ text: "", drawing: "", stickers: [] }); wtLoadPage(wtDraftPages.length - 1, 1); const inp = document.getElementById("wtInput"); const pg = document.getElementById("wtPage"); if (inp && pg && !pg.classList.contains("pen-on")) inp.focus(); }
+      function wtLeafHtml(pg) {
+        let h = '<div class="wt-flip-text">' + escHtml(pg.text || "") + '</div>';
+        (pg.images || []).forEach(function (im) { h += '<img src="' + im.src + '" alt="" style="position:absolute;inset-inline-start:' + im.x + '%;top:' + im.y + '%;width:' + im.w + '%;border-radius:10px;border:3px solid #fff;box-shadow:0 6px 18px rgba(15,23,42,.35)">'; });
+        if (pg.drawing) h += '<img src="' + pg.drawing + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill">';
+        (pg.stickers || []).forEach(function (st) { h += '<span style="position:absolute;inset-inline-start:' + st.x + '%;top:' + st.y + '%;font-size:' + (st.size || 38) + 'px;transform:rotate(' + (st.rot || 0) + 'deg)">' + escHtml(st.emoji) + '</span>'; });
+        return h;
+      }
+      function wtFlipTo(idx, dir) {
+        const wrap = document.getElementById("wtNotebookWrap"), pageEl = document.getElementById("wtPage");
+        const cur = wtDraftPages[wtDraftIdx], tgt = wtDraftPages[idx];
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!wrap || !pageEl || reduce || !pageEl.animate) { wtLoadPage(idx, dir); return; }
+        wtResetZoom(); wtFlipping = true;
+        const rtl = document.documentElement.dir !== "ltr";
+        const sign = (rtl ? 1 : -1) * (dir > 0 ? 1 : -1);
+        const mk = function (cls, pg) {
+          const el = document.createElement("div"); el.className = cls;
+          el.style.left = pageEl.offsetLeft + "px"; el.style.top = pageEl.offsetTop + "px";
+          el.style.width = pageEl.offsetWidth + "px"; el.style.height = pageEl.offsetHeight + "px";
+          el.style.transformOrigin = rtl ? "100% 50%" : "0% 50%";
+          el.innerHTML = wtLeafHtml(pg);
+          wrap.appendChild(el); return el;
+        };
+        const leaf = mk("wt-flip-leaf", dir > 0 ? cur : tgt);
+        const shade = document.createElement("div"); shade.className = "wt-flip-shade"; leaf.appendChild(shade);
+        let under = null;
+        if (dir < 0) under = mk("wt-flip-under", cur);
+        wtLoadPage(idx, 0);
+        const from = dir > 0 ? 0 : sign * 168, to = dir > 0 ? sign * 168 : 0;
+        const anim = leaf.animate([
+          { transform: "perspective(1600px) rotateY(" + from + "deg)", filter: "brightness(1)" },
+          { transform: "perspective(1600px) rotateY(" + (from + (to - from) * 0.45) + "deg) scaleX(.985)", filter: "brightness(.82)", offset: 0.45 },
+          { transform: "perspective(1600px) rotateY(" + to + "deg)", filter: "brightness(.96)", opacity: dir > 0 ? 0.25 : 1 }
+        ], { duration: 680, easing: "cubic-bezier(.32,.72,.28,1)", fill: "forwards" });
+        shade.animate([{ opacity: dir > 0 ? 0.15 : 0.85 }, { opacity: 0.9, offset: 0.5 }, { opacity: dir > 0 ? 0.9 : 0.1 }], { duration: 680, easing: "ease-in-out", fill: "forwards" });
+        const done = function () { leaf.remove(); if (under) under.remove(); wtFlipping = false; };
+        if (anim.finished) anim.finished.then(done).catch(done); else setTimeout(done, 700);
+      }
+      function wtGoPage(idx) { if (wtFlipping || idx < 0 || idx >= wtDraftPages.length || idx === wtDraftIdx) return; const dir = idx > wtDraftIdx ? 1 : -1; wtClosePenOpts(); wtSnapshotPage(); wtFlipTo(idx, dir); }
+      function wtNewPage() { if (wtFlipping) return; wtClosePenOpts(); wtSnapshotPage(); wtDraftPages.push({ text: "", drawing: "", stickers: [], images: [] }); wtFlipTo(wtDraftPages.length - 1, 1); const inp = document.getElementById("wtInput"); const pg = document.getElementById("wtPage"); if (inp && pg && !pg.classList.contains("pen-on")) setTimeout(function () { inp.focus(); }, 700); }
       function wtEnterFull() {
         const wrap = document.getElementById("wtNotebookWrap"); if (!wrap) return;
         wrap.classList.add("wt-full"); document.body.classList.add("wt-full-open"); wtUpdatePageBar();
@@ -8303,6 +8358,80 @@
           layer.appendChild(el);
         });
       }
+      function wtRenderPageImages() {
+        const layer = document.getElementById("wtImageLayer"); if (!layer) return;
+        layer.replaceChildren();
+        wtPageImages.forEach(function (im) {
+          const el = document.createElement("div");
+          el.className = "wt-photo";
+          el.style.cssText = "inset-inline-start:" + im.x + "%;top:" + im.y + "%;width:" + im.w + "%";
+          const img = document.createElement("img"); img.src = im.src; img.alt = ""; img.draggable = false;
+          el.appendChild(img);
+          const del = document.createElement("button");
+          del.type = "button"; del.className = "j-del"; del.textContent = "✕";
+          del.setAttribute("aria-label", currentLang === "en" ? "Delete image" : currentLang === "fr" ? "Supprimer l'image" : "حذف الصورة");
+          del.addEventListener("click", function (ev) { ev.stopPropagation(); wtPageImages = wtPageImages.filter(function (z) { return z.id !== im.id; }); wtRenderPageImages(); });
+          el.appendChild(del);
+          const grip = document.createElement("button");
+          grip.type = "button"; grip.className = "wt-photo-size"; grip.textContent = "⤡";
+          grip.setAttribute("aria-label", currentLang === "en" ? "Resize image" : currentLang === "fr" ? "Redimensionner" : "تغيير حجم الصورة");
+          grip.addEventListener("pointerdown", function (ev) {
+            ev.preventDefault(); ev.stopPropagation();
+            const page = document.getElementById("wtPage"); const pr = page.getBoundingClientRect();
+            const rtl = document.documentElement.dir !== "ltr";
+            const move = function (e2) {
+              const edge = rtl ? pr.right - im.x / 100 * pr.width : pr.left + im.x / 100 * pr.width;
+              const wpx = rtl ? edge - e2.clientX : e2.clientX - edge;
+              im.w = Math.round(Math.max(12, Math.min(92, wpx / pr.width * 100)) * 10) / 10;
+              el.style.width = im.w + "%";
+            };
+            const up = function () { document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); };
+            document.addEventListener("pointermove", move); document.addEventListener("pointerup", up);
+          });
+          el.appendChild(grip);
+          el.addEventListener("pointerdown", function (ev) {
+            if (ev.target === del || ev.target === grip) return;
+            ev.preventDefault(); ev.stopPropagation();
+            const page = document.getElementById("wtPage"); const pr = page.getBoundingClientRect();
+            const rtl = document.documentElement.dir !== "ltr";
+            const startX = ev.clientX, startY = ev.clientY, ox = im.x, oy = im.y;
+            const move = function (e2) {
+              const dx = (e2.clientX - startX) / pr.width * 100 * (rtl ? -1 : 1);
+              const dy = (e2.clientY - startY) / pr.height * 100;
+              im.x = Math.round(Math.max(0, Math.min(96 - im.w, ox + dx)) * 10) / 10;
+              im.y = Math.round(Math.max(0, Math.min(92, oy + dy)) * 10) / 10;
+              el.style.insetInlineStart = im.x + "%"; el.style.top = im.y + "%";
+            };
+            const up = function () { document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); };
+            document.addEventListener("pointermove", move); document.addEventListener("pointerup", up);
+          });
+          layer.appendChild(el);
+        });
+      }
+      function wtAddImageFile(file) {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () {
+          URL.revokeObjectURL(url);
+          let maxDim = 900, quality = 0.82, data = "";
+          for (let attempt = 0; attempt < 5; attempt++) {
+            const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+            const cv = document.createElement("canvas");
+            cv.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            cv.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            const ctx = cv.getContext("2d");
+            ctx.fillStyle = "#fffdf5"; ctx.fillRect(0, 0, cv.width, cv.height);
+            ctx.drawImage(img, 0, 0, cv.width, cv.height);
+            data = cv.toDataURL("image/jpeg", quality);
+            if (data.length < 420000) break;
+            maxDim = Math.round(maxDim * 0.75); quality = Math.max(0.5, quality - 0.12);
+          }
+          wtPageImages.push({ id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), src: data, x: 14 + Math.random() * 30, y: 12 + Math.random() * 30, w: 46 });
+          wtRenderPageImages();
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); flashWt(currentLang === "en" ? "Could not read that image." : currentLang === "fr" ? "Image illisible." : "تعذّرت قراءة الصورة.", "#fca5a5"); };
+        img.src = url;
+      }
       function wtPenInit() {
         const dt = document.getElementById("wtPageDate");
         if (dt) { try { dt.textContent = new Date().toLocaleDateString(currentLang === "en" ? "en-GB" : currentLang === "fr" ? "fr-FR" : "ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) {} }
@@ -8326,6 +8455,15 @@
         if (newBtn && !newBtn.dataset.init) { newBtn.dataset.init = "1"; newBtn.addEventListener("click", wtNewPage); }
         const pageSel = document.getElementById("wtPageSelect");
         if (pageSel && !pageSel.dataset.init) { pageSel.dataset.init = "1"; pageSel.addEventListener("change", function () { wtGoPage(parseInt(pageSel.value, 10) || 0); }); }
+        const addImgBtn = document.getElementById("wtAddImage"), imgInput = document.getElementById("wtImageInput");
+        if (addImgBtn && imgInput && !addImgBtn.dataset.init) {
+          addImgBtn.dataset.init = "1";
+          addImgBtn.addEventListener("click", function () { imgInput.click(); });
+          imgInput.addEventListener("change", function () {
+            Array.prototype.forEach.call(imgInput.files || [], wtAddImageFile);
+            imgInput.value = "";
+          });
+        }
         const pageEl = document.getElementById("wtPage");
         if (pageEl && !pageEl.dataset.swipeInit) {
           pageEl.dataset.swipeInit = "1";
@@ -8438,23 +8576,28 @@
       function wtPenReset() {
         const cv = document.getElementById("wtPenCanvas");
         if (cv) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
-        wtPenDirty = false; wtPenUndoStack = []; wtPageStickers = []; wtRenderPageStickers();
-        wtDraftPages = [{ text: "", drawing: "", stickers: [] }]; wtDraftIdx = 0; wtUpdatePageBar();
+        wtPenDirty = false; wtPenUndoStack = []; wtPageStickers = []; wtPageImages = []; wtRenderPageStickers(); wtRenderPageImages();
+        wtDraftPages = [{ text: "", drawing: "", stickers: [], images: [] }]; wtDraftIdx = 0; wtUpdatePageBar();
         wtSetMode(false);
       }
       function saveWriting() {
         const inp = document.getElementById("wtInput");
         wtSnapshotPage();
-        const pages = wtDraftPages.map(function (pg) { return { text: (pg.text || "").trim().slice(0, 5000), drawing: pg.drawing || "", stickers: (pg.stickers || []).slice() }; }).filter(function (pg) { return pg.text || pg.drawing || pg.stickers.length; });
+        const pages = wtDraftPages.map(function (pg) { return { text: (pg.text || "").trim().slice(0, 5000), drawing: pg.drawing || "", stickers: (pg.stickers || []).slice(), images: (pg.images || []).slice() }; }).filter(function (pg) { return pg.text || pg.drawing || pg.stickers.length || pg.images.length; });
         if (!pages.length) { flashWt(tg("wtNeedText"), "#fca5a5"); return; }
         const prompts = tg("wtPrompts") || [];
         const entries = loadWriting();
         const now = Date.now();
-        const newEntries = pages.map(function (pg, i) { return { id: String(now + i), date: new Date(now + i).toISOString(), prompt: wtPromptIdx >= 0 ? prompts[wtPromptIdx] : "", text: pg.text, drawing: pg.drawing || undefined, stickers: pg.stickers.length ? pg.stickers : undefined }; });
+        const newEntries = pages.map(function (pg, i) { return { id: String(now + i), date: new Date(now + i).toISOString(), prompt: wtPromptIdx >= 0 ? prompts[wtPromptIdx] : "", text: pg.text, drawing: pg.drawing || undefined, stickers: pg.stickers.length ? pg.stickers : undefined, images: pg.images.length ? pg.images : undefined }; });
         const d = journalDecor(); let decorDirty = false;
         newEntries.forEach(function (e) { if (e.stickers && e.stickers.length) { d.wtPages[e.id] = e.stickers; decorDirty = true; } });
         if (decorDirty) saveJournalDecor(d);
-        safeStore.set(WT_KEY, JSON.stringify(newEntries.concat(entries).slice(0, 365)));
+        try {
+          window.localStorage.setItem(WT_KEY, JSON.stringify(newEntries.concat(entries).slice(0, 365)));
+        } catch (e) {
+          flashWt(currentLang === "en" ? "Storage is full — delete some old pages or images, then save again. Your page is still here." : currentLang === "fr" ? "Stockage plein — supprimez d'anciennes pages ou images, puis enregistrez à nouveau. Votre page est toujours là." : "التخزين ممتلئ — احذفي بعض الصفحات أو الصور القديمة ثم احفظي من جديد. صفحتك ما زالت هنا.", "#fca5a5");
+          return;
+        }
         if (inp) inp.value = "";
         wtPenReset();
         wtPromptIdx = -1;
@@ -8674,7 +8817,7 @@
         return '<div class="wt-entry-head" style="font-size:.78em;color:' + o.accent + ';line-height:' + ((o.lh || 1.9) / 0.78).toFixed(3) + '"><div>' + escHtml(fmtEntryDate(e)) + (e.group ? " · 📁 " + escHtml(e.group) : "") + '</div>' + (e.prompt && o.showPrompt !== "0" ? '<div style="opacity:.85">' + escHtml(e.prompt) + '</div>' : "") + '</div>';
       }
       function wtBlockHtml(b, o, sep) {
-        return (sep ? wtSepHtml(o) : "") + wtHead(b.e, o, b.first) + '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + escHtml(b.txt) + '</div>' + (b.first && b.e.drawing ? '<img class="wt-draw" src="' + b.e.drawing + '" alt="">' : "") + (b.first && b.e.stickers && b.e.stickers.length ? '<div style="font-size:16pt;line-height:1.4">' + b.e.stickers.map(function (z) { return escHtml(z.emoji); }).join(" ") + "</div>" : "");
+        return (sep ? wtSepHtml(o) : "") + wtHead(b.e, o, b.first) + '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + escHtml(b.txt) + '</div>' + (b.first && b.e.images && b.e.images.length ? b.e.images.map(function (im) { return '<img src="' + im.src + '" alt="" style="display:block;width:' + Math.max(30, Math.min(92, im.w)) + '%;margin:2mm auto;border-radius:3mm">'; }).join("") : "") + (b.first && b.e.drawing ? '<img class="wt-draw" src="' + b.e.drawing + '" alt="">' : "") + (b.first && b.e.stickers && b.e.stickers.length ? '<div style="font-size:16pt;line-height:1.4">' + b.e.stickers.map(function (z) { return escHtml(z.emoji); }).join(" ") + "</div>" : "");
       }
       function wtPrintEntries(o) {
         const all = loadWriting().slice().reverse();
