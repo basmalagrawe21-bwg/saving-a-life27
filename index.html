@@ -2347,7 +2347,9 @@
     #wtNotebookWrap.wt-full .wt-save-row{position:fixed;inset-inline-end:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;box-sizing:border-box}
     #wtNotebookWrap.wt-full .wt-save-row .primary-btn{width:auto;max-width:96px;padding:11px 14px;font-size:0;white-space:nowrap;border-radius:999px;box-sizing:border-box;box-shadow:0 8px 22px rgba(13,148,136,.45)}
     #wtNotebookWrap.wt-full .wt-save-row .primary-btn::after{content:"💾 حفظ";font-size:.95rem}
-    #wtNotebookWrap.wt-full #wtSavedMsg{position:absolute;bottom:calc(100% + 6px);inset-inline-end:4px;white-space:nowrap;background:rgba(10,15,28,.85);border-radius:999px;padding:3px 10px}
+    #wtNotebookWrap.wt-full #wtSavedMsg{position:absolute;bottom:calc(100% + 34px);inset-inline-end:4px;white-space:nowrap;background:rgba(10,15,28,.85);border-radius:999px;padding:3px 10px}
+    /* v68 minor: rings never intercept taps over floating buttons */
+    #wtNotebookWrap.wt-full .journal-rings{pointer-events:none}
     #wtNotebookWrap.wt-full #wtInput{padding-bottom:132px}
     .wt-page.wt-flip-next{animation:wtFlipNext .35s ease}
     .wt-page.wt-flip-prev{animation:wtFlipPrev .35s ease}
@@ -8231,7 +8233,13 @@
         clearTimeout(flashWt._t);
         flashWt._t = setTimeout(function () { msg.style.opacity = "0"; }, 2200);
       }
-      let wtPenDirty = false, wtPenErase = false, wtPenUndoStack = [], wtPageStickers = [], wtPageImages = [], wtFlipping = false, wtPendingPage = null;
+      let wtPenDirty = false, wtPenErase = false, wtPenUndoStack = [], wtPageStickers = [], wtPageImages = [], wtFlipping = false, wtPendingPage = null, wtCanvasGen = 0;
+      // v68: each draft page owns its drawing. Restores are synchronous canvas
+      // copies (never async Image.onload, which could land after a flip and
+      // paint the departing page's drawing onto the arriving page); the one
+      // remaining async decode is guarded by wtCanvasGen.
+      function wtCanvasCopy() { const cv = document.getElementById("wtPenCanvas"); if (!cv) return null; const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; c.getContext("2d").drawImage(cv, 0, 0); return c; }
+      function wtCanvasRestore(src) { const cv = document.getElementById("wtPenCanvas"); if (!cv) return; const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height); if (src) ctx.drawImage(src, 0, 0, cv.width, cv.height); }
       let wtDraftPages = [{ text: "", drawing: "", stickers: [], images: [] }], wtDraftIdx = 0, wtNativeFull = false;
       let wtZoom = { s: 1, x: 0, y: 0 }, wtPinchEndedAt = 0;
       function wtApplyZoom() { const pg = document.getElementById("wtPage"); if (pg) pg.style.transform = (wtZoom.s === 1 && !wtZoom.x && !wtZoom.y) ? "" : "translate(" + wtZoom.x + "px," + wtZoom.y + "px) scale(" + wtZoom.s + ")"; }
@@ -8240,7 +8248,7 @@
       function wtClosePanels() { ["wtPenOpts", "wtStickerRow", "wtPromptRow"].forEach(function (id) { const p = document.getElementById(id); if (p) p.classList.add("wt-hidden"); }); }
       function wtSnapshotPage() {
         const inp = document.getElementById("wtInput");
-        wtDraftPages[wtDraftIdx] = { text: inp ? inp.value : "", drawing: wtPenData(), stickers: wtPageStickers.map(function (z) { return Object.assign({}, z); }), images: wtPageImages.map(function (z) { return Object.assign({}, z); }) };
+        wtDraftPages[wtDraftIdx] = { text: inp ? inp.value : "", drawing: wtPenData(), drawingCv: wtPenDirty ? wtCanvasCopy() : null, stickers: wtPageStickers.map(function (z) { return Object.assign({}, z); }), images: wtPageImages.map(function (z) { return Object.assign({}, z); }) };
       }
       function wtUpdatePageBar() {
         const sel = document.getElementById("wtPageSelect"), tot = document.getElementById("wtPageTotal");
@@ -8256,7 +8264,9 @@
         const inp = document.getElementById("wtInput"); if (inp) inp.value = page.text || "";
         const cv = document.getElementById("wtPenCanvas");
         wtPenUndoStack = []; wtPenDirty = !!page.drawing;
-        if (cv) { const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height); if (page.drawing) { const img = new Image(); img.onload = function () { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height); }; img.src = page.drawing; } }
+        const gen = ++wtCanvasGen;
+        if (cv) cv.dataset.killStroke = "1";
+        if (cv) { const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height); if (page.drawingCv) ctx.drawImage(page.drawingCv, 0, 0, cv.width, cv.height); else if (page.drawing) { const img = new Image(); img.onload = function () { if (gen !== wtCanvasGen) return; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height); }; img.src = page.drawing; } }
         wtPageStickers = (page.stickers || []).map(function (z) { return Object.assign({}, z); });
         wtPageImages = (page.images || []).map(function (z) { return Object.assign({}, z); });
         wtRenderPageStickers(); wtRenderPageImages(); wtUpdatePageBar();
@@ -8473,19 +8483,14 @@
             wtGoPage(wtDraftIdx + (next ? 1 : -1));
           };
           const eraseStroke = function (g) {
+            // v68: restore the pre-touch snapshot synchronously, before the
+            // flip snapshots this page — no async decode can leak the stroke
+            // (or this page's drawing) onto the arriving page.
             wtSwipeKillPen = true;
             try { drawing = false; } catch (x) {}
-            const cv2 = document.getElementById("wtPenCanvas");
-            if (!cv2) return;
-            if (wtPenUndoStack.length > g.undoLen) {
-              const prev = wtPenUndoStack[wtPenUndoStack.length - 1];
-              wtPenUndoStack.length = g.undoLen;
-              const img = new Image();
-              img.onload = function () { const c2 = cv2.getContext("2d"); c2.clearRect(0, 0, cv2.width, cv2.height); c2.drawImage(img, 0, 0, cv2.width, cv2.height); };
-              img.src = prev;
-            } else if (!g.dirtyBefore) {
-              cv2.getContext("2d").clearRect(0, 0, cv2.width, cv2.height);
-            }
+            wtCanvasGen++;
+            if (wtPenUndoStack.length > g.undoLen) wtPenUndoStack.length = g.undoLen;
+            wtCanvasRestore(g.snapshotCv || null);
             wtPenDirty = g.dirtyBefore;
           };
           const trySwipe = function (e, final) {
@@ -8511,10 +8516,12 @@
             if (!inFullSwipe() || wtFlipping || wtZoom.s > 1.01 || Date.now() - wtPinchEndedAt < 400) { sw = null; return; }
             if (e.target && e.target.closest && e.target.closest(".j-sticker,.wt-photo,button,select")) { sw = null; return; }
             const r = pageEl.getBoundingClientRect();
+            const penOn = pageEl.classList.contains("pen-on");
             sw = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), done: false,
-                   pen: pageEl.classList.contains("pen-on"),
+                   pen: penOn,
                    edge: (e.clientX - r.left < 48 || r.right - e.clientX < 48),
-                   undoLen: wtPenUndoStack.length, dirtyBefore: wtPenDirty };
+                   undoLen: wtPenUndoStack.length, dirtyBefore: wtPenDirty,
+                   snapshotCv: penOn && wtPenDirty ? wtCanvasCopy() : null };
           }, true);
           pageEl.addEventListener("pointermove", function (e) {
             if (!sw || sw.done || sw.id !== e.pointerId) return;
@@ -8598,8 +8605,9 @@
         let drawing = false, last = null;
         const pos = function (e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * cv.width, y: (e.clientY - r.top) / r.height * cv.height }; };
         cv.addEventListener("pointerdown", function (e) {
+          delete cv.dataset.killStroke;
           e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
-          try { wtPenUndoStack.push(cv.toDataURL("image/png")); if (wtPenUndoStack.length > 12) wtPenUndoStack.shift(); } catch (x) {}
+          try { wtPenUndoStack.push(wtCanvasCopy()); if (wtPenUndoStack.length > 12) wtPenUndoStack.shift(); } catch (x) {}
           drawing = true; last = pos(e);
           ctx.globalCompositeOperation = wtPenErase ? "destination-out" : "source-over";
           ctx.strokeStyle = document.getElementById("wtPenColor").value;
@@ -8608,7 +8616,7 @@
           wtPenDirty = true;
         });
         cv.addEventListener("pointermove", function (e) {
-          if (!drawing || wtSwipeKillPen) return;
+          if (!drawing || wtSwipeKillPen || cv.dataset.killStroke) return;
           const q = pos(e);
           ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           last = q;
@@ -8618,10 +8626,10 @@
         document.getElementById("wtModeType").addEventListener("click", function () { wtPenErase = false; document.getElementById("wtPenEraser").style.outline = ""; ["wtStickerRow", "wtPromptRow"].forEach(function (id) { const p = document.getElementById(id); if (p) p.classList.add("wt-hidden"); }); wtSetMode(false); });
         document.getElementById("wtModePen").addEventListener("click", function () { ["wtStickerRow", "wtPromptRow"].forEach(function (id) { const p = document.getElementById(id); if (p) p.classList.add("wt-hidden"); }); wtSetMode(true); const o = document.getElementById("wtPenOpts"); if (o) o.classList.remove("wt-hidden"); });
         document.getElementById("wtPenEraser").addEventListener("click", function () { wtPenErase = !wtPenErase; this.style.outline = wtPenErase ? "2px solid #2dd4bf" : ""; if (wtPenErase) wtSetMode(true); });
-        document.getElementById("wtPenClear").addEventListener("click", function () { ctx.clearRect(0, 0, cv.width, cv.height); wtPenDirty = false; wtPenUndoStack = []; });
+        document.getElementById("wtPenClear").addEventListener("click", function () { wtCanvasGen++; ctx.clearRect(0, 0, cv.width, cv.height); wtPenDirty = false; wtPenUndoStack = []; });
         document.getElementById("wtPenUndo").addEventListener("click", function () {
           const prev = wtPenUndoStack.pop(); if (!prev) return;
-          const img = new Image(); img.onload = function () { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height); }; img.src = prev;
+          wtCanvasGen++; wtCanvasRestore(prev);
           if (!wtPenUndoStack.length) wtPenDirty = false;
         });
       }
@@ -8631,6 +8639,7 @@
         try { return cv.toDataURL("image/png"); } catch (e) { return ""; }
       }
       function wtPenReset() {
+        wtCanvasGen++;
         const cv = document.getElementById("wtPenCanvas");
         if (cv) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
         wtPenDirty = false; wtPenUndoStack = []; wtPageStickers = []; wtPageImages = []; wtRenderPageStickers(); wtRenderPageImages();
