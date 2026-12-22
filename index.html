@@ -2358,6 +2358,15 @@
       #wtNotebookWrap.wt-full .wt-pagebar label{padding:4px 7px;font-size:.78rem}
       #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 4px;font-size:.78rem}
     }
+    /* v64: page bar children wrap instead of shrinking/clipping at the edge; clear margin both sides, clear of save */
+    #wtNotebookWrap.wt-full .wt-pagebar{box-sizing:border-box;inset-inline-start:12px;inset-inline-end:122px}
+    #wtNotebookWrap.wt-full .wt-pagebar>*{flex:0 0 auto;max-width:100%;box-sizing:border-box}
+    @media (max-width:479px){
+      #wtNotebookWrap.wt-full .wt-pagebar{gap:4px}
+      #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:5px 6px;font-size:.7rem}
+      #wtNotebookWrap.wt-full .wt-pagebar label{padding:4px 6px;font-size:.75rem}
+      #wtNotebookWrap.wt-full .wt-pagebar select{padding:3px 3px;font-size:.75rem}
+    }
     .wt-page.wt-flip-next{animation:wtFlipNext .35s ease}
     .wt-page.wt-flip-prev{animation:wtFlipPrev .35s ease}
     @keyframes wtFlipNext{from{transform:perspective(900px) rotateY(-14deg) translateX(18px);opacity:.35}to{transform:none;opacity:1}}
@@ -8246,6 +8255,7 @@
       function wtApplyZoom() { const pg = document.getElementById("wtPage"); if (pg) pg.style.transform = (wtZoom.s === 1 && !wtZoom.x && !wtZoom.y) ? "" : "translate(" + wtZoom.x + "px," + wtZoom.y + "px) scale(" + wtZoom.s + ")"; }
       function wtResetZoom() { wtZoom = { s: 1, x: 0, y: 0 }; wtApplyZoom(); }
       function wtClosePenOpts() { const o = document.getElementById("wtPenOpts"); if (o) o.classList.add("wt-hidden"); }
+      function wtClosePanels() { ["wtPenOpts", "wtStickerRow", "wtPromptRow"].forEach(function (id) { const p = document.getElementById(id); if (p) p.classList.add("wt-hidden"); }); }
       function wtSnapshotPage() {
         const inp = document.getElementById("wtInput");
         wtDraftPages[wtDraftIdx] = { text: inp ? inp.value : "", drawing: wtPenData(), stickers: wtPageStickers.map(function (z) { return Object.assign({}, z); }), images: wtPageImages.map(function (z) { return Object.assign({}, z); }) };
@@ -8307,8 +8317,8 @@
         const done = function () { leaf.remove(); if (under) under.remove(); wtFlipping = false; };
         if (anim.finished) anim.finished.then(done).catch(done); else setTimeout(done, 700);
       }
-      function wtGoPage(idx) { if (wtFlipping || idx < 0 || idx >= wtDraftPages.length || idx === wtDraftIdx) return; const dir = idx > wtDraftIdx ? 1 : -1; wtClosePenOpts(); wtSnapshotPage(); wtFlipTo(idx, dir); }
-      function wtNewPage() { if (wtFlipping) return; wtClosePenOpts(); wtSnapshotPage(); wtDraftPages.push({ text: "", drawing: "", stickers: [], images: [] }); wtFlipTo(wtDraftPages.length - 1, 1); const inp = document.getElementById("wtInput"); const pg = document.getElementById("wtPage"); if (inp && pg && !pg.classList.contains("pen-on")) setTimeout(function () { inp.focus(); }, 700); }
+      function wtGoPage(idx) { if (wtFlipping || idx < 0 || idx >= wtDraftPages.length || idx === wtDraftIdx) return; const dir = idx > wtDraftIdx ? 1 : -1; wtClosePanels(); wtSnapshotPage(); wtFlipTo(idx, dir); }
+      function wtNewPage() { if (wtFlipping) return; wtClosePanels(); wtSnapshotPage(); wtDraftPages.push({ text: "", drawing: "", stickers: [], images: [] }); wtFlipTo(wtDraftPages.length - 1, 1); const inp = document.getElementById("wtInput"); const pg = document.getElementById("wtPage"); if (inp && pg && !pg.classList.contains("pen-on")) setTimeout(function () { inp.focus(); }, 700); }
       function wtEnterFull() {
         const wrap = document.getElementById("wtNotebookWrap"); if (!wrap) return;
         wrap.classList.add("wt-full"); document.body.classList.add("wt-full-open"); wtUpdatePageBar();
@@ -8317,7 +8327,7 @@
         if (inp && pg && !pg.classList.contains("pen-on")) setTimeout(function () { inp.focus(); }, 60);
       }
       function wtExitFull() {
-        wtClosePenOpts();
+        wtClosePanels();
         const wrap = document.getElementById("wtNotebookWrap");
         if (wrap) wrap.classList.remove("wt-full", "wt-bars-hidden"); wtResetZoom();
         document.body.classList.remove("wt-full-open");
