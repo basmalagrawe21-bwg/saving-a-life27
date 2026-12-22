@@ -2291,6 +2291,38 @@
     #wtNotebookWrap.wt-full .wt-save-row{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom,0px));inset-inline-end:8px;z-index:20;margin:0}
     #wtNotebookWrap.wt-full .wt-save-row .primary-btn{width:auto;padding:11px 18px;font-size:.95rem;border-radius:999px;white-space:nowrap;box-shadow:0 8px 22px rgba(13,148,136,.45)}
     #wtNotebookWrap.wt-full #wtSavedMsg{position:absolute;bottom:calc(100% + 6px);inset-inline-end:4px;white-space:nowrap;background:rgba(10,15,28,.85);border-radius:999px;padding:3px 10px}
+    /* v59: fullscreen visual fixes only - paper flush to all edges, floating bars fully inside the width, page bar clear of save */
+    #wtNotebookWrap.wt-full{margin:0;max-width:none}
+    #wtNotebookWrap:fullscreen{margin:0;width:100%;height:100%;max-width:none}
+    #wtNotebookWrap.wt-full .wt-page{top:0;right:0;bottom:0;left:0}
+    #wtNotebookWrap.wt-full .wt-toolbar{box-sizing:border-box;max-width:calc(100% - 16px)}
+    #wtNotebookWrap.wt-full .wt-pagebar{box-sizing:border-box;max-width:calc(100% - 158px)}
+    #wtNotebookWrap.wt-full .wt-save-row{box-sizing:border-box;max-width:104px}
+    #wtNotebookWrap.wt-full .wt-save-row .primary-btn{max-width:104px;padding-inline:12px}
+    @media (max-width:560px){
+      #wtNotebookWrap.wt-full .wt-toolbar{flex-wrap:wrap;overflow-x:visible;justify-content:center;border-radius:22px;gap:4px;padding:5px}
+      #wtNotebookWrap.wt-full .wt-toolbar .wt-mode-btn{padding:6px 9px;font-size:.8rem}
+      #wtNotebookWrap.wt-full #wtInput{padding-top:132px}
+      #wtNotebookWrap.wt-full .wt-page-date{top:106px}
+      #wtNotebookWrap.wt-full #wtPenOpts,#wtNotebookWrap.wt-full #wtStickerRow,#wtNotebookWrap.wt-full #wtPromptRow{top:calc(104px + env(safe-area-inset-top,0px))}
+      #wtNotebookWrap.wt-full .wt-pagebar{max-width:calc(100% - 124px);gap:3px;padding:4px}
+      #wtNotebookWrap.wt-full .wt-pagebar .wt-mode-btn{padding:5px 7px;font-size:.74rem}
+      #wtNotebookWrap.wt-full .wt-pagebar select{padding:4px 5px;font-size:.8rem}
+      #wtNotebookWrap.wt-full .wt-save-row .primary-btn{padding:10px 12px;font-size:.9rem}
+    }
+    /* v59b: text sits on the ruled lines (36px normal offset mod 32px period), collapsible bars, pinch zoom */
+    #wtNotebookWrap.wt-full #wtInput{padding-top:100px;padding-bottom:100px;line-height:32px}
+    #wtNotebookWrap.wt-full .wt-page-date{top:74px}
+    @media (max-width:560px){#wtNotebookWrap.wt-full #wtInput{padding-top:132px}#wtNotebookWrap.wt-full .wt-page-date{top:106px}}
+    #wtHideBars{display:none}
+    #wtNotebookWrap.wt-full #wtHideBars{display:inline-block}
+    #wtShowBars{display:none;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-end:10px;z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid rgba(45,212,191,.5);background:rgba(10,15,28,.85);color:#5eead4;font-size:1.15rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    #wtNotebookWrap.wt-full.wt-bars-hidden #wtShowBars{display:block}
+    #wtNotebookWrap.wt-full.wt-bars-hidden .wt-toolbar,#wtNotebookWrap.wt-full.wt-bars-hidden .wt-pagebar,#wtNotebookWrap.wt-full.wt-bars-hidden .wt-save-row{display:none!important}
+    #wtNotebookWrap.wt-full.wt-bars-hidden #wtInput{padding-top:36px;padding-bottom:36px}
+    #wtNotebookWrap.wt-full.wt-bars-hidden .wt-page-date{top:16px;inset-inline-end:66px}
+    #wtNotebookWrap.wt-full .wt-page{transform-origin:0 0;touch-action:none}
+    #wtNotebookWrap.wt-full #wtInput{touch-action:none}
     .wt-page.wt-flip-next{animation:wtFlipNext .35s ease}
     .wt-page.wt-flip-prev{animation:wtFlipPrev .35s ease}
     @keyframes wtFlipNext{from{transform:perspective(900px) rotateY(-14deg) translateX(18px);opacity:.35}to{transform:none;opacity:1}}
@@ -3212,6 +3244,7 @@
           <button type="button" class="wt-mode-btn" id="wtTogglePenOpts" aria-label="خيارات القلم">🎨</button>
           <button type="button" class="wt-mode-btn" id="wtTogglePrompts" aria-label="سؤال يساعدني">💡</button>
           <button type="button" class="wt-mode-btn" id="wtToggleFull">⛶ ملء الشاشة</button>
+          <button type="button" class="wt-mode-btn" id="wtHideBars" aria-label="إخفاء الأدوات">◐ إخفاء</button>
           <button type="button" class="wt-mode-btn" id="wtCloseFull">✕ إغلاق</button>
         </div>
         <div class="wt-toolbar wt-hidden" id="wtPenOpts">
@@ -3222,6 +3255,7 @@
           <button type="button" class="secondary-btn" id="wtPenClear">🗑 مسح الرسم</button>
         </div>
         <div class="wt-toolbar wt-hidden" id="wtStickerRow" aria-label="ملصقات"></div>
+        <button type="button" id="wtShowBars" aria-label="إظهار الأدوات" title="إظهار الأدوات">☰</button>
         <div class="wt-page journal-page" id="wtPage" style="padding:0;min-height:0">
           <div class="journal-rings"></div>
           <span class="wt-page-date" id="wtPageDate"></span>
@@ -8174,6 +8208,9 @@
       }
       let wtPenDirty = false, wtPenErase = false, wtPenUndoStack = [], wtPageStickers = [];
       let wtDraftPages = [{ text: "", drawing: "", stickers: [] }], wtDraftIdx = 0, wtNativeFull = false;
+      let wtZoom = { s: 1, x: 0, y: 0 }, wtPinchEndedAt = 0;
+      function wtApplyZoom() { const pg = document.getElementById("wtPage"); if (pg) pg.style.transform = (wtZoom.s === 1 && !wtZoom.x && !wtZoom.y) ? "" : "translate(" + wtZoom.x + "px," + wtZoom.y + "px) scale(" + wtZoom.s + ")"; }
+      function wtResetZoom() { wtZoom = { s: 1, x: 0, y: 0 }; wtApplyZoom(); }
       function wtSnapshotPage() {
         const inp = document.getElementById("wtInput");
         wtDraftPages[wtDraftIdx] = { text: inp ? inp.value : "", drawing: wtPenData(), stickers: wtPageStickers.map(function (z) { return Object.assign({}, z); }) };
@@ -8209,7 +8246,7 @@
       }
       function wtExitFull() {
         const wrap = document.getElementById("wtNotebookWrap");
-        if (wrap) wrap.classList.remove("wt-full");
+        if (wrap) wrap.classList.remove("wt-full", "wt-bars-hidden"); wtResetZoom();
         document.body.classList.remove("wt-full-open");
         if (document.fullscreenElement && document.exitFullscreen) { try { const r = document.exitFullscreen(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
       }
@@ -8259,6 +8296,10 @@
         if (fullBtn && !fullBtn.dataset.init) { fullBtn.dataset.init = "1"; fullBtn.addEventListener("click", function () { const w = document.getElementById("wtNotebookWrap"); if (w && w.classList.contains("wt-full")) wtExitFull(); else wtEnterFull(); }); }
         const closeBtn = document.getElementById("wtCloseFull");
         if (closeBtn && !closeBtn.dataset.init) { closeBtn.dataset.init = "1"; closeBtn.addEventListener("click", wtExitFull); }
+        const hideBarsBtn = document.getElementById("wtHideBars");
+        if (hideBarsBtn && !hideBarsBtn.dataset.init) { hideBarsBtn.dataset.init = "1"; hideBarsBtn.addEventListener("click", function () { const w = document.getElementById("wtNotebookWrap"); if (w) w.classList.add("wt-bars-hidden"); }); }
+        const showBarsBtn = document.getElementById("wtShowBars");
+        if (showBarsBtn && !showBarsBtn.dataset.init) { showBarsBtn.dataset.init = "1"; showBarsBtn.addEventListener("click", function () { const w = document.getElementById("wtNotebookWrap"); if (w) w.classList.remove("wt-bars-hidden"); }); }
         const prevBtn = document.getElementById("wtPagePrev");
         if (prevBtn && !prevBtn.dataset.init) { prevBtn.dataset.init = "1"; prevBtn.addEventListener("click", function () { wtGoPage(wtDraftIdx - 1); }); }
         const nextBtn = document.getElementById("wtPageNext");
@@ -8272,14 +8313,51 @@
           pageEl.dataset.swipeInit = "1";
           let sx = null, sy = null;
           pageEl.addEventListener("pointerdown", function (e) { const r = pageEl.getBoundingClientRect(); sx = (e.clientX - r.left < 34 || r.right - e.clientX < 34) ? e.clientX : null; sy = e.clientY; });
-          pageEl.addEventListener("pointerup", function (e) { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 55 && Math.abs(dy) < 45) { if (dx < 0) wtGoPage(wtDraftIdx + 1); else wtGoPage(wtDraftIdx - 1); } });
+          pageEl.addEventListener("pointerup", function (e) { if (sx === null || Date.now() - wtPinchEndedAt < 400) { sx = null; return; } const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 55 && Math.abs(dy) < 45) { if (dx < 0) wtGoPage(wtDraftIdx + 1); else wtGoPage(wtDraftIdx - 1); } });
+        }
+        if (pageEl && !pageEl.dataset.pinchInit) {
+          pageEl.dataset.pinchInit = "1";
+          const pts = new Map(); let pinch = null;
+          const inFull = function () { const w = document.getElementById("wtNotebookWrap"); return !!(w && w.classList.contains("wt-full")); };
+          pageEl.addEventListener("pointerdown", function (e) {
+            if (!inFull()) return;
+            pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (pts.size === 2) {
+              const a = Array.from(pts.values());
+              pinch = { d0: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, cx0: (a[0].x + a[1].x) / 2, cy0: (a[0].y + a[1].y) / 2, s0: wtZoom.s, x0: wtZoom.x, y0: wtZoom.y };
+              e.preventDefault(); e.stopPropagation();
+            }
+          }, true);
+          pageEl.addEventListener("pointermove", function (e) {
+            if (!pts.has(e.pointerId)) return;
+            pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (!pinch || pts.size < 2) return;
+            const a = Array.from(pts.values());
+            const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1;
+            const cx = (a[0].x + a[1].x) / 2, cy = (a[0].y + a[1].y) / 2;
+            const s = Math.max(1, Math.min(3, pinch.s0 * d / pinch.d0));
+            const wrap = document.getElementById("wtNotebookWrap");
+            const W = wrap ? wrap.clientWidth : window.innerWidth, H = wrap ? wrap.clientHeight : window.innerHeight;
+            let x = cx - (pinch.cx0 - pinch.x0) * (s / pinch.s0);
+            let y = cy - (pinch.cy0 - pinch.y0) * (s / pinch.s0);
+            x = Math.max(W - W * s, Math.min(0, x));
+            y = Math.max(H - H * s, Math.min(0, y));
+            wtZoom = { s: s, x: x, y: y }; wtApplyZoom();
+            e.preventDefault(); e.stopPropagation();
+          }, true);
+          const pinchEnd = function (e) {
+            pts.delete(e.pointerId);
+            if (pinch && pts.size < 2) { pinch = null; wtPinchEndedAt = Date.now(); if (wtZoom.s <= 1.01) wtResetZoom(); }
+          };
+          pageEl.addEventListener("pointerup", pinchEnd, true);
+          pageEl.addEventListener("pointercancel", pinchEnd, true);
         }
         if (!document.body.dataset.wtFullInit) {
           document.body.dataset.wtFullInit = "1";
           document.addEventListener("fullscreenchange", function () {
             const wrap = document.getElementById("wtNotebookWrap");
             if (document.fullscreenElement === wrap) wtNativeFull = true;
-            else if (wtNativeFull) { wtNativeFull = false; if (wrap) wrap.classList.remove("wt-full"); document.body.classList.remove("wt-full-open"); }
+            else if (wtNativeFull) { wtNativeFull = false; if (wrap) wrap.classList.remove("wt-full", "wt-bars-hidden"); wtResetZoom(); document.body.classList.remove("wt-full-open"); }
           });
           document.addEventListener("keydown", function (e) { if (e.key === "Escape") { const w = document.getElementById("wtNotebookWrap"); if (w && w.classList.contains("wt-full") && !document.fullscreenElement) wtExitFull(); } });
         }
