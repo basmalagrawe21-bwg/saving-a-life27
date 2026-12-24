@@ -978,16 +978,34 @@
     .chat-fs-btn:hover { border-color: var(--accent-teal); }
     #chatCard:fullscreen, #chatCard:-webkit-full-screen, #chatCard.pseudo-fullscreen {
       position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; height: 100dvh !important;
-      max-width: none !important; max-height: none !important; margin: 0 !important; border-radius: 0 !important;
+      max-width: none !important; max-height: none !important; margin: 0 !important; border: none !important; border-radius: 0 !important;
       z-index: 99998 !important; display: flex !important; flex-direction: column; overflow: hidden;
-      background: #0a0f1c !important; padding: 14px; padding-top: max(14px, env(safe-area-inset-top, 0px)); padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+      background: #0a0f1c !important; padding: 0 !important;
+      padding-top: env(safe-area-inset-top, 0px) !important;
     }
     #chatCard:fullscreen .section-desc, #chatCard.pseudo-fullscreen .section-desc:not(#geminiStatus),
     #chatCard:fullscreen .mood-bar, #chatCard.pseudo-fullscreen .mood-bar { display: none; }
-    #chatCard:fullscreen .chat-box, #chatCard:-webkit-full-screen .chat-box, #chatCard.pseudo-fullscreen .chat-box {
-      flex: 1 1 auto; min-height: 0; max-height: none; margin-bottom: 10px;
+    #chatCard:fullscreen .section-title, #chatCard:-webkit-full-screen .section-title, #chatCard.pseudo-fullscreen .section-title {
+      padding: 12px 14px 4px; margin: 0;
     }
-    #chatCard:fullscreen .msg, #chatCard.pseudo-fullscreen .msg { font-size: 1rem; }
+    #chatCard:fullscreen #geminiStatus, #chatCard:-webkit-full-screen #geminiStatus, #chatCard.pseudo-fullscreen #geminiStatus {
+      padding: 0 14px;
+    }
+    #chatCard:fullscreen .chip-row, #chatCard:-webkit-full-screen .chip-row, #chatCard.pseudo-fullscreen .chip-row {
+      padding: 4px 12px 8px; margin: 0;
+    }
+    #chatCard:fullscreen .chat-box, #chatCard:-webkit-full-screen .chat-box, #chatCard.pseudo-fullscreen .chat-box {
+      flex: 1 1 auto; min-height: 0; width: 100%; max-height: none; margin: 0;
+      border: none; border-top: 1px solid var(--border-soft); border-radius: 0;
+      padding: 14px 12px;
+    }
+    #chatCard:fullscreen .msg, #chatCard:-webkit-full-screen .msg, #chatCard.pseudo-fullscreen .msg { font-size: 1rem; max-width: 94%; }
+    #chatCard:fullscreen .input-row, #chatCard:-webkit-full-screen .input-row, #chatCard.pseudo-fullscreen .input-row {
+      padding: 10px 12px max(12px, env(safe-area-inset-bottom, 0px)); margin: 0;
+    }
+    #chatCard:fullscreen #micStatusHint, #chatCard:-webkit-full-screen #micStatusHint, #chatCard.pseudo-fullscreen #micStatusHint {
+      padding: 0 12px; margin: 0 !important;
+    }
     .chat-box {
       background: rgba(10, 15, 28, 0.9);
       border: 1px solid var(--border-soft);
