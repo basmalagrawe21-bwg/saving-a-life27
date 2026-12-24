@@ -1006,6 +1006,8 @@
     #chatCard:fullscreen #micStatusHint, #chatCard:-webkit-full-screen #micStatusHint, #chatCard.pseudo-fullscreen #micStatusHint {
       padding: 0 12px; margin: 0 !important;
     }
+    #chatCard:fullscreen #micStatusHint:empty, #chatCard:-webkit-full-screen #micStatusHint:empty, #chatCard.pseudo-fullscreen #micStatusHint:empty { min-height: 0; }
+    body:has(#chatCard.pseudo-fullscreen) #floatingCompanionDock, body:has(#chatCard:fullscreen) #floatingCompanionDock { display: none !important; }
     .chat-box {
       background: rgba(10, 15, 28, 0.9);
       border: 1px solid var(--border-soft);
@@ -6337,7 +6339,7 @@
               response = await fetch(CHAT_API_URL, {
                 method: "POST", signal: controller.signal, cache: "no-store",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message: text, history: geminiHistory })
+                body: JSON.stringify({ message: text, history: geminiHistory, lang: currentLang, gender: userGender })
               });
               if (response.ok || response.status === 413 || response.status === 400 || response.status === 429) break;
             } catch (netErr) {

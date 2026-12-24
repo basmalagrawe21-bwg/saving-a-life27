@@ -132,10 +132,43 @@ function detectTopic(text) {
   if (/حزن|حزين|وحيد|وحدة|بكاء|زعلان|sad|lonely|cry|triste|seul/.test(t)) return "sad";
   return "general";
 }
-function localReply(message) {
-  const lang = detectLang(message);
-  const bank = FALLBACK[lang][detectTopic(message)] || FALLBACK[lang].general;
+function localReply(message, lang) {
+  const l = FALLBACK[lang] ? lang : detectLang(message);
+  const bank = FALLBACK[l][detectTopic(message)] || FALLBACK[l].general;
   return bank[Math.floor(Math.random() * bank.length)];
+}
+
+// لغة الرد = لغة آخر رسالة من المستخدم، ولغة الواجهة عند الغموض
+function replyLanguage(message, uiLang) {
+  const ui = uiLang && uiLang.startsWith("ar") ? "ar" : (uiLang === "fr" ? "fr" : (uiLang === "en" ? "en" : ""));
+  const arabic = (message.match(/[\u0600-\u06FF]/g) || []).length;
+  const latin = (message.match(/[A-Za-zÀ-ÿ]/g) || []).length;
+  if (arabic > 0 && arabic >= latin) return "ar";
+  if (latin < 3) return ui || "ar";
+  const detected = detectLang(message);
+  if (detected === "fr") return "fr";
+  if (ui === "fr" && !/\b(the|and|my|i|me|she|he|her|him|feel|feeling|hates|friend|please|help)\b/i.test(message)) return "fr";
+  return "en";
+}
+const LANG_NAMES = { ar: "Arabic", en: "English", fr: "French" };
+function languageRule(lang, gender) {
+  const name = LANG_NAMES[lang] || "Arabic";
+  let rule = "\n\nLANGUAGE RULE (highest priority, overrides everything above and any earlier messages): " +
+    "The user's latest message is in " + name + ". Write your ENTIRE reply in " + name + " only. " +
+    "Do not mix in any other language, even if these instructions or the conversation history are in another language. " +
+    "If the user switches language in a later message, switch with them.";
+  if (lang === "ar") {
+    rule += gender === "m"
+      ? " Address the user in masculine grammatical form."
+      : " Address the user in feminine grammatical form.";
+  }
+  return rule;
+}
+function replyInWrongLanguage(reply, lang) {
+  const arabic = (reply.match(/[\u0600-\u06FF]/g) || []).length;
+  const latin = (reply.match(/[A-Za-zÀ-ÿ]/g) || []).length;
+  if (lang === "ar") return arabic === 0 && latin > 0;
+  return arabic > 0 && arabic >= latin / 2;
 }
 
 // ---------- استدعاء Gemini مع مهلة وإعادة محاولة وتبديل موديل ----------
@@ -170,13 +203,13 @@ function extractText(data) {
     .trim();
 }
 
-async function generate(contents, apiKey) {
+async function generate(contents, apiKey, systemPrompt) {
   const models = (process.env.GEMINI_MODELS || "")
     .split(",").map((s) => s.trim()).filter(Boolean);
   const chain = models.length ? models : DEFAULT_MODELS;
 
   const body = {
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+    systemInstruction: { parts: [{ text: systemPrompt || SYSTEM_PROMPT }] },
     contents,
     generationConfig: { temperature: 0.7, maxOutputTokens: 1500, responseMimeType: "application/json" },
     safetySettings: [
@@ -272,10 +305,13 @@ module.exports = async function handler(req, res) {
     contents.push({ role: "user", parts: [{ text: message }] });
   }
 
+  const lang = replyLanguage(message, typeof payload.lang === "string" ? payload.lang : "");
+  const systemPrompt = SYSTEM_PROMPT + languageRule(lang, payload.gender === "m" ? "m" : "f");
+
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   let reply = "";
   if (apiKey) {
-    try { reply = await generate(contents, apiKey); } catch (e) { console.error("generate failed", e); }
+    try { reply = await generate(contents, apiKey, systemPrompt); } catch (e) { console.error("generate failed", e); }
   } else {
     console.error("Missing GEMINI_API_KEY");
   }
@@ -290,7 +326,27 @@ module.exports = async function handler(req, res) {
   }
   if (sos) return res.status(200).json({ sos: true });
 
-  if (!reply) return res.status(200).json({ reply: localReply(message), fallback: true });
+  // رد بلغة غير لغة المستخدم: محاولة تصحيح واحدة، ثم رد احتياطي بنفس لغته
+  if (reply && replyInWrongLanguage(reply, lang) && apiKey) {
+    console.error("reply in wrong language, retrying in", lang);
+    try {
+      const retry = await generate(contents, apiKey, systemPrompt +
+        "\nYour previous reply was in the wrong language. Reply again, entirely in " + LANG_NAMES[lang] + ".");
+      const parsedRetry = JSON.parse(retry.replace(/^```json|```$/g, "").trim());
+      if (typeof parsedRetry.reply === "string" && parsedRetry.reply.trim() &&
+          !replyInWrongLanguage(parsedRetry.reply, lang)) {
+        reply = parsedRetry.reply.trim();
+        if (parsedRetry.sos === true) return res.status(200).json({ sos: true });
+      } else {
+        reply = "";
+      }
+    } catch (e) {
+      console.error("language retry failed", e);
+      reply = "";
+    }
+  }
+
+  if (!reply) return res.status(200).json({ reply: localReply(message, lang), fallback: true });
 
   return res.status(200).json({ reply: reply.slice(0, 1800) });
 };
