@@ -1008,6 +1008,13 @@
     }
     #chatCard:fullscreen #micStatusHint:empty, #chatCard:-webkit-full-screen #micStatusHint:empty, #chatCard.pseudo-fullscreen #micStatusHint:empty { min-height: 0; }
     body:has(#chatCard.pseudo-fullscreen) #floatingCompanionDock, body:has(#chatCard:fullscreen) #floatingCompanionDock { display: none !important; }
+    .chat-head-btn { display: none; font-size: 0.85rem; font-weight: 700; }
+    #chatCard:fullscreen #btnChatFullscreen, #chatCard:-webkit-full-screen #btnChatFullscreen, #chatCard.pseudo-fullscreen #btnChatFullscreen { margin-inline-start: 8px; }
+    #chatCard:fullscreen .chat-head-btn, #chatCard:-webkit-full-screen .chat-head-btn, #chatCard.pseudo-fullscreen .chat-head-btn { display: inline-block; }
+    #chatCard.chat-head-hidden:fullscreen .section-title > span, #chatCard.chat-head-hidden:-webkit-full-screen .section-title > span, #chatCard.chat-head-hidden.pseudo-fullscreen .section-title > span,
+    #chatCard.chat-head-hidden:fullscreen #geminiStatus, #chatCard.chat-head-hidden:-webkit-full-screen #geminiStatus, #chatCard.chat-head-hidden.pseudo-fullscreen #geminiStatus,
+    #chatCard.chat-head-hidden:fullscreen .chip-row, #chatCard.chat-head-hidden:-webkit-full-screen .chip-row, #chatCard.chat-head-hidden.pseudo-fullscreen .chip-row { display: none; }
+    #chatCard.chat-head-hidden:fullscreen .section-title, #chatCard.chat-head-hidden:-webkit-full-screen .section-title, #chatCard.chat-head-hidden.pseudo-fullscreen .section-title { padding: 8px 12px 6px; }
     .chat-box {
       background: rgba(10, 15, 28, 0.9);
       border: 1px solid var(--border-soft);
@@ -2811,7 +2818,7 @@
         </div>
       </section>
       <section class="card" id="chatCard">
-        <div class="section-title"><span>💬</span><span id="uiChatTitle">تحدّثي مع رفيقكِ الذكي</span><button type="button" class="chat-fs-btn" id="btnChatFullscreen" data-action="toggleChatFullscreen" title="ملء الشاشة / Fullscreen" aria-label="ملء الشاشة / Fullscreen">⛶</button></div>
+        <div class="section-title"><span>💬</span><span id="uiChatTitle">تحدّثي مع رفيقكِ الذكي</span><button type="button" class="chat-fs-btn chat-head-btn" id="btnChatHeadToggle" data-action="toggleChatHead" aria-expanded="true">⌃ إخفاء</button><button type="button" class="chat-fs-btn" id="btnChatFullscreen" data-action="toggleChatFullscreen" title="ملء الشاشة / Fullscreen" aria-label="ملء الشاشة / Fullscreen">⛶</button></div>
         <p class="section-desc" id="uiChatDesc">اكتبي ما تشعرين به أو تحدّثي عبر الميكروفون، وسيجيبكِ رفيقكِ كتابةً.</p>
         <p id="geminiPrivacy" class="section-desc" style="margin:8px 0;"></p>
         <div id="geminiStatus" role="status" class="section-desc" style="margin:0 0 8px;"></div>
@@ -6990,9 +6997,31 @@
 
 
 
+      function updateChatHeadBtn() {
+        const c = document.getElementById("chatCard");
+        const b = document.getElementById("btnChatHeadToggle");
+        if (!c || !b) return;
+        const hidden = c.classList.contains("chat-head-hidden");
+        const labels = currentLang && currentLang.startsWith("ar")
+          ? ["⌃ إخفاء", "⌄ إظهار"]
+          : (currentLang === "fr" ? ["⌃ Masquer", "⌄ Afficher"] : ["⌃ Hide", "⌄ Show"]);
+        b.textContent = hidden ? labels[1] : labels[0];
+        b.setAttribute("aria-expanded", hidden ? "false" : "true");
+      }
+      function toggleChatHead() {
+        const c = document.getElementById("chatCard");
+        if (!c) return;
+        c.classList.toggle("chat-head-hidden");
+        updateChatHeadBtn();
+      }
       function updateChatFsUI(isFs) {
         const b = document.getElementById("btnChatFullscreen");
         if (b) b.textContent = isFs ? "✕" : "⛶";
+        if (!isFs) {
+          const c = document.getElementById("chatCard");
+          if (c) c.classList.remove("chat-head-hidden");
+        }
+        updateChatHeadBtn();
       }
       function chatIsFs() {
         const c = document.getElementById("chatCard");
@@ -9185,6 +9214,7 @@
         document.getElementById("uiBtnSend").textContent = t.btnSend;
         document.getElementById("uiBtnHug").textContent = g.btnHug;
         document.getElementById("uiChatTitle").textContent = g.chatTitle;
+        if (typeof updateChatHeadBtn === "function") updateChatHeadBtn();
         document.getElementById("uiChatDesc").textContent = g.chatDesc;
         document.getElementById("chatInput").placeholder = g.chatPlaceholder;
         document.getElementById("uiMoodPrompt").textContent = g.moodPrompt;
@@ -9503,6 +9533,8 @@
           toggleVideoNarration();
         } else if (action === "toggleBubbleFullscreen") {
           toggleBubbleFullscreen();
+        } else if (action === "toggleChatHead") {
+          toggleChatHead();
         } else if (action === "toggleChatFullscreen") {
           toggleChatFullscreen();
         } else if (action === "toggleNatureFullscreen") {
