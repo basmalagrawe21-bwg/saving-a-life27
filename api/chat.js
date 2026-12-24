@@ -138,17 +138,30 @@ function localReply(message, lang) {
   return bank[Math.floor(Math.random() * bank.length)];
 }
 
-// لغة الرد = لغة آخر رسالة من المستخدم، ولغة الواجهة عند الغموض
+// لغة الرد = لغة آخر رسالة من المستخدم، ولغة الواجهة عند الغموض.
+// نعدّ كلمات مميزة لكل لغة بدل كلمة واحدة (مثل "ma" قد تكون خطأ كتابيًا في رسالة إنجليزية).
+const EN_WORDS = new Set("the and my i me she he her him does did didn't dont don't cant can't feel feeling feels friend call back yet hates hate please help what why how is are not anxious sad lonely sleep alone tired scared worry worried think want need know just really very much when then than this that with for you your yours we they them us it its it's im i'm ive i've".split(" "));
+const FR_WORDS = new Set("je tu vous suis est les des une un mon ma mes pas très triste seule seul angoisse peur merci bonjour pourquoi comment elle il ne que qui dans pour avec ce cette ces aux du de la le et en au se sa son ses leur nous avons être merci beaucoup ce soir aujourd'hui j'ai m'a t'a qu'elle qu'il d'autres".split(" "));
+function latinLangScores(text) {
+  const words = text.toLowerCase().match(/[a-zà-ÿ]+(?:'[a-zà-ÿ]+)?/g) || [];
+  let en = 0, fr = 0;
+  for (const w of words) {
+    if (EN_WORDS.has(w)) en++;
+    if (FR_WORDS.has(w)) fr++;
+  }
+  if (/[àâçéèêëîïôùûüœ]/.test(text)) fr += 2;
+  return { en, fr };
+}
 function replyLanguage(message, uiLang) {
   const ui = uiLang && uiLang.startsWith("ar") ? "ar" : (uiLang === "fr" ? "fr" : (uiLang === "en" ? "en" : ""));
   const arabic = (message.match(/[\u0600-\u06FF]/g) || []).length;
   const latin = (message.match(/[A-Za-zÀ-ÿ]/g) || []).length;
   if (arabic > 0 && arabic >= latin) return "ar";
   if (latin < 3) return ui || "ar";
-  const detected = detectLang(message);
-  if (detected === "fr") return "fr";
-  if (ui === "fr" && !/\b(the|and|my|i|me|she|he|her|him|feel|feeling|hates|friend|please|help)\b/i.test(message)) return "fr";
-  return "en";
+  const { en, fr } = latinLangScores(message);
+  if (en > fr) return "en";
+  if (fr > en) return "fr";
+  return ui === "fr" ? "fr" : "en";
 }
 const LANG_NAMES = { ar: "Arabic", en: "English", fr: "French" };
 function languageRule(lang, gender) {
@@ -168,7 +181,11 @@ function replyInWrongLanguage(reply, lang) {
   const arabic = (reply.match(/[\u0600-\u06FF]/g) || []).length;
   const latin = (reply.match(/[A-Za-zÀ-ÿ]/g) || []).length;
   if (lang === "ar") return arabic === 0 && latin > 0;
-  return arabic > 0 && arabic >= latin / 2;
+  if (arabic > 0 && arabic >= latin / 2) return true;
+  const { en, fr } = latinLangScores(reply);
+  if (lang === "en") return fr > en + 2;
+  if (lang === "fr") return en > fr + 2;
+  return false;
 }
 
 // ---------- استدعاء Gemini مع مهلة وإعادة محاولة وتبديل موديل ----------
