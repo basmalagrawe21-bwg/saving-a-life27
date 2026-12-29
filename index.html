@@ -5203,6 +5203,12 @@
       const natureAudioEl = new Audio();
       natureAudioEl.loop = true;
       natureAudioEl.preload = "auto";
+      natureAudioEl.addEventListener("ended", function () {
+        if (currentSoundType !== "none" && !isAudioPaused) {
+          try { natureAudioEl.currentTime = 0; } catch (e) {}
+          natureAudioEl.play().catch(function () {});
+        }
+      });
       let mediaStreamDest = null;
       let currentMediaTitle = "";
       function siteBrandName() {
@@ -5372,7 +5378,7 @@
 
       const natureLoopCache = {};
       function encodeWav(buffer) {
-        const samples = buffer.getChannelData(0);
+        const samples = buffer.samples || buffer.getChannelData(0);
         const bytes = 44 + samples.length * 2;
         const ab = new ArrayBuffer(bytes);
         const v = new DataView(ab);
@@ -5391,8 +5397,9 @@
       async function renderNatureLoop(type) {
         if (natureLoopCache[type]) return natureLoopCache[type];
         const rate = 22050;
-        const seconds = 16;
-        const off = new OfflineAudioContext(1, rate * seconds, rate);
+        const seconds = 60;
+        const fadeSeconds = 3;
+        const off = new OfflineAudioContext(1, rate * (seconds + fadeSeconds), rate);
         const src = off.createBufferSource();
         src.loop = true;
         const filter = off.createBiquadFilter();
@@ -5402,15 +5409,15 @@
           filter.type = "bandpass"; filter.frequency.value = 950; filter.Q.value = 0.65; nodeGain.gain.value = 0.95;
         } else if (type === "ocean") {
           src.buffer = createNoiseBuffer(off, "brown");
-          filter.type = "lowpass"; filter.frequency.value = 420; nodeGain.gain.value = 0.75;
+          filter.type = "lowpass"; filter.frequency.value = 420; nodeGain.gain.value = 0.8;
           const lfo = off.createOscillator(); const lg = off.createGain();
-          lfo.frequency.value = 0.125; lg.gain.value = 0.35;
+          lfo.frequency.value = 0.1; lg.gain.value = 0.2;
           lfo.connect(lg); lg.connect(nodeGain.gain); lfo.start();
         } else if (type === "forest") {
           src.buffer = createNoiseBuffer(off, "pink");
           filter.type = "bandpass"; filter.frequency.value = 540; filter.Q.value = 1.1; nodeGain.gain.value = 0.85;
           const lfo = off.createOscillator(); const lg = off.createGain();
-          lfo.frequency.value = 0.1875; lg.gain.value = 190;
+          lfo.frequency.value = 0.15; lg.gain.value = 190;
           lfo.connect(lg); lg.connect(filter.frequency); lfo.start();
         } else if (type === "brown") {
           src.buffer = createNoiseBuffer(off, "brown");
@@ -5423,7 +5430,18 @@
         src.connect(filter); filter.connect(nodeGain); nodeGain.connect(out); out.connect(off.destination);
         src.start();
         const rendered = await off.startRendering();
-        const url = URL.createObjectURL(encodeWav(rendered));
+        const raw = rendered.getChannelData(0);
+        const loopLength = rate * seconds;
+        const fadeLength = rate * fadeSeconds;
+        const looped = new Float32Array(loopLength);
+        for (let i = 0; i < loopLength; i++) looped[i] = raw[i];
+        for (let i = 0; i < fadeLength; i++) {
+          const w = i / fadeLength;
+          const fadeIn = Math.sin(w * Math.PI / 2);
+          const fadeOut = Math.cos(w * Math.PI / 2);
+          looped[i] = raw[i] * fadeIn + raw[loopLength + i] * fadeOut;
+        }
+        const url = URL.createObjectURL(encodeWav({ samples: looped, sampleRate: rate }));
         natureLoopCache[type] = url;
         return url;
       }
@@ -5460,7 +5478,7 @@
         setMediaSession(soundName, "playing");
         try {
           if ("mediaSession" in navigator && navigator.mediaSession.setPositionState) {
-            navigator.mediaSession.setPositionState({ duration: 16, playbackRate: 1, position: natureAudioEl.currentTime || 0 });
+            navigator.mediaSession.setPositionState({ duration: 60, playbackRate: 1, position: natureAudioEl.currentTime || 0 });
           }
         } catch (e) {}
       }
