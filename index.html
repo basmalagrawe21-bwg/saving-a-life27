@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="غيمة" />
-  <link id="faviconLink" rel="icon" type="image/svg+xml" sizes="48x48" href="/favicon.svg" />
-  <link rel="icon" type="image/svg+xml" sizes="96x96" href="/favicon.svg" />
-  <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg" />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" sizes="48x48" href="/favicon.svg?v=85" />
+  <link rel="icon" type="image/svg+xml" sizes="96x96" href="/favicon.svg?v=85" />
+  <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=85" />
   
   
-  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="/logo.svg" />
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="/api/icon?v=85" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <!-- ============ SEO / DISCOVERY (AR · EN · FR) ============ -->
   <!-- 1. العنوان والوصف الأساسي الشامل -->
@@ -2829,7 +2829,7 @@
         </div>
       </section>
       <section class="card" id="chatCard">
-        <div class="section-title"><span>💬</span><span id="uiChatTitle">تحدّثي مع رفيقكِ الذكي</span><button type="button" class="chat-fs-btn chat-head-btn" id="btnChatHeadToggle" data-action="toggleChatHead" aria-expanded="true">⌃ إخفاء</button><button type="button" class="chat-fs-btn" id="btnChatFullscreen" data-action="toggleChatFullscreen" title="ملء الشاشة / Fullscreen" aria-label="ملء الشاشة / Fullscreen">⛶</button></div>
+        <div class="section-title"><span>💬</span><span id="uiChatTitle">تحدّثي مع غيمة</span><button type="button" class="chat-fs-btn chat-head-btn" id="btnChatHeadToggle" data-action="toggleChatHead" aria-expanded="true">⌃ إخفاء</button><button type="button" class="chat-fs-btn" id="btnChatFullscreen" data-action="toggleChatFullscreen" title="ملء الشاشة / Fullscreen" aria-label="ملء الشاشة / Fullscreen">⛶</button></div>
         <p class="section-desc" id="uiChatDesc">اكتبي ما تشعرين به أو تحدّثي عبر الميكروفون، وسيجيبكِ رفيقكِ كتابةً.</p>
         <p id="geminiPrivacy" class="section-desc" style="margin:8px 0;"></p>
         <div id="geminiStatus" role="status" class="section-desc" style="margin:0 0 8px;"></div>
@@ -3470,7 +3470,7 @@
       <div>
         <div class="drawer-section-label" id="uiNavLabel">🧭 أقسام غيمة</div>
         <div class="drawer-group">
-          <button type="button" class="btn-pill drawer-nav-btn active-nav" data-action="jumpSection" data-tab="tabCompanion">💬 <span data-t="tabChat">الرئيسية: رفيقك الذكي</span></button>
+          <button type="button" class="btn-pill drawer-nav-btn active-nav" data-action="jumpSection" data-tab="tabCompanion">💬 <span data-t="tabChat">الرئيسية: غيمة</span></button>
           <button type="button" class="btn-pill drawer-nav-btn" data-action="jumpSection" data-tab="tabNature">🌿 <span data-t="tabNature">أصوات الطبيعة</span></button>
           <button type="button" class="btn-pill drawer-nav-btn" data-action="jumpSection" data-tab="tabSafety">🛡️ <span data-t="tabSafety">حقيبة الأمان</span></button>
           <button type="button" class="btn-pill drawer-nav-btn" data-action="jumpSection" data-tab="tabBreath">🌬️ <span data-t="tabBreath">التنفس والطبيعة</span></button>
@@ -3653,7 +3653,7 @@
           compPipRole: "رَفِيقُ الطُّمَأْنِينَةِ وَاللَّطَافَةِ",
           compMimiRole: "رُوحٌ لَطِيفَةٌ وَمُبْدِعَةٌ",
           compNameLabel: "سمّي رفيقك", compNamePh: "اكتبي الاسم هنا...", compNameSave: "حفظ", compNameClear: "مسح الاسم", compNameSaved: "تم الحفظ ✓",
-          tabChat: "الرئيسية: رفيقك الذكي", tabNature: "أصوات الطبيعة", tabSafety: "حقيبة الأمان", tabBreath: "التنفس والطبيعة", tabArt: "العلاج بالفن", tabSkills: "مهارات التوازن", tabSleep: "النوم والأرق",
+          tabChat: "الرئيسية: غيمة", tabNature: "أصوات الطبيعة", tabSafety: "حقيبة الأمان", tabBreath: "التنفس والطبيعة", tabArt: "العلاج بالفن", tabSkills: "مهارات التوازن", tabSleep: "النوم والأرق",
           tabPanic: "💓 نوبات الهلع",
           b4dtChecklistTitle: "✅ قائمة التنفيذ الفوري (تقنية الانغماس LET)",
           b4dtChecklistDesc: "نفّذي الخطوات التالية بالترتيب أثناء التمرين لكسر دائرة الخوف:",
@@ -3789,8 +3789,8 @@
             chatDesc: "اُكْتُبِي مَا تَشْعُرِينَ بِهِ أَوْ تَحَدَّثِي عَبْرَ الْمَيْكْرُوفُونِ، وَسَيُجِيبُكِ رَفِيقُكِ كِتَابَةً.",
             chatPlaceholder: "اُكْتُبِي أَوِ اضْغَطِي الْمَيْكْرُوفُونَ لِلتَّحَدُّثِ بِالصَّوْتِ...",
             chips: ["أَشْعُرُ بِالْقَلَقِ وَالتَّوَتُّرِ", "أَفْكَارِي مُتَسَارِعَةٌ جِدًّا", "أَحْتَاجُ إِلَى طُمَأْنِينَةٍ", "أَجِدُ صُعُوبَةً فِي النَّوْمِ"],
-            askNameMsg: "أَهْلًا بِكِ فِي مَلَاذِ الطُّمَأْنِينَةِ، أَنْتِ فِي مَكَانٍ آمِنٍ تَمَامًا. مَا اسْمُكِ الْجَمِيلُ لِأُنَادِيَكِ بِهِ؟",
-            welcomeMsg: "أَهْلًا بِكِ يَا {name} فِي مَلَاذِ الطُّمَأْنِينَةِ، أَنْتِ فِي مَكَانٍ آمِنٍ تَمَامًا؛ أَخْبِرِينِي يَا {name} بِمَا يَدُورُ فِي خَاطِرِكِ الْآنَ.",
+            askNameMsg: "أَهْلًا بِكِ فِي غَيْمَةَ، أَنْتِ فِي مَكَانٍ آمِنٍ تَمَامًا. مَا اسْمُكِ الْجَمِيلُ لِأُنَادِيَكِ بِهِ؟",
+            welcomeMsg: "أَهْلًا بِكِ يَا {name} فِي غَيْمَةَ، أَنْتِ فِي مَكَانٍ آمِنٍ تَمَامًا؛ أَخْبِرِينِي يَا {name} بِمَا يَدُورُ فِي خَاطِرِكِ الْآنَ.",
             quoteDefault: "«أَنْتِ بِأَمَانٍ الْآنَ يَا {name}؛ خُذِي نَفَسًا هَادِئًا، وَأَنَا بِجَانِبِكِ خُطْوَةً بِخُطْوَةٍ.»",
             hugQuotes: [
               "«طَبْطَبَةٌ دَافِئَةٌ وَحَنُونَةٌ لَكِ يَا {name}؛ كُلُّ شَيْءٍ سَيَمُرُّ بِسَلَامٍ بِإِذْنِ اللَّهِ.»",
@@ -3872,8 +3872,8 @@
             chatDesc: "اُكْتُبْ مَا تَشْعُرُ بِهِ أَوْ تَحَدَّثْ عَبْرَ الْمَيْكْرُوفُونِ، وَسَيُجِيبُكَ رَفِيقُكَ كِتَابَةً.",
             chatPlaceholder: "اُكْتُبْ أَوِ اضْغَطِ الْمَيْكْرُوفُونَ لِلتَّحَدُّثِ بِالصَّوْتِ...",
             chips: ["أَشْعُرُ بِالْقَلَقِ وَالتَّوَتُّرِ", "أَفْكَارِي مُتَسَارِعَةٌ جِدًّا", "أَحْتَاجُ إِلَى طُمَأْنِينَةٍ", "أَجِدُ صُعُوبَةً فِي النَّوْمِ"],
-            askNameMsg: "أَهْلًا بِكَ فِي مَلَاذِ الطُّمَأْنِينَةِ، أَنْتَ فِي مَكَانٍ آمِنٍ تَمَامًا. مَا اسْمُكَ الْكَرِيمُ لِأُنَادِيَكَ بِهِ؟",
-            welcomeMsg: "أَهْلًا بِكَ يَا {name} فِي مَلَاذِ الطُّمَأْنِينَةِ، أَنْتَ فِي مَكَانٍ آمِنٍ تَمَامًا؛ أَخْبِرْنِي يَا {name} بِمَا يَدُورُ فِي خَاطِرِكَ الْآنَ.",
+            askNameMsg: "أَهْلًا بِكَ فِي غَيْمَةَ، أَنْتَ فِي مَكَانٍ آمِنٍ تَمَامًا. مَا اسْمُكَ الْكَرِيمُ لِأُنَادِيَكَ بِهِ؟",
+            welcomeMsg: "أَهْلًا بِكَ يَا {name} فِي غَيْمَةَ، أَنْتَ فِي مَكَانٍ آمِنٍ تَمَامًا؛ أَخْبِرْنِي يَا {name} بِمَا يَدُورُ فِي خَاطِرِكَ الْآنَ.",
             quoteDefault: "«أَنْتَ بِأَمَانٍ الْآنَ يَا {name}؛ خُذْ نَفَسًا هَادِئًا، وَأَنَا بِجَانِبِكَ خُطْوَةً بِخُطْوَةٍ.»",
             hugQuotes: [
               "«طَبْطَبَةٌ دَافِئَةٌ وَحَنُونَةٌ لَكَ يَا {name}؛ كُلُّ شَيْءٍ سَيَمُرُّ بِسَلَامٍ بِإِذْنِ اللَّهِ.»",
@@ -3976,7 +3976,7 @@
           wtDeleteConfirm: "Delete this page?",
           wtPrompts: ["What is weighing on my heart right now? Write it as it comes.", "Write a reassuring letter to myself from a year ago.", "What do I need today, and what is the smallest step I can take?", "Describe my feelings like weather: cloudy, rainy, sunny? Why?", "Write about something I overcame before and what helped me."],
           guideTitle: "User Guide",
-          guideHtml: "<p>Welcome to “Cloud”. A quick guide to every tool:</p><ul>\n<li><strong>Top bar:</strong> switch language (العربية, English, Français) and gender to adapt all texts; tap the site name to return home; 🔇 stops all sounds instantly; the Emergency button for urgent help.</li>\n<li><strong>Artificial intelligence companion:</strong> type or speak with the microphone, choose a companion and share your name and mood. Tap it for a warm hug. </li>\n<li><strong>Gratitude Journal:</strong> write three good things daily, then export pages as a text file or a printable document or print them (all or selected). Everything stays on your device only.</li>\n<li><strong>Writing Therapy:</strong> pick a prompt or write freely, then save the page; it stays on your device only.</li>\n<li><strong>Nature sounds:</strong> music-free sounds with volume control and your own audio file; every sound has a ⏹ button to stop it.</li>\n<li><strong>Safety kit:</strong> moment timer, silent grounding around people, a letter to yourself, and a vanishing brain dump.</li>\n<li><strong>Breathing and nature:</strong> calm and box breathing, live nature scenes, zoom in 🔍+ and out 🔍-.</li>\n<li><strong>Art therapy:</strong> draw with brush, shadow or eraser, pick templates, backgrounds and mood colors, transform the drawing into living three-dimensional, then save, share or print it, with zoom 🔍.</li>\n<li><strong>Balance skills:</strong> Pause, rapid body calm, awareness, butterfly hug, sensory grounding and thought reframing.</li>\n<li><strong>Panic attacks:</strong> instant tools and the Bergen exposure program with timer, checklist and daily prevention tracker. Physical exposure exercises are done with a clinician.</li>\n<li><strong>Sleep and insomnia:</strong> 4-7-8 breathing, body scan and night rain.</li>\n<li><strong>Note:</strong> this site is supportive, not a substitute for professional care. In immediate danger press the Emergency button or call emergency services (112 in Kuwait).</li></ul>",
+          guideHtml: "<p>Welcome to “Cloud”. A quick guide to every tool:</p><ul>\n<li><strong>Top bar:</strong> switch language (العربية, English, Français) and gender to adapt all texts; tap the site name to return home; 🔇 stops all sounds instantly; the Emergency button for urgent help.</li>\n<li><strong>Cloud:</strong> type or speak with the microphone, choose a companion and share your name and mood. Tap it for a warm hug. </li>\n<li><strong>Gratitude Journal:</strong> write three good things daily, then export pages as a text file or a printable document or print them (all or selected). Everything stays on your device only.</li>\n<li><strong>Writing Therapy:</strong> pick a prompt or write freely, then save the page; it stays on your device only.</li>\n<li><strong>Nature sounds:</strong> music-free sounds with volume control and your own audio file; every sound has a ⏹ button to stop it.</li>\n<li><strong>Safety kit:</strong> moment timer, silent grounding around people, a letter to yourself, and a vanishing brain dump.</li>\n<li><strong>Breathing and nature:</strong> calm and box breathing, live nature scenes, zoom in 🔍+ and out 🔍-.</li>\n<li><strong>Art therapy:</strong> draw with brush, shadow or eraser, pick templates, backgrounds and mood colors, transform the drawing into living three-dimensional, then save, share or print it, with zoom 🔍.</li>\n<li><strong>Balance skills:</strong> Pause, rapid body calm, awareness, butterfly hug, sensory grounding and thought reframing.</li>\n<li><strong>Panic attacks:</strong> instant tools and the Bergen exposure program with timer, checklist and daily prevention tracker. Physical exposure exercises are done with a clinician.</li>\n<li><strong>Sleep and insomnia:</strong> 4-7-8 breathing, body scan and night rain.</li>\n<li><strong>Note:</strong> this site is supportive, not a substitute for professional care. In immediate danger press the Emergency button or call emergency services (112 in Kuwait).</li></ul>",
           
           brandTitle: "Cloud", brandSub: "A space of safety, calm, and emotional support",
           btnMenu: "Menu", btnCalmView: "Low Stim", btnInstall: "Install",
@@ -4320,7 +4320,7 @@
           wtDeleteConfirm: "Supprimer cette page ?",
           wtPrompts: ["Qu'est-ce qui pèse sur mon cœur en ce moment ? Écrire tel que ça vient.", "Écrire une lettre rassurante à moi-même d'il y a un an.", "De quoi ai-je besoin aujourd'hui, et quel est le plus petit pas possible ?", "Décrire mes émotions comme la météo : nuageux, pluvieux, ensoleillé ? Pourquoi ?", "Écrire sur quelque chose que j'ai surmonté et ce qui m'a aidé."],
           guideTitle: "Guide d'utilisation",
-          guideHtml: "<p>Bienvenue dans « Nuage ». Un guide rapide de tous les outils :</p><ul>\n<li><strong>Barre supérieure :</strong> changez la langue (العربية, English, Français) et le genre pour adapter tous les textes ; touchez le nom du site pour revenir à l'accueil ; 🔇 coupe tous les sons ; le bouton Urgence pour une aide urgente.</li>\n<li><strong>Compagnon d’intelligence artificielle :</strong> écrivez ou parlez au micro, choisissez un compagnon et donnez votre prénom et votre humeur. Touchez-le pour un câlin. </li>\n<li><strong>Journal de gratitude :</strong> notez trois belles choses chaque jour, puis exportez les pages en fichier texte ou en document imprimable ou imprimez-les (toutes ou sélectionnées). Tout reste uniquement sur votre appareil.</li>\n<li><strong>Thérapie par l'écriture :</strong> choisissez une question ou écrivez librement, puis enregistrez la page ; elle reste uniquement sur votre appareil.</li>\n<li><strong>Sons de la nature :</strong> sons sans musique, réglage du volume et votre propre fichier audio ; chaque son a un bouton ⏹ pour l'arrêter.</li>\n<li><strong>Trousse de sécurité :</strong> minuteur, ancrage discret en public, lettre à soi-même et libération des pensées.</li>\n<li><strong>Respiration et nature :</strong> respiration calme et carrée, scènes naturelles, zoom avant 🔍+ et arrière 🔍-.</li>\n<li><strong>Art-thérapie :</strong> dessinez au pinceau, à l'ombre ou à la gomme, choisissez modèles, fonds et couleurs d'humeur, transformez le dessin en tridimensionnel vivant, puis enregistrez, partagez ou imprimez-le, avec zoom 🔍.</li>\n<li><strong>Compétences d'équilibre :</strong> arrêt, calme corporel rapide, conscience, câlin papillon, ancrage sensoriel et recadrage des pensées.</li>\n<li><strong>Crises de panique :</strong> outils immédiats et programme d'exposition de Bergen avec minuteur, liste d'étapes et suivi de prévention quotidienne. Les exercices d'exposition physique se font avec un clinicien.</li>\n<li><strong>Sommeil :</strong> respiration 4-7-8, scan corporel et pluie nocturne.</li>\n<li><strong>Important :</strong> ce site est un soutien, pas un substitut aux soins professionnels. En cas de danger immédiat, appuyez sur le bouton Urgence ou appelez les secours (112 au Koweït).</li></ul>",
+          guideHtml: "<p>Bienvenue dans « Nuage ». Un guide rapide de tous les outils :</p><ul>\n<li><strong>Barre supérieure :</strong> changez la langue (العربية, English, Français) et le genre pour adapter tous les textes ; touchez le nom du site pour revenir à l'accueil ; 🔇 coupe tous les sons ; le bouton Urgence pour une aide urgente.</li>\n<li><strong>Nuage :</strong> écrivez ou parlez au micro, choisissez un compagnon et donnez votre prénom et votre humeur. Touchez-le pour un câlin. </li>\n<li><strong>Journal de gratitude :</strong> notez trois belles choses chaque jour, puis exportez les pages en fichier texte ou en document imprimable ou imprimez-les (toutes ou sélectionnées). Tout reste uniquement sur votre appareil.</li>\n<li><strong>Thérapie par l'écriture :</strong> choisissez une question ou écrivez librement, puis enregistrez la page ; elle reste uniquement sur votre appareil.</li>\n<li><strong>Sons de la nature :</strong> sons sans musique, réglage du volume et votre propre fichier audio ; chaque son a un bouton ⏹ pour l'arrêter.</li>\n<li><strong>Trousse de sécurité :</strong> minuteur, ancrage discret en public, lettre à soi-même et libération des pensées.</li>\n<li><strong>Respiration et nature :</strong> respiration calme et carrée, scènes naturelles, zoom avant 🔍+ et arrière 🔍-.</li>\n<li><strong>Art-thérapie :</strong> dessinez au pinceau, à l'ombre ou à la gomme, choisissez modèles, fonds et couleurs d'humeur, transformez le dessin en tridimensionnel vivant, puis enregistrez, partagez ou imprimez-le, avec zoom 🔍.</li>\n<li><strong>Compétences d'équilibre :</strong> arrêt, calme corporel rapide, conscience, câlin papillon, ancrage sensoriel et recadrage des pensées.</li>\n<li><strong>Crises de panique :</strong> outils immédiats et programme d'exposition de Bergen avec minuteur, liste d'étapes et suivi de prévention quotidienne. Les exercices d'exposition physique se font avec un clinicien.</li>\n<li><strong>Sommeil :</strong> respiration 4-7-8, scan corporel et pluie nocturne.</li>\n<li><strong>Important :</strong> ce site est un soutien, pas un substitut aux soins professionnels. En cas de danger immédiat, appuyez sur le bouton Urgence ou appelez les secours (112 au Koweït).</li></ul>",
           
           brandTitle: "Nuage", brandSub: "Un espace de sécurité, de calme et de soutien psychologique",
           btnMenu: "Menu", btnCalmView: "Vue Douce", btnInstall: "Installer",
@@ -6284,7 +6284,7 @@
         en: {
           title: "🔑 Gemini settings", key: "Gemini access key", enable: "Enable for this session", disable: "Turn off and clear key",
           privacy: "🔒 Your message and up to four recent chat turns are sent to this site's server to generate an artificial intelligence reply (Gemini). Conversations are not stored. Avoid sharing personal or sensitive health information.",
-          local: "Local mode: preset replies. Your messages are not sent to Gemini.", active: "Artificial intelligence companion connected ✨", missing: "Enter your Gemini key first.", waiting: "Waiting for Gemini…",
+          local: "Local mode: preset replies. Your messages are not sent to Gemini.", active: "Cloud is here ✨", missing: "Enter your Gemini key first.", waiting: "Waiting for Gemini…",
           invalid: "Gemini rejected the key. Check your key and model access in settings.", error: "The artificial intelligence companion could not be reached, so a local reply was used. Please try again shortly.", limit: "The usage limit has been reached. Try again later.", long: "Please shorten your message to 4,000 characters or fewer and resend.",
           sos: "Your safety comes first. Move away from anything that could harm you and ask someone you trust to stay with you. If you are in immediate danger or have hurt yourself, call 112 in Kuwait now. Outside Kuwait, call your local emergency number or go to the nearest emergency department."
         },
