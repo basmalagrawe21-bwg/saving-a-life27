@@ -2534,6 +2534,17 @@
   body:has(#chatCard.pseudo-fullscreen) .bottom-sound-bar,body:has(#floatingSpeechBubble.pseudo-fullscreen) .bottom-sound-bar,body:has(#chatCard.pseudo-fullscreen) #floatingAvatarBox,body:has(#chatCard.pseudo-fullscreen) .floating-companion{display:none !important}body:has(.chat-input:focus) .bottom-sound-bar,body:has(.floating-chat-input:focus) .bottom-sound-bar,body:has(textarea:focus) .bottom-sound-bar,body:has(input[type="text"]:focus) .bottom-sound-bar{display:none !important}body.typing .bottom-sound-bar{display:none !important}</style>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    try {
+      var noCount = new URLSearchParams(location.search).get("no-count");
+      if (noCount === "1") localStorage.setItem("ghayma-no-count", "1");
+      if (noCount === "0") localStorage.removeItem("ghayma-no-count");
+    } catch (e) {}
+    window.va("beforeSend", function (event) {
+      try {
+        if (navigator.webdriver || localStorage.getItem("ghayma-no-count") === "1") return null;
+      } catch (e) {}
+      return event;
+    });
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
